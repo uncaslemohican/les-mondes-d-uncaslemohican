@@ -2,223 +2,222 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Les Mondes d'Uncaslemohican - © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés. Reproduction, modification ou diffusion interdites sans l'accord écrit de l'auteur. -->
 <title>Les Mondes d'Uncaslemohican</title>
-<meta name="description" content="Jeux de rôle, cartes et aventures : La Table du Conteur, la Cartographie et la Bibliothèque d'aventures.">
+<meta name="claude:search" content="Site portail en français autour du jeu de rôle sur table : trois portes mènent à La Table du Conteur, à la Cartographie des scénarios et à une future bibliothèque d'aventures. On y découvre les mondes de jeu, on choisit de jouer sans IA ou avec un Maître du Jeu Claude, et on lit le mode d'emploi. Ambiance de nuit, portails de pierre et lettrage médiéval, à la manière d'un atlas de fantasy.">
+<meta name="author" content="Thierry JACQUEMET (Uncaslemohican)">
+<meta name="copyright" content="© 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
-  :root{
-    --nuit:#14110f;
-    --nuit-2:#1f1a16;
-    --parchemin:#efe3c8;
-    --parchemin-2:#e2d2ad;
-    --encre:#2b211a;
-    --or:#c9a24a;
-    --or-clair:#e6c675;
-    --rouge:#8e2f25;
-    --gris:#7a6c5a;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    font-family:"EB Garamond", Georgia, serif;
-    font-size:19px;
-    line-height:1.55;
-    color:var(--parchemin);
-    background:
-      radial-gradient(ellipse at 50% -10%, #3a2c1d 0%, transparent 60%),
-      radial-gradient(ellipse at 50% 120%, #26150f 0%, transparent 55%),
-      var(--nuit);
-    min-height:100vh;
-  }
-  a{color:var(--or-clair)}
-  .page{max-width:1080px;margin:0 auto;padding:0 22px}
-
-  /* En-tête */
-  header{text-align:center;padding:64px 0 36px}
-  .ornement{color:var(--or);letter-spacing:.6em;font-size:14px;opacity:.8}
-  h1{
-    font-family:"Cinzel", serif;font-weight:700;
-    font-size:clamp(34px, 6vw, 62px);
-    line-height:1.1;margin:14px 0 10px;
-    color:var(--or-clair);
-    text-shadow:0 2px 0 #000, 0 0 30px rgba(201,162,74,.25);
-  }
-  .sous-titre{font-style:italic;font-size:22px;color:var(--parchemin-2);margin:0}
-  nav{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  nav a{
-    font-family:"Cinzel", serif;font-size:14px;letter-spacing:.08em;
-    text-decoration:none;color:var(--parchemin);
-    border:1px solid rgba(201,162,74,.45);border-radius:999px;padding:7px 16px;
-  }
-  nav a:hover{background:rgba(201,162,74,.15)}
-
-  /* Cartes des trois espaces */
-  .intro{text-align:center;max-width:760px;margin:10px auto 0}
-  .intro h2{font-family:"Cinzel", serif;color:var(--or-clair);font-size:26px;margin:0 0 8px}
-  .intro p{margin:0;color:var(--parchemin-2)}
-  .mondes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;padding:20px 0 50px}
-  .carte{
-    background:linear-gradient(180deg, var(--parchemin) 0%, var(--parchemin-2) 100%);
-    color:var(--encre);
-    border-radius:6px;
-    padding:26px 24px 24px;
-    box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,40,.35), inset 0 0 40px rgba(120,90,40,.18);
-    display:flex;flex-direction:column;
-    position:relative;
-  }
-  .carte::before{
-    content:"";position:absolute;inset:8px;border:1px solid rgba(120,90,40,.35);border-radius:3px;pointer-events:none;
-  }
-  .symbole{font-size:38px;line-height:1;margin-bottom:8px}
-  .carte h2{font-family:"Cinzel", serif;font-size:23px;margin:0 0 8px;color:var(--rouge)}
-  .carte p{margin:0 0 14px}
-  .carte ul{margin:0 0 18px;padding-left:20px}
-  .actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
-  .bouton{
-    display:block;text-align:center;text-decoration:none;
-    font-family:"Cinzel", serif;font-size:15px;font-weight:700;letter-spacing:.04em;
-    padding:12px 14px;border-radius:4px;
-    background:var(--rouge);color:#fff5e0;
-    box-shadow:0 2px 0 #4d1912;
-  }
-  .bouton:hover{filter:brightness(1.12)}
-  .bouton.secondaire{background:transparent;color:var(--encre);border:1px solid rgba(43,33,26,.45);box-shadow:none}
-  .bouton.bientot{background:transparent;color:var(--gris);border:1px dashed rgba(43,33,26,.35);box-shadow:none;cursor:default;font-weight:500}
-  .note{font-size:15px;color:#5b4a38;font-style:italic;margin:4px 0 0}
-
-  /* Sections de texte */
-  section.texte{
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(201,162,74,.25);
-    border-radius:6px;padding:30px 30px 18px;margin:0 0 40px;
-  }
-  section.texte h2{font-family:"Cinzel", serif;color:var(--or-clair);font-size:26px;margin:0 0 14px}
-  section.texte h3{font-family:"Cinzel", serif;color:var(--or);font-size:18px;margin:22px 0 6px}
-  section.texte p, section.texte li{color:var(--parchemin)}
-  section.texte ol, section.texte ul{padding-left:22px}
-
-  footer{
-    text-align:center;padding:30px 0 40px;color:var(--gris);font-size:16px;
-    border-top:1px solid rgba(201,162,74,.2);
-  }
-  footer .copyright{color:var(--parchemin-2)}
-
-  @media (max-width:520px){
-    body{font-size:18px}
-    header{padding-top:44px}
-    section.texte{padding:22px 18px 10px}
-  }
+/* VOICE : veillée de conteur, chaleureuse et un peu solennelle.
+   IDEA : un atlas de fantasy ouvert la nuit ; chaque appli est un portail de pierre.
+   PICTURE : trois arches lumineuses sur une colline sous la lune.
+   COLOUR and TYPE : nuit de forêt, os, vermillon de cire ; Alegreya SC / Alegreya / Alegreya Sans.
+   LAYOUT : bandeau pleine largeur, portes en trois colonnes, mondes, mode d'emploi, pied de page. */
+:root{color-scheme:dark;--bg:#16231d;--bg2:#1d2e26;--card:#22352c;--ink:#efe6d2;--muted:#b9b29f;--line:#3a5146;--wax:#e0653f;--gold:#e9c46a;--sage:#8fb3a0;
+--fd:"Alegreya SC",Georgia,serif;--ft:"Alegreya",Georgia,serif;--fu:"Alegreya Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ft);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:24px}
+a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--muted);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="page">
 
-  <header>
-    <div class="ornement">✦ ✦ ✦</div>
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(22,35,29,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.brand{font-family:var(--fd);font-size:20px;color:var(--ink);text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{font:500 16px var(--fu);color:var(--muted);text-decoration:none;padding:10px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink);background:var(--bg2)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 24V12a9 9 0 0 1 18 0v12" fill="none" stroke="#e9c46a" stroke-width="2.5"/><path d="M9 24v-9a4 4 0 0 1 8 0v9" fill="#e0653f" opacity=".85"/></svg>Les Mondes d'Uncaslemohican</a>
+  <nav class="nav" aria-label="Sections"><a href="#portes">Les portes</a><a href="#mondes">Les mondes</a><a href="#mode-emploi">Mode d'emploi</a><a href="#auteur">L'auteur</a></nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 75% 10%,#264036 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:.3em}
+.hero p{font-size:19px;color:var(--muted);max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{font:700 17px var(--fu);display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;border:2px solid var(--gold);color:var(--ink)}
+.btn.main{background:var(--wax);border-color:var(--wax);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.scene{width:100%;height:auto;display:block;border-radius:18px}
+.glow{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1}}
+</style>
+<section class="band hero" id="accueil"><div class="wrap">
+  <div>
     <h1>Les Mondes d'Uncaslemohican</h1>
-    <p class="sous-titre">Jeux de rôle, cartes et aventures à vivre ensemble</p>
-    <nav>
-      <a href="#espaces">Les trois espaces</a>
-      <a href="#mode-emploi">Mode d'emploi</a>
-      <a href="#nouveautes">Nouveautés</a>
-    </nav>
-  </header>
+    <p>Des aventures de jeu de rôle à vivre autour d'une table : choisissez un monde, créez votre héros et poussez la porte. Avec ou sans Maître du Jeu IA.</p>
+    <div class="ctas"><a class="btn main" href="#portes">Choisir une porte</a><a class="btn" href="#mode-emploi">Comment ça marche ?</a></div>
+  </div>
+  <div class="pic">
+  <svg class="scene" viewBox="0 0 600 420" role="img" aria-label="Trois portails de pierre lumineux sur une colline, sous la lune">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a17"/><stop offset="1" stop-color="#2a4438"/></linearGradient>
+      <radialGradient id="moon"><stop offset="0" stop-color="#fff6dc"/><stop offset=".6" stop-color="#efe0b5"/><stop offset="1" stop-color="#efe0b5" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gA"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e9a23b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gB"><stop offset="0" stop-color="#a8e3cc"/><stop offset="1" stop-color="#4f9f84" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gC"><stop offset="0" stop-color="#ff9a73"/><stop offset="1" stop-color="#e0653f" stop-opacity="0"/></radialGradient>
+      <circle id="st" r="1.4" fill="#f3ead2"/>
+      <g id="arch">
+        
+        <path d="M-42 0V-78a42 42 0 0 1 84 0V0h-12V-78a30 30 0 0 0-60 0V0Z" fill="#7c897b"/>
+        <path d="M-42-78a42 42 0 0 1 21-36.4l4 9a30 30 0 0 0-13 27.4Z" fill="#a3ae9e"/>
+        <rect x="-48" y="-4" width="96" height="10" rx="2" fill="#3f4b42"/>
+      </g>
+    </defs>
+    <rect width="600" height="420" fill="url(#sky)"/>
+    <g opacity=".9"><use href="#st" x="40" y="40"/><use href="#st" x="120" y="80"/><use href="#st" x="200" y="30"/><use href="#st" x="260" y="95"/><use href="#st" x="330" y="50"/><use href="#st" x="70" y="140"/><use href="#st" x="160" y="150"/><use href="#st" x="390" y="120"/><use href="#st" x="560" y="160"/><use href="#st" x="20" y="200"/><use href="#st" x="300" y="170"/><use href="#st" x="420" y="30"/></g>
+    <circle cx="490" cy="80" r="70" fill="url(#moon)"/><circle cx="490" cy="80" r="34" fill="#f6ecd0"/><circle cx="478" cy="72" r="6" fill="#e4d6ae"/><circle cx="500" cy="92" r="4" fill="#e4d6ae"/>
+    <path d="M0 270Q120 210 250 250T600 230V420H0Z" fill="#1f3a2e"/>
+    <path d="M0 300Q150 250 300 285T600 280V420H0Z" fill="#244335"/>
+    <path d="M0 340Q160 300 320 330T600 320V420H0Z" fill="#183026"/>
+    <path d="M300 420C290 380 320 360 300 330" stroke="#c9b98f" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>
+    <g transform="translate(140 318)"><ellipse cx="0" cy="-50" rx="70" ry="80" fill="url(#gA)" class="glow"/><path d="M-30 0V-78a30 30 0 0 1 60 0V0Z" fill="#f1b85a" opacity=".85"/><use href="#arch"/></g>
+    <g transform="translate(300 300) scale(1.15)"><ellipse cx="0" cy="-50" rx="70" ry="80" fill="url(#gC)" class="glow"/><path d="M-30 0V-78a30 30 0 0 1 60 0V0Z" fill="#ef7b52" opacity=".85"/><use href="#arch"/></g>
+    <g transform="translate(460 322)"><ellipse cx="0" cy="-50" rx="70" ry="80" fill="url(#gB)" class="glow"/><path d="M-30 0V-78a30 30 0 0 1 60 0V0Z" fill="#7fc7ad" opacity=".8"/><use href="#arch"/></g>
+    <g fill="#0f1d17"><path d="M40 330l14-50 14 50Z"/><path d="M60 334l12-40 12 40Z"/><path d="M548 336l14-52 14 52Z"/><path d="M528 340l11-36 11 36Z"/></g>
+  </svg>
+  </div>
+</div></section>
 
-  <main>
-    <div class="intro" id="espaces">
-      <h2>Les trois espaces du site</h2>
-      <p>Le site réunit trois outils qui travaillent ensemble : la <strong>Bibliothèque</strong> pour choisir une aventure, la <strong>Table du Conteur</strong> pour la jouer et la <strong>Cartographie</strong> pour voir les lieux. Les « mondes » sont les univers où se passent les aventures : Fantasy classique, Portails et Chasseurs, L'Autre Monde…</p>
+<style>
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 12px 12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.door .ico{width:56px;height:56px}
+.door p{margin:0;color:var(--muted)}
+.door ul{margin:4px 0 0;padding-inline-start:20px;color:var(--ink);font-size:16px}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:14px}
+.acts .btn{width:100%}
+.tag{font:700 13px var(--fu);display:inline-block;padding:4px 10px;border-radius:999px;background:#3a2f1a;color:var(--gold);align-self:flex-start}
+.tag.soon{background:#2c3a33;color:var(--sage)}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none;border-style:dashed}
+@media(max-width:900px){.doors{grid-template-columns:1fr}}
+</style>
+<section class="band" id="portes" style="background:var(--bg2)"><div class="wrap">
+  <h2>Les trois portes</h2>
+  <p class="lead">Chaque porte ouvre une application. Celles « sans IA » se jouent directement sur ce site, sans compte ; celles « avec le MJ Claude » s'ouvrent dans Claude, sur invitation.</p>
+  <div class="doors">
+    <article class="door">
+      <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 52V24a20 20 0 0 1 40 0v28" fill="none" stroke="#e9c46a" stroke-width="4"/><rect x="18" y="30" width="20" height="14" rx="3" fill="#e0653f"/><circle cx="28" cy="37" r="3" fill="#fff"/></svg>
+      <h3>La Table du Conteur</h3>
+      <p>Le cœur du jeu : préparer un monde, créer des héros et jouer une partie avec dés, fiches et suivi de combat.</p>
+      <ul><li>Aventures toutes prêtes à embranchements</li><li>Donjon automatique sous le brouillard</li><li>Campagnes de plusieurs soirées</li></ul>
+      <div class="acts">
+        <a class="btn" href="table.html">Jouer sans IA</a>
+        <a class="btn main" href="https://claude.ai/artifact/6bpzipj6Hiu9q4Nu9wnWL7" target="_blank" rel="noopener">Jouer avec le MJ Claude</a>
+      </div>
+    </article>
+    <article class="door">
+      <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 12l14-5 16 5 14-5v37l-14 5-16-5-14 5Z" fill="#2f5b4b" stroke="#8fb3a0" stroke-width="3" stroke-linejoin="round"/><path d="M20 7v37M36 12v37" stroke="#8fb3a0" stroke-width="2"/><path d="M12 30l8-6 8 8 10-10" stroke="#e9c46a" stroke-width="3" fill="none" stroke-dasharray="3 3"/></svg>
+      <h3>La Cartographie</h3>
+      <p>Visualiser les lieux et les zones de vos scénarios, pour que le Maître du Jeu garde la carte en tête.</p>
+      <ul><li>Plans de donjon, cartes de région, plateaux de combat</li><li>Brouillard levé au fil de la partie</li><li>Écran des joueurs sur un second écran</li></ul>
+      <div class="acts">
+        <a class="btn" href="cartographie.html">Ouvrir sans IA</a>
+        <a class="btn main" href="https://claude.ai/artifact/FdWhwMhcd1SZWCycdQ6Lmc" target="_blank" rel="noopener">Ouvrir dans Claude</a>
+      </div>
+    </article>
+    <article class="door">
+      <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="10" width="9" height="38" rx="2" fill="#e0653f"/><rect x="19" y="14" width="9" height="34" rx="2" fill="#e9c46a"/><rect x="30" y="8" width="9" height="40" rx="2" fill="#8fb3a0"/><path d="M41 16l7 2-8 31-7-2Z" fill="#b9b29f"/><path d="M4 50h48" stroke="#efe6d2" stroke-width="3"/></svg>
+      <span class="tag soon">En préparation</span>
+      <h3>La Bibliothèque d'aventures</h3>
+      <p>Ranger et retrouver toutes les aventures, puis les jouer sans IA à la Table ou les confier au MJ Claude.</p>
+      <div class="acts"><a class="btn" aria-disabled="true" href="#portes">Bientôt ouverte</a></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.world{border-top:4px solid var(--c);background:var(--card);border-radius:4px 4px 12px 12px;padding:20px}
+.world h3{font-size:21px}.world p{margin:0;color:var(--muted);font-size:16px}
+.dur{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
+.dur li{font:500 16px var(--fu);border:1px solid var(--line);border-radius:999px;padding:8px 16px;white-space:nowrap}
+@media(max-width:900px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.worlds{grid-template-columns:1fr}}
+</style>
+<section class="band" id="mondes"><div class="wrap">
+  <h2>Les mondes</h2>
+  <p class="lead">La première vague d'aventures toutes prêtes couvre quatre mondes, avec deux aventures à embranchements pour chacun. D'autres viendront.</p>
+  <div class="worlds">
+    <div class="world" style="--c:#e9c46a"><h3>Fantasy classique</h3><p>Épées, sortilèges et tavernes : l'heroic fantasy des grands récits.</p></div>
+    <div class="world" style="--c:#e0653f"><h3>Rise of the Limitless Necromancer</h3><p>Un monde sombre où la magie des morts change les règles.</p></div>
+    <div class="world" style="--c:#8fb3a0"><h3>Portails et Chasseurs</h3><p>Des portails s'ouvrent, des chasseurs s'y aventurent.</p></div>
+    <div class="world" style="--c:#c9b98f"><h3>L'Autre Monde</h3><p>Passer de l'autre côté et tout recommencer.</p></div>
+  </div>
+  <ul class="dur" aria-label="Durées de partie"><li>20 min</li><li>45 min</li><li>1 h</li><li>2 h</li><li>Campagne 4 h</li><li>Campagne 8 h</li></ul>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:24px}
+.steps h3{font-size:22px;color:var(--gold)}
+.steps p,.steps li{color:var(--ink)}
+.steps ol{padding-inline-start:22px;margin:0}
+.note{margin-top:28px;padding:16px 20px;border-inline-start:4px solid var(--wax);background:var(--card);border-radius:0 12px 12px 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="mode-emploi" style="background:var(--bg2)"><div class="wrap">
+  <h2>Mode d'emploi</h2>
+  <p class="lead">Deux façons de jouer, selon que vous avez ou non un Maître du Jeu IA.</p>
+  <div class="steps">
+    <div>
+      <h3>Jouer sans IA (sur ce site)</h3>
+      <ol>
+        <li>Cliquez sur « Jouer sans IA » sous La Table du Conteur.</li>
+        <li>Choisissez un monde, puis une aventure toute prête ou le donjon automatique.</li>
+        <li>Choisissez la durée de la partie et créez vos héros.</li>
+        <li>Lancez les dés : l'oracle et les monstres jouent tout seuls.</li>
+      </ol>
+      <p>Aucun compte n'est nécessaire. Votre partie est enregistrée dans votre navigateur, sur cet appareil uniquement.</p>
     </div>
-
-    <div class="mondes">
-
-      <!-- La Table du Conteur -->
-      <article class="carte">
-        <div class="symbole">🎲</div>
-        <h2>La Table du Conteur</h2>
-        <p>La table de jeu de rôle : on crée ses personnages, on choisit un monde et on vit une aventure.</p>
-        <ul>
-          <li><strong>Avec le MJ Claude</strong> : l'intelligence artificielle raconte l'histoire et réagit à tout ce que vous faites.</li>
-          <li><strong>Sans IA</strong> : des aventures toutes prêtes à embranchements, à jouer sans compte Claude.</li>
-        </ul>
-        <div class="actions">
-          <a class="bouton" href="https://claude.ai/artifact/6bpzipj6Hiu9q4Nu9wnWL7" target="_blank" rel="noopener">Jouer avec le MJ Claude</a>
-          <span class="bouton bientot">Jouer sans IA : bientôt sur le site</span>
-          <p class="note">Le MJ Claude demande un compte Claude (même gratuit) et une invitation.</p>
-        </div>
-      </article>
-
-      <!-- La Cartographie -->
-      <article class="carte">
-        <div class="symbole">🗺️</div>
-        <h2>La Cartographie</h2>
-        <p>Les cartes des aventures : plans de donjons, cartes de régions et plateaux de combat.</p>
-        <ul>
-          <li>Une vue complète pour le maître du jeu.</li>
-          <li>Une vue pour les joueurs, où le brouillard se lève au fil de l'exploration.</li>
-        </ul>
-        <div class="actions">
-          <span class="bouton bientot">Bientôt sur le site</span>
-        </div>
-      </article>
-
-      <!-- La Bibliothèque d'aventures -->
-      <article class="carte">
-        <div class="symbole">📜</div>
-        <h2>La Bibliothèque d'aventures</h2>
-        <p>Toutes les aventures rangées au même endroit, prêtes à être jouées.</p>
-        <ul>
-          <li>Chaque aventure a sa fiche : le scénario pour le MJ Claude et le chemin à embranchements pour jouer sans IA.</li>
-          <li>On choisit une aventure, puis on l'envoie à la Table du Conteur.</li>
-        </ul>
-        <div class="actions">
-          <span class="bouton bientot">Bientôt sur le site</span>
-        </div>
-      </article>
-
+    <div>
+      <h3>Jouer avec le MJ Claude</h3>
+      <ol>
+        <li>Demandez une invitation à l'auteur.</li>
+        <li>Connectez-vous à votre compte Claude (le compte gratuit suffit pour ouvrir la Table).</li>
+        <li>Cliquez sur « Jouer avec le MJ Claude » : la Table s'ouvre dans Claude.</li>
+        <li>Le Maître du Jeu raconte l'histoire et réagit à vos choix.</li>
+      </ol>
+      <p>Le MJ Claude consomme des messages de votre compte Claude ; les modes sans IA, non.</p>
     </div>
+  </div>
+  <p class="note"><b>La Cartographie</b> s'ouvre aussi sans IA sur ce site : vous dessinez vos cartes, vous cachez sous le brouillard ce que les héros n'ont pas découvert, et « Ouvrir l'écran des joueurs » affiche la carte des joueurs dans une seconde fenêtre (un autre écran ou une télé). Vos cartes restent dans votre navigateur ; « Exporter toutes les cartes » les garde dans un fichier. La préparation des cartes par Claude reste dans la version Claude.</p>
+</div></section>
 
-    <section class="texte" id="mode-emploi">
-      <h2>Mode d'emploi</h2>
-      <p>Bienvenue ! Ce site réunit tout ce qu'il faut pour jouer aux aventures des Mondes d'Uncaslemohican, sur ordinateur, tablette ou téléphone.</p>
+<style>
+.foot{background:#0f1a15;border-top:1px solid var(--line)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.foot p{margin:0 0 .6em;color:var(--muted);font-size:16px}
+.foot .copy{font:400 14px var(--fu);color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:8px;grid-column:1/-1}
+.foot nav{display:flex;flex-direction:column;gap:2px}
+.foot nav a{font:500 16px var(--fu);color:var(--ink);text-decoration:none;min-height:40px;display:flex;align-items:center}
+@media(max-width:600px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot" id="auteur"><div class="wrap">
+  <div>
+    <h3>L'auteur</h3>
+    <p>Uncaslemohican crée ces mondes pour jouer en famille et entre amis, et pour apprendre le métier de Maître du Jeu. La science-fiction et l'heroic fantasy y tiennent une bonne place.</p>
+  </div>
+  <nav aria-label="Pied de page"><a href="#accueil">Accueil</a><a href="#portes">Les portes</a><a href="#mondes">Les mondes</a><a href="#mode-emploi">Mode d'emploi</a></nav>
+  <p class="copy">© 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés. Reproduction, modification ou diffusion interdites sans l'accord écrit de l'auteur.</p>
+</div></footer>
 
-      <h3>1. Choisir sa façon de jouer</h3>
-      <ul>
-        <li><strong>Avec le MJ Claude</strong> : cliquez sur « Jouer avec le MJ Claude » dans la carte de la Table du Conteur. La Table s'ouvre dans Claude. Il faut être connecté à un compte Claude et avoir reçu une invitation de l'auteur du site.</li>
-        <li><strong>Sans IA</strong> : bientôt, les aventures toutes prêtes se joueront directement ici, sans compte et sans rien installer.</li>
-      </ul>
-
-      <h3>2. Les trois espaces</h3>
-      <ul>
-        <li><strong>La Bibliothèque d'aventures</strong> : on y choisit l'aventure à jouer.</li>
-        <li><strong>La Table du Conteur</strong> : on y joue l'aventure, avec ou sans le MJ Claude.</li>
-        <li><strong>La Cartographie</strong> : on y suit les lieux de l'aventure sur une carte.</li>
-      </ul>
-
-      <h3>3. Les boutons « Bientôt sur le site »</h3>
-      <p>Ils indiquent les parties du site qui sont en cours de construction. Ils deviendront des boutons rouges cliquables dès qu'elles seront prêtes.</p>
-
-      <h3>4. Retrouver le site</h3>
-      <p>Ajoutez cette page à vos favoris, ou sur l'écran d'accueil de votre téléphone (menu du navigateur, puis « Ajouter à l'écran d'accueil »).</p>
-    </section>
-
-    <section class="texte" id="nouveautes">
-      <h2>Nouveautés</h2>
-      <ul>
-        <li><strong>8 décembre 2026</strong> : ouverture du site et de sa page d'accueil. Le bouton « Jouer avec le MJ Claude » ouvre la Table du Conteur.</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p class="copyright">© 2026 Uncaslemohican. Tous droits réservés.</p>
-    <p>Les Mondes d'Uncaslemohican : La Table du Conteur, la Cartographie et la Bibliothèque d'aventures.</p>
-  </footer>
-
-</div>
 </body>
 </html>

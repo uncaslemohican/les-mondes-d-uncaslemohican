@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Cartographie de la Table du Conteur - © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés. Reproduction, modification ou diffusion interdites sans l'accord écrit de l'auteur. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartographie · Les Mondes d'Uncaslemohican</title><meta name="claude:search" content="Outil de cartographie pour le jeu de rôle sur table, en français : le meneur dessine des plans de donjon, des cartes de région et des plateaux de combat, cache les lieux sous un brouillard et les dévoile aux joueurs au fil de la partie, sur un second écran. Fonctionne sans compte, les cartes restent dans le navigateur."><script>window.__CARTO_SITE = true;</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Thierry JACQUEMET (Uncaslemohican)">
+<meta name="copyright" content="© 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : une table de MJ — barre de titre, outils au-dessus de la carte, fiche de la sélection à droite (dessous sur téléphone). */
+:root{
+  --bg:#E9ECE6; --surface:#F7F8F4; --surface-2:#DFE4DC; --line:#C3CABF;
+  --ink:#1E282B; --ink-soft:#56635F;
+  --accent:#2C5D63; --accent-ink:#F4F7F5; --secret:#9A3B2A;
+  --fog:#2E363B; --fog-soft:rgba(46,54,59,.42);
+  --z-room:#E4D9C3; --z-cave:#CFC6B5; --z-out:#C9D8BC; --z-stroke:#4A4238;
+  --forest:#7E9C6A; --forest-dark:#4F6B42; --water:#8DB3C7; --water-dark:#4D7C96;
+  --rock:#A39B90; --snow:#F4F2EC; --village:#B5683F;
+  --t-sol:#E6DDCB; --t-mur:#5B544C; --t-eau:#94BBCD; --t-arbres:#86A473; --t-gouffre:#1C1F21;
+  --tok-hero:#2C5D63; --tok-monstre:#9A3B2A; --tok-pnj:#7A6A3A;
+  --d-rock:#45403B; --d-rock-2:#57514A; --d-wall-pierre:#26221F; --d-wall-bois:#2E2117; --d-wall-organique:#4A1D25; --d-wall-terre:#2C251E;
+  --d-stone:#D8D1C2; --d-stone-line:#B5AB98; --d-wood:#C9A574; --d-wood-line:#9E7A4C; --d-flesh:#E3B7AE; --d-vein:#B9776E;
+  --d-earth:#C8B391; --d-earth-dot:#A08B69; --d-door:#9A6B3C; --d-ink:#1E1A17; --d-plate:#F3EEE4; --d-out-edge:#6F8A5B; --d-on-rock:#E6E0D6;
+  --f-display:"Alegreya SC", "Palatino Linotype", Georgia, serif;
+  --f-body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151A1C; --surface:#1E2528; --surface-2:#273034; --line:#38433F;
+  --ink:#E2E6DE; --ink-soft:#9BA8A2;
+  --accent:#7DB2AE; --accent-ink:#0F1A1B; --secret:#D98670;
+  --fog:#0A0D0E; --fog-soft:rgba(5,7,8,.55);
+  --z-room:#5A5244; --z-cave:#4C4740; --z-out:#46543E; --z-stroke:#D8CDB8;
+  --forest:#4E6A41; --forest-dark:#88A877; --water:#3D6377; --water-dark:#8CB6CC;
+  --rock:#6E675F; --snow:#D9D5CC; --village:#D08A5E;
+  --t-sol:#4A4438; --t-mur:#B5AB9C; --t-eau:#3B6174; --t-arbres:#4C6840; --t-gouffre:#050607;
+  --tok-hero:#4E9A9F; --tok-monstre:#C25E47; --tok-pnj:#A8924E;
+  --d-rock:#1A1816; --d-rock-2:#2A2622; --d-wall-pierre:#0E0C0B; --d-wall-bois:#120C08; --d-wall-organique:#2A0C12; --d-wall-terre:#100D0A;
+  --d-stone:#6E675C; --d-stone-line:#585248; --d-wood:#6E5537; --d-wood-line:#574129; --d-flesh:#7A4A45; --d-vein:#A0625A;
+  --d-earth:#6B5C45; --d-earth-dot:#574A36; --d-door:#B07A44; --d-ink:#F1ECE2; --d-plate:#1E1A17; --d-out-edge:#4F6B42; --d-on-rock:#CFC8BC;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#151A1C; --surface:#1E2528; --surface-2:#273034; --line:#38433F;
+  --ink:#E2E6DE; --ink-soft:#9BA8A2;
+  --accent:#7DB2AE; --accent-ink:#0F1A1B; --secret:#D98670;
+  --fog:#0A0D0E; --fog-soft:rgba(5,7,8,.55);
+  --z-room:#5A5244; --z-cave:#4C4740; --z-out:#46543E; --z-stroke:#D8CDB8;
+  --forest:#4E6A41; --forest-dark:#88A877; --water:#3D6377; --water-dark:#8CB6CC;
+  --rock:#6E675F; --snow:#D9D5CC; --village:#D08A5E;
+  --t-sol:#4A4438; --t-mur:#B5AB9C; --t-eau:#3B6174; --t-arbres:#4C6840; --t-gouffre:#050607;
+  --tok-hero:#4E9A9F; --tok-monstre:#C25E47; --tok-pnj:#A8924E;
+  --d-rock:#1A1816; --d-rock-2:#2A2622; --d-wall-pierre:#0E0C0B; --d-wall-bois:#120C08; --d-wall-organique:#2A0C12; --d-wall-terre:#100D0A;
+  --d-stone:#6E675C; --d-stone-line:#585248; --d-wood:#6E5537; --d-wood-line:#574129; --d-flesh:#7A4A45; --d-vein:#A0625A;
+  --d-earth:#6B5C45; --d-earth-dot:#574A36; --d-door:#B07A44; --d-ink:#F1ECE2; --d-plate:#1E1A17; --d-out-edge:#4F6B42; --d-on-rock:#CFC8BC;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:12px 28px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:1.55rem;margin:0;letter-spacing:.01em;text-wrap:balance}
+.brand small{color:var(--ink-soft);font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
+textarea{width:100%;min-height:96px;resize:vertical}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--secret);border-color:var(--secret)}
+.btn.danger.armed{background:var(--secret);color:var(--surface)}
+.btn[disabled]{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.status{font-size:.82rem;color:var(--ink-soft)}
+.status b{color:var(--ink);font-weight:500}
+.cast{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface-2);border-radius:8px;padding:8px 12px}
+.cast .live{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.cast .live.on{color:var(--accent)}
+.cast .live.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+@media (max-width:860px){.work{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);align-items:center}
+.tools .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.tool{border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tool:hover{border-color:var(--line)}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--z-stroke);display:inline-block}
+.hint{font-size:.85rem;color:var(--ink-soft);padding:6px 10px 0}
+.canvas-wrap{overflow:auto;padding:8px}
+svg.map{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+svg.map text{font-family:var(--f-body);fill:var(--ink)}
+svg.map .lbl{font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+svg.map .dlbl{font-weight:700;fill:var(--d-ink);paint-order:stroke;stroke:var(--d-plate);stroke-width:4px;stroke-linejoin:round}
+svg.map .dlbl-s{fill:var(--d-ink);font-style:italic;paint-order:stroke;stroke:var(--d-plate);stroke-width:3px}
+svg.map .dlbl-rock{fill:var(--d-on-rock)}
+svg.map .coord{font-family:var(--f-mono);font-size:13px;fill:var(--ink-soft)}
+aside.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h2{font-family:var(--f-display);font-size:1.15rem;margin:0}
+.panel h3{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:6px 0 0;font-weight:500}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.85rem;color:var(--ink-soft)}
+.field.inline{flex-direction:row;align-items:center;gap:8px}
+.secret-note{border-left:3px solid var(--secret);padding-left:10px}
+.secret-note label{color:var(--secret)}
+.muted{color:var(--ink-soft);font-size:.9rem;margin:0}
+.empty{padding:40px 20px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.empty h2{font-family:var(--f-display);margin:0;font-size:1.4rem}
+.empty p{max-width:52ch;margin:0;color:var(--ink-soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%;max-width:720px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.card:hover{border-color:var(--accent)}
+.card b{font-family:var(--f-display);font-size:1.05rem}
+.card span{font-size:.88rem;color:var(--ink-soft)}
+footer.save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+footer.save .lab{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+.player-head{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.player-head .eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.player-head h2{font-family:var(--f-display);font-size:1.6rem;margin:0;text-wrap:balance}
+.genbox{width:100%;max-width:720px;text-align:left;display:flex;flex-direction:column;gap:10px;border:1px solid var(--accent);border-radius:10px;padding:14px;background:var(--bg)}
+.genbox textarea{min-height:110px}
+.help{padding:18px;display:flex;flex-direction:column;gap:16px}
+.help-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.help-head h2{font-family:var(--f-display);font-size:1.5rem;margin:2px 0 4px;text-wrap:balance}
+.help-head p{max-width:62ch}
+.eyebrow-h{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.help-sec{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.help-sec h3{font-family:var(--f-display);font-size:1.15rem;margin:0}
+.help-sec p{margin:0;max-width:65ch}
+.help-sec ul,.help-sec ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+#helpBtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.taleimport{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px dashed var(--line);border-radius:8px;padding:10px}
+.taleimport p{margin:0;min-width:0;overflow-wrap:anywhere}
+.gen-title{font-family:var(--f-display);font-size:1.15rem}
+.stackish{display:flex;flex-direction:column;gap:4px}
+.err{color:var(--secret);margin:0;font-size:.95rem}
+.review{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:1px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--surface)}
+.review b{font-family:var(--f-display);font-size:1.05rem}
+.sitebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:8px;padding:8px 12px;font-size:.92rem}.sitebar a{color:inherit}.siteintro{border:2px solid var(--accent);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.siteintro ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}body.joueurs .sitebar,body.joueurs footer.cr{display:none}.cr{text-align:center;font-size:.8rem;color:var(--ink-soft);padding-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom, 0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.9rem;z-index:20}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translate(-50%,6px)}}}
+</style>
+
+<div class="app" id="app">
+  <div class="sitebar" id="sitebar"><span><b>Version du site</b> : sans IA et sans compte Claude. Vos cartes restent dans ce navigateur.</span><a class="btn primary" href="index.html">← Retour au site</a></div>
+  <header class="top">
+    <div class="brand"><h1>Cartographie</h1><small id="subtitle">de la Table du Conteur</small></div>
+    <div class="row" id="topControls"></div>
+  </header>
+  <div id="main"><div class="empty"><h2>Ouverture de la table…</h2><p>Les cartes arrivent.</p></div></div>
+  <footer class="cr">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version du 08/11/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+/* ============ Modèle ============ */
+const TYPES = {
+  lieux:  {label:"Plan de lieux", desc:"Salles, taverne, crypte… reliées par des passages."},
+  region: {label:"Carte de région", desc:"Villages, routes, forêts et montagnes pour les voyages."},
+  combat: {label:"Plateau de combat", desc:"Une grille où placer héros et monstres."}
+};
+const KINDS = {
+  lieux: {
+    salle:{label:"Salle", shape:"rect", w:170, h:110, fill:"--z-room"},
+    grotte:{label:"Grotte / tour", shape:"ellipse", w:150, h:120, fill:"--z-cave"},
+    exterieur:{label:"Extérieur", shape:"rect", w:210, h:140, fill:"--z-out"}
+  },
+  region: {
+    village:{label:"Village", shape:"village", w:46, h:46},
+    ville:{label:"Ville", shape:"village", w:74, h:74},
+    foret:{label:"Forêt", shape:"forest", w:230, h:140},
+    montagne:{label:"Montagne", shape:"mountain", w:130, h:100},
+    lac:{label:"Lac", shape:"lake", w:170, h:100},
+    lieu:{label:"Lieu", shape:"pin", w:36, h:36}
+  }
+};
+const LINKS = {
+  lieux: {passage:{label:"Passage"}, porte:{label:"Porte"}, secret:{label:"Passage secret"}},
+  region:{route:{label:"Route"}, sentier:{label:"Sentier"}, riviere:{label:"Rivière"}}
+};
+const TERRAINS = {sol:"Sol", mur:"Mur", eau:"Eau", arbres:"Arbres", gouffre:"Gouffre"};
+const SIDES = {hero:"Héros", monstre:"Monstre", pnj:"PNJ"};
+const VB = {w:1200, h:800};
+const CS = 50;
+const LS_KEY = "cartographie.cartes.v1";
+
+const S = {
+  role:"loading", local:false, db:null, uid:null, dl:null,
+  maps:{}, currentId:null, view:"mj",
+  tool:"select", kind:null, linkKind:null, brush:"sol", side:"monstre",
+  linkFrom:null, sel:null, drag:null, paint:null,
+  projectedId:null, publicView:null, playerView:null, playerLoaded:false,
+  pending:0, dirty:new Set(), armedDelete:false, slow:false,
+  help:false,
+  sample:null, gen:{busy:false, ctl:null, msg:"", err:"", desc:"", type:"auto", size:"moyenne", fileName:"", visited:true}, reviewIds:[]
+};
+
+const uid8 = () => Math.random().toString(36).slice(2,10);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const cur = () => S.maps[S.currentId] || null;
+const colLetter = i => i < 26 ? String.fromCharCode(65+i) : "A"+String.fromCharCode(65+i-26);
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
+
+/* ============ Modèles de départ ============ */
+function newMap(type, name){
+  const m = {id:uid8(), name:name || "Nouvelle carte", type, updatedAt:Date.now(), notes:""};
+  if (type === "combat"){
+    m.cols = 16; m.rows = 10;
+    m.terrain = Array(m.cols*m.rows).fill("sol");
+    m.revealed = Array(m.cols*m.rows).fill(false);
+    m.tokens = [];
+  } else {
+    m.zones = []; m.links = [];
+    if (type === "region") m.scale = "1 case = une demi-journée de marche";
+  }
+  return m;
+}
+function zone(kindSet, kind, x, y, name, extra){
+  const k = KINDS[kindSet][kind];
+  return Object.assign({id:uid8(), kind, x, y, w:k.w, h:k.h, name, notes:"", revealed:false}, extra||{});
+}
+function exampleMap(type){
+  if (type === "lieux"){
+    const m = newMap("lieux","La crypte du vieux moulin (exemple)");
+    const a = zone("lieux","exterieur",170,400,"Cour du moulin",{revealed:true,notes:"Les héros arrivent ici à la tombée de la nuit."});
+    const b = zone("lieux","salle",470,400,"Salle des meules",{revealed:true,notes:"Une trappe sous la meule ouest."});
+    const c = zone("lieux","salle",470,160,"Grenier",{notes:"Un nid de chauves-souris géantes."});
+    const d = zone("lieux","grotte",780,520,"Crypte",{notes:"Le nécromancien Malric. 3 squelettes."});
+    const e = zone("lieux","salle",1010,300,"Chambre du trésor",{notes:"Coffre piégé (aiguille empoisonnée). 120 pièces d'or."});
+    m.zones = [a,b,c,d,e];
+    m.links = [
+      {id:uid8(),from:a.id,to:b.id,kind:"porte",revealed:false},
+      {id:uid8(),from:b.id,to:c.id,kind:"passage",revealed:false},
+      {id:uid8(),from:b.id,to:d.id,kind:"secret",revealed:false},
+      {id:uid8(),from:d.id,to:e.id,kind:"passage",revealed:false}
+    ];
+    m.notes = "Exemple à modifier ou supprimer.";
+    return m;
+  }
+  if (type === "region"){
+    const m = newMap("region","La vallée de Brume (exemple)");
+    const z = [
+      zone("region","village",200,560,"Pierrelune",{revealed:true,notes:"Point de départ. L'aubergiste sait où est la tour."}),
+      zone("region","foret",500,430,"Bois des Murmures",{notes:"Des loups la nuit."}),
+      zone("region","montagne",880,200,"Pic du Corbeau"),
+      zone("region","lac",820,560,"Lac d'Argent",{notes:"Une nymphe garde l'île."}),
+      zone("region","ville",1030,420,"Haute-Rive"),
+      zone("region","lieu",640,170,"Tour en ruine",{notes:"Repaire du sorcier."})
+    ];
+    m.zones = z;
+    m.links = [
+      {id:uid8(),from:z[0].id,to:z[1].id,kind:"route",revealed:false},
+      {id:uid8(),from:z[1].id,to:z[4].id,kind:"route",revealed:false},
+      {id:uid8(),from:z[1].id,to:z[5].id,kind:"sentier",revealed:false},
+      {id:uid8(),from:z[2].id,to:z[3].id,kind:"riviere",revealed:false}
+    ];
+    return m;
+  }
+  const m = newMap("combat","Embuscade au gué (exemple)");
+  const set = (c,r,t)=>{ if(c>=0&&c<m.cols&&r>=0&&r<m.rows) m.terrain[r*m.cols+c]=t; };
+  for (let r=0;r<m.rows;r++){ set(7,r,"eau"); set(8,r,"eau"); }
+  set(7,4,"sol"); set(8,4,"sol"); set(7,5,"sol"); set(8,5,"sol");
+  [[11,1],[12,1],[12,2],[13,2],[11,7],[12,8],[13,7],[14,8]].forEach(([c,r])=>set(c,r,"arbres"));
+  [[2,1],[3,1],[2,8]].forEach(([c,r])=>set(c,r,"mur"));
+  for (let r=0;r<m.rows;r++) for (let c=0;c<9;c++) m.revealed[r*m.cols+c]=true;
+  m.tokens = [
+    {id:uid8(),name:"Aldric",side:"hero",c:3,r:4,hidden:false},
+    {id:uid8(),name:"Lyra",side:"hero",c:4,r:5,hidden:false},
+    {id:uid8(),name:"Gobelin 1",side:"monstre",c:12,r:3,hidden:true},
+    {id:uid8(),name:"Gobelin 2",side:"monstre",c:13,r:6,hidden:true}
+  ];
+  m.notes = "Les gobelins attaquent quand les héros traversent le gué.";
+  return m;
+}
+
+/* ============ Claude prépare la carte ============ */
+const GEN_SIZES = {petite:"petite (4 à 5 lieux, ou grille 12 × 8)", moyenne:"moyenne (6 à 8 lieux, ou grille 16 × 10)", grande:"grande (9 à 12 lieux, ou grille 20 × 14)"};
+function genPrompt(desc, type, size, fromTale){
+  const fog = fromTale
+    ? "Le texte est le récit d'une partie de La Table du Conteur déjà commencée. Dessine les lieux qui y apparaissent (et ceux qu'il annonce). Brouillard : les lieux où les héros sont déjà allés sont visibles (\"revealed\": true) ; ceux qu'ils n'ont pas encore atteints restent cachés. Dans les notes, rappelle ce qui s'y est passé et ce qui reste à découvrir."
+    : "Brouillard : seul le point de départ des héros est visible (\"revealed\": true). Tout le reste est caché.";
+  const want = type==="auto"
+    ? "Choisis toi-même ce qui sert le mieux cette aventure : un plan de lieux (donjon, bâtiment, souterrain), une carte de région (voyage), un plateau de combat, ou au plus DEUX cartes complémentaires (par exemple la région à traverser puis le donjon final). Si l'aventure n'a pas besoin de carte précise, fais une seule carte simple."
+    : `Fais UNE seule carte de type « ${type} ».`;
+  return `Tu es l'assistant d'un meneur de jeu débutant qui prépare une partie de jeu de rôle avec son fils adolescent. Tu prépares la ou les cartes de l'aventure décrite ci-dessous, en français.
+
+AVENTURE :
+"""
+${desc.length > 60000 ? desc.slice(0, 8000) + "\n[…]\n" + desc.slice(-50000) : desc}
+"""
+
+CE QUE TU DOIS FAIRE :
+${want}
+Taille souhaitée : ${GEN_SIZES[size]}.
+Mets dans les notes secrètes ce que le MJ doit savoir et que les joueurs ignorent : pièges, monstres, PNJ, indices, trésors, ce qui se passe quand on entre. Notes courtes (1 à 3 phrases), concrètes et utilisables en jeu.
+${fog}
+
+FORMAT : réponds uniquement avec un objet JSON de cette forme :
+{"maps":[ CARTE, ... ]}
+
+Une CARTE de type "lieux" (plan de lieux) ou "region" (carte de région) :
+{"type":"lieux","name":"Nom de la carte","notes":"Vue d'ensemble pour le MJ",
+ "zones":[{"key":"z1","kind":"salle","name":"Salle des gardes","x":300,"y":400,"notes":"…","revealed":false}],
+ "links":[{"from":"z1","to":"z2","kind":"porte"}]}
+- Pour "lieux" : la carte est dessinée comme un vrai plan de donjon (salles murées, couloirs, portes). kind des zones parmi "salle" (pièce rectangulaire), "grotte" (cavité aux contours irréguliers, salle organique ou naturelle), "exterieur" (rue, cour, clairière) ; kind des liaisons parmi "passage" (couloir ouvert), "porte", "secret". Donne à chaque zone "w" (largeur 110 à 300) et "h" (hauteur 80 à 220) selon sa taille réelle : un boyau étroit, une petite niche ou une grande salle n'ont pas la même taille. Ajoute à la carte "matiere" parmi "pierre" (donjon, château, crypte), "bois" (maison, auberge, navire), "organique" (créature vivante, chair, racines), "terre" (grotte naturelle, mine).
+- Pour "region" : kind des zones parmi "village", "ville", "foret", "montagne", "lac", "lieu" (ruine, tour, temple…) ; kind des liaisons parmi "route", "sentier", "riviere". Ajoute "scale":"1 case = une demi-journée de marche" (ou une autre échelle adaptée).
+- Coordonnées : x de 120 à 1080, y de 100 à 700. Les lieux ne doivent pas se chevaucher : l'écart entre deux centres doit dépasser la somme de leurs demi-tailles d'au moins 70 (place pour un couloir), et au moins 230 d'écart horizontal ou 170 d'écart vertical entre deux salles, 250 entre deux forêts ou lacs. Dispose-les de façon lisible, dans l'ordre de l'aventure de gauche à droite.
+- Chaque liaison relie deux "key" existantes.
+
+Une CARTE de type "combat" (plateau de combat) :
+{"type":"combat","name":"…","notes":"…","cols":16,"rows":10,
+ "terrain":["................", "....##.....~~...", …],
+ "revealed":[{"c1":0,"r1":0,"c2":7,"r2":9}],
+ "tokens":[{"name":"Gobelin 1","side":"monstre","c":12,"r":3,"hidden":true}]}
+- "terrain" : exactement "rows" chaînes de "cols" caractères : "." sol, "#" mur, "~" eau, "T" arbres, "O" gouffre.
+- "revealed" : rectangles de cases visibles par les joueurs au départ (colonnes c1..c2 et lignes r1..r2, à partir de 0).
+- "tokens" : les monstres et PNJ (side "monstre" ou "pnj"), les monstres "hidden": true. Ne place pas les héros des joueurs.`;
+}
+function fromClaude(raw){
+  const out = [];
+  const list = raw && Array.isArray(raw.maps) ? raw.maps : (raw && raw.type ? [raw] : []);
+  list.slice(0, 2).forEach(c=>{
+    if (!c || !TYPES[c.type]) return;
+    const m = newMap(c.type, String(c.name||TYPES[c.type].label).slice(0,80));
+    m.notes = String(c.notes||"").slice(0,2000);
+    if (c.type === "combat"){
+      const cols = Math.max(6, Math.min(30, parseInt(c.cols)||16)), rows = Math.max(6, Math.min(20, parseInt(c.rows)||10));
+      const T = {".":"sol","#":"mur","~":"eau","T":"arbres","O":"gouffre"};
+      m.cols = cols; m.rows = rows;
+      m.terrain = Array(cols*rows).fill("sol"); m.revealed = Array(cols*rows).fill(false);
+      (Array.isArray(c.terrain)?c.terrain:[]).slice(0,rows).forEach((line,r)=>{ String(line).slice(0,cols).split("").forEach((ch,col)=>{ m.terrain[r*cols+col] = T[ch] || "sol"; }); });
+      (Array.isArray(c.revealed)?c.revealed:[]).forEach(b=>{
+        const c1=Math.max(0,Math.min(cols-1,+b.c1||0)), c2=Math.max(0,Math.min(cols-1,+b.c2||0)), r1=Math.max(0,Math.min(rows-1,+b.r1||0)), r2=Math.max(0,Math.min(rows-1,+b.r2||0));
+        for (let r=Math.min(r1,r2); r<=Math.max(r1,r2); r++) for (let col=Math.min(c1,c2); col<=Math.max(c1,c2); col++) m.revealed[r*cols+col]=true;
+      });
+      m.tokens = (Array.isArray(c.tokens)?c.tokens:[]).slice(0,30).map(t=>({id:uid8(), name:String(t.name||"Monstre").slice(0,40), side:SIDES[t.side]?t.side:"monstre",
+        c:Math.max(0,Math.min(cols-1,parseInt(t.c)||0)), r:Math.max(0,Math.min(rows-1,parseInt(t.r)||0)), hidden:t.hidden!==false && t.side!=="hero"}));
+    } else {
+      const ks = KINDS[c.type], ls = LINKS[c.type], keyToId = {};
+      m.zones = (Array.isArray(c.zones)?c.zones:[]).slice(0,16).map((z,i)=>{
+        const kind = ks[z.kind] ? z.kind : Object.keys(ks)[0];
+        const zz = zone(c.type, kind, Math.round(Math.max(80,Math.min(1120,+z.x||200+i*150))), Math.round(Math.max(70,Math.min(730,+z.y||400))),
+          String(z.name||ks[kind].label).slice(0,60), {notes:String(z.notes||"").slice(0,1500), revealed:!!z.revealed});
+        if (+z.w > 0) zz.w = Math.round(Math.max(70, Math.min(340, +z.w)));
+        if (+z.h > 0) zz.h = Math.round(Math.max(60, Math.min(260, +z.h)));
+        keyToId[String(z.key||("z"+i))] = zz.id; return zz;
+      });
+      m.links = (Array.isArray(c.links)?c.links:[]).map(l=>({id:uid8(), from:keyToId[String(l.from)], to:keyToId[String(l.to)], kind:ls[l.kind]?l.kind:Object.keys(ls)[0], revealed:false}))
+        .filter(l=>l.from && l.to && l.from!==l.to);
+      if (c.type==="region") m.scale = String(c.scale||m.scale).slice(0,80);
+      if (c.type==="lieux"){ m.style = "donjon"; m.mat = MATS[c.matiere] ? c.matiere : "pierre"; }
+      if (!m.zones.some(z=>z.revealed) && m.zones[0]) m.zones[0].revealed = true;
+    }
+    out.push(m);
+  });
+  return out;
+}
+async function generateMaps(){
+  const g = S.gen;
+  if (!S.sample || g.busy) return;
+  if (g.desc.trim().length < 15){ g.err = "Décrivez l'aventure en une ou deux phrases au moins."; renderAll(); return; }
+  g.busy = true; g.err = ""; g.msg = "Claude réfléchit à la carte… (souvent entre 20 secondes et 2 minutes)";
+  g.ctl = new AbortController(); renderAll();
+  try{
+    const raw = await S.sample.json(genPrompt(g.desc, g.type, g.size, !!g.fileName && g.visited), {signal:g.ctl.signal, cache:false,
+      onText:()=>{ if (g.msg.indexOf("dessine")<0){ g.msg = "Claude dessine la carte…"; const el=document.getElementById("genMsg"); if(el) el.textContent=g.msg; } }});
+    const maps = fromClaude(raw);
+    if (!maps.length) throw {code:"invalid_json"};
+    maps.forEach(m=>{ S.maps[m.id] = m; scheduleSave(m.id, 0); });
+    S.reviewIds = maps.map(m=>m.id);
+    S.currentId = maps[0].id; S.currentIdBack = null; S.sel = null; S.tool = "select"; S.view = "mj";
+    g.desc = ""; g.msg = ""; g.fileName = ""; g.taleSave = null;
+    toast(maps.length>1 ? "Claude a préparé 2 cartes" : "Carte préparée");
+  }catch(e){
+    const code = e && e.code;
+    g.msg = "";
+    if (code === "cancelled") g.err = "";
+    else if (code === "not_granted" || code === "sampling_disabled" || code === "not_declared" || code === "capability_disabled" || code === "capability_removed"){ g.err = "Claude n'est pas disponible ici. Vous pouvez dessiner la carte vous-même."; S.sample = null; }
+    else if (code === "rate_limited") g.err = "Trop de demandes pour l'instant. Réessayez dans quelques minutes.";
+    else if (code === "invalid_json") g.err = "La carte reçue était incomplète. Réessayez, ou demandez une carte plus petite.";
+    else if (code === "refused") g.err = "Claude n'a pas voulu préparer cette carte. Reformulez la description.";
+    else g.err = "La préparation a échoué. Réessayez.";
+  }
+  g.busy = false; g.ctl = null; renderAll();
+}
+/* Sauvegarde .json de La Table du Conteur → texte pour Claude */
+function isTableSave(o){ return !!(o && typeof o==="object" && o.config && Array.isArray(o.log)); }
+function hasScenario(o){
+  const sc = o && o.scenario; if (!sc) return false;
+  return ["accroche","enjeu","antagoniste","denouements"].some(k=>String(sc[k]||"").trim()) ||
+    ["lieux","scenes","pnjs","tresors"].some(k=>Array.isArray(sc[k]) && sc[k].length);
+}
+function taleFromSave(o, withSecrets){
+  const c = o.config || {}, sc = o.scenario || {}, L = [];
+  const clean = s => String(s||"").replace(/\s+\n/g,"\n").trim();
+  L.push("PARTIE DE LA TABLE DU CONTEUR : " + (c.titre || "sans titre"));
+  if (c.saveur) L.push("Univers : " + c.saveur + (c.monde ? " — " + c.monde : ""));
+  if (clean(o.contexte)) L.push("Point de départ : " + clean(o.contexte));
+  if (clean(o.resume)) L.push("\nRÉSUMÉ DE CE QUI S'EST PASSÉ :\n" + clean(o.resume));
+  if (withSecrets && hasScenario(o)){
+    L.push("\nPRÉPARATION SECRÈTE DU MJ (à mettre dans les notes secrètes, jamais visible des joueurs) :");
+    ["accroche","enjeu","antagoniste","fils","denouements","secours"].forEach(k=>{ if (clean(sc[k])) L.push(k + " : " + clean(sc[k])); });
+    (sc.lieux||[]).forEach(l=>L.push("Lieu prévu : " + [l.nom, l.aLire, l.details, l.dangers && ("dangers : "+l.dangers)].filter(x=>clean(x)).join(" | ")));
+    (sc.scenes||[]).forEach(s=>L.push("Scène prévue" + (s.faite?" (déjà jouée)":"") + " : " + [s.titre, s.lieu && ("lieu : "+s.lieu), s.aLire, s.objectif, s.obstacles, s.indices].filter(x=>clean(x)).join(" | ")));
+    (sc.pnjs||[]).forEach(p=>L.push("PNJ : " + [p.nom, p.role, p.apparence, p.secret, p.combat].filter(x=>clean(x)).join(" | ")));
+    (sc.tresors||[]).forEach(t=>L.push("Trésor : " + [t.nom, t.description, t.lieu].filter(x=>clean(x)).join(" | ")));
+  }
+  const log = (o.log||[]).filter(e => e && e.text && (e.t==="mj" || e.t==="action") && (withSecrets || !e.forMj));
+  if (log.length){
+    L.push("\nRÉCIT DE LA PARTIE (dans l'ordre) :");
+    log.forEach(e => L.push((e.t==="mj" ? "MJ : " : (e.who ? e.who : "Joueur") + " : ") + clean(e.text)));
+  }
+  return L.join("\n");
+}
+function loadTableSave(o, fileName){
+  const g = S.gen, secretsOk = hasScenario(o);
+  g.taleSave = o; g.fileName = fileName; g.visited = true; g.err = "";
+  g.secrets = secretsOk && (o.config||{}).mode !== "ia";
+  g.desc = taleFromSave(o, g.secrets);
+}
+function genHTML(){
+  if (!S.sample) return "";
+  const g = S.gen;
+  return `<div class="genbox">
+    <div class="stackish"><b class="gen-title">Claude prépare la carte</b>
+    <p class="muted">Décrivez l'aventure : où elle se passe, ce que les héros cherchent, les dangers. Vous pourrez tout relire et modifier avant de la montrer.</p></div>
+    <div class="field"><label for="genDesc">L'aventure</label><textarea id="genDesc" placeholder="Exemple : les héros partent du village de Pierrelune pour retrouver l'enfant du meunier, enlevé par des gobelins qui se cachent dans une vieille mine au-delà de la forêt."${g.busy?" disabled":""}>${esc(g.fileName ? "" : g.desc)}</textarea></div>
+    <div class="taleimport">
+      ${g.fileName
+        ? `<p><b>${g.taleSave ? "Partie importée" : "Récit importé"} :</b> ${esc(g.fileName)} <span class="muted">(${g.desc.length.toLocaleString("fr-FR")} caractères)</span></p>
+           <div class="field inline"><input type="checkbox" id="genVisited"${g.visited?" checked":""}${g.busy?" disabled":""}><label for="genVisited">Dévoiler les lieux où les héros sont déjà passés</label></div>
+           ${g.taleSave && hasScenario(g.taleSave) ? `<div class="field inline"><input type="checkbox" id="genSecrets"${g.secrets?" checked":""}${g.busy?" disabled":""}><label for="genSecrets">Utiliser les secrets de ma préparation (Atelier du MJ)</label></div>
+             ${(g.taleSave.config||{}).mode==="ia" ? `<p class="muted">Dans cette partie, Claude est le MJ : en cochant, vous découvrirez ses secrets.</p>` : ""}` : ""}
+           ${g.busy?"":`<button class="btn" id="genClearFile">Retirer ce récit</button>`}`
+        : `<label class="btn" for="genFile"${g.busy?' style="pointer-events:none;opacity:.5"':""}>Importer une partie de la Table du Conteur</label>
+           <span class="muted">La sauvegarde de la partie (.json) ou son récit (.md), exportés depuis « Parties » dans la Table.</span>`}
+      <input type="file" id="genFile" accept=".json,.md,.txt,.markdown,application/json,text/markdown,text/plain" hidden>
+    </div>
+    <div class="row">
+      <div class="field"><label for="genType">Sorte de carte</label><select id="genType"${g.busy?" disabled":""}>
+        <option value="auto"${g.type==="auto"?" selected":""}>Claude choisit selon l'histoire</option>
+        <option value="lieux"${g.type==="lieux"?" selected":""}>Plan de lieux (donjon, bâtiment)</option>
+        <option value="region"${g.type==="region"?" selected":""}>Carte de région</option>
+        <option value="combat"${g.type==="combat"?" selected":""}>Plateau de combat</option></select></div>
+      <div class="field"><label for="genSize">Taille</label><select id="genSize"${g.busy?" disabled":""}>
+        <option value="petite"${g.size==="petite"?" selected":""}>Petite</option>
+        <option value="moyenne"${g.size==="moyenne"?" selected":""}>Moyenne</option>
+        <option value="grande"${g.size==="grande"?" selected":""}>Grande</option></select></div>
+    </div>
+    <div class="row">
+      ${g.busy ? `<button class="btn" id="genStop">Arrêter</button><span class="muted" id="genMsg">${esc(g.msg)}</span>` : `<button class="btn primary" id="genGo">Préparer la carte</button>`}
+    </div>
+    ${g.err ? `<p class="err">${esc(g.err)}</p>` : ""}
+  </div>`;
+}
+function bindGen(){
+  const d = document.getElementById("genDesc"), t = document.getElementById("genType"), s = document.getElementById("genSize");
+  if (d) d.oninput = () => { if (S.gen.fileName){ S.gen.fileName = ""; } S.gen.desc = d.value; };
+  const f = document.getElementById("genFile");
+  if (f) f.onchange = () => { const file = f.files && f.files[0]; if (file) readTaleFile(file); };
+}
+function openTaleScreen(){
+  if (S.currentId) S.currentIdBack = S.currentId;
+  S.currentId = null; S.sel = null; S.help = false; S.view = "mj";
+}
+function readTaleFile(file, fromTop){
+    const rd = new FileReader();
+    rd.onload = () => {
+      const txt = String(rd.result || "").trim();
+      if (fromTop) openTaleScreen();
+      if (txt.length < 15){ S.gen.err = "Ce fichier est vide ou trop court."; renderAll(); return; }
+      let obj = null; if (txt[0] === "{") { try{ obj = JSON.parse(txt); }catch(_){} }
+      if (obj && isTableSave(obj)){ loadTableSave(obj, file.name); renderAll(); toast("Partie importée"); return; }
+      if (obj && (obj.maps || obj.app === "cartographie-table-du-conteur")){ S.gen.err = "Ce fichier est une sauvegarde de cartes : utilisez « Importer une sauvegarde », en bas de l'écran."; renderAll(); return; }
+      if (obj){ S.gen.err = "Ce fichier .json n'est pas une partie de La Table du Conteur."; renderAll(); return; }
+      S.gen.taleSave = null; S.gen.desc = txt; S.gen.fileName = file.name; S.gen.visited = true; S.gen.err = "";
+      renderAll(); toast("Récit importé");
+    };
+    rd.onerror = () => { S.gen.err = "Lecture du fichier impossible."; renderAll(); };
+    rd.readAsText(file);
+}
+function bindGenRest(){
+  const t = document.getElementById("genType"), s = document.getElementById("genSize");
+  const v = document.getElementById("genVisited"); if (v) v.onchange = () => { S.gen.visited = v.checked; };
+  const sx = document.getElementById("genSecrets"); if (sx) sx.onchange = () => { S.gen.secrets = sx.checked; S.gen.desc = taleFromSave(S.gen.taleSave, S.gen.secrets); renderAll(); };
+  const cl = document.getElementById("genClearFile"); if (cl) cl.onclick = () => { S.gen.fileName = ""; S.gen.desc = ""; S.gen.taleSave = null; renderAll(); };
+  if (t) t.onchange = () => { S.gen.type = t.value; };
+  if (s) s.onchange = () => { S.gen.size = s.value; };
+  const go = document.getElementById("genGo"); if (go) go.onclick = generateMaps;
+  const st = document.getElementById("genStop"); if (st) st.onclick = () => S.gen.ctl && S.gen.ctl.abort();
+}
+
+/* ============ Vue des joueurs (ce qui sort de chez le MJ) ============ */
+function project(m){
+  if (!m) return null;
+  const base = {id:m.id, name:m.name, type:m.type};
+  if (m.type === "combat"){
+    return Object.assign(base, {cols:m.cols, rows:m.rows,
+      terrain:m.terrain.map((t,i)=>m.revealed[i]?t:null),
+      tokens:m.tokens.filter(t=>!t.hidden && m.revealed[t.r*m.cols+t.c]).map(t=>({id:t.id,name:t.name,side:t.side,c:t.c,r:t.r}))});
+  }
+  const shown = new Set(m.zones.filter(z=>z.revealed).map(z=>z.id));
+  return Object.assign(base, {scale:m.scale||"", style:m.style||"", mat:m.mat||"",
+    zones:m.zones.filter(z=>z.revealed).map(z=>({id:z.id,kind:z.kind,x:z.x,y:z.y,w:z.w,h:z.h,name:z.name})),
+    links:m.links.filter(l=>shown.has(l.from)&&shown.has(l.to)&&(l.kind!=="secret"||l.revealed)).map(l=>({id:l.id,from:l.from,to:l.to,kind:l.kind}))});
+}
+
+/* ============ Enregistrement ============ */
+const writeQ = {};
+function queueWrite(key, fn){
+  const q = writeQ[key] || (writeQ[key] = {busy:false, next:null});
+  q.next = fn;
+  if (!q.busy) runQ(key);
+}
+async function runQ(key){
+  const q = writeQ[key]; if (!q.next){ q.busy=false; return; }
+  const fn = q.next; q.next = null; q.busy = true; S.pending++; renderStatus();
+  try { await fn(); }
+  catch(e){
+    if (e && e.code === "unavailable"){ await new Promise(r=>setTimeout(r,600+Math.random()*600)); try{ await fn(); }catch(e2){ toast("Enregistrement impossible pour l'instant."); } }
+    else if (e && e.code === "quota_exceeded") toast("Plus de place pour enregistrer. Supprimez une ancienne carte.");
+    else toast("Enregistrement impossible : "+(e&&e.message||"erreur"));
+  }
+  S.pending--; renderStatus();
+  runQ(key);
+}
+const saveTimers = {};
+function scheduleSave(id, delay=500){
+  const m = S.maps[id]; if (!m) return;
+  m.updatedAt = Date.now(); S.dirty.add(id); renderStatus();
+  clearTimeout(saveTimers[id]);
+  saveTimers[id] = setTimeout(()=>{
+    const snap = clone(S.maps[id]); if (!snap) return;
+    if (S.local){ localSave(); S.dirty.delete(id); renderStatus(); }
+    else queueWrite("m:"+id, async()=>{ await S.db.collection("data/users/"+S.uid).doc(id).set(snap); S.dirty.delete(id); });
+    if (S.projectedId === id) publishNow();
+  }, delay);
+  if (S.projectedId === id){ S.publicView = project(m); }
+}
+function localSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.maps)); }catch(e){} }
+function localLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS_KEY)||"{}"); return v && typeof v==="object" ? v : {}; }catch(e){ return {}; } }
+function publishNow(){
+  const view = S.projectedId ? project(S.maps[S.projectedId]) : null;
+  S.publicView = view;
+  if (SITE){ try{ localStorage.setItem(LS_JOUEURS, JSON.stringify({mapId:S.projectedId||null, view:view||null, updatedAt:Date.now()})); }catch(e){} return; }
+  if (S.local) return;
+  queueWrite("public", ()=>S.db.doc("public/current").set({mapId:S.projectedId||null, view:view||null, updatedAt:Date.now()}));
+}
+function deleteMap(id){
+  delete S.maps[id];
+  if (S.local) localSave();
+  else queueWrite("m:"+id, ()=>S.db.collection("data/users/"+S.uid).doc(id).delete());
+  if (S.projectedId === id){ S.projectedId = null; publishNow(); }
+  S.currentId = Object.keys(S.maps)[0] || null;
+}
+function addMap(m){
+  S.maps[m.id] = m; S.currentId = m.id; S.sel = null; S.tool = "select";
+  scheduleSave(m.id, 0); renderAll();
+}
+
+/* ============ Rendu SVG ============ */
+const DEFS = `<defs>
+  <pattern id="pTrees" width="34" height="30" patternUnits="userSpaceOnUse"><rect width="34" height="30" fill="var(--forest)"/><circle cx="9" cy="10" r="7" fill="var(--forest-dark)" opacity=".55"/><circle cx="25" cy="22" r="6" fill="var(--forest-dark)" opacity=".55"/></pattern>
+  <pattern id="pWater" width="40" height="16" patternUnits="userSpaceOnUse"><rect width="40" height="16" fill="var(--water)"/><path d="M2 9 q8 -6 16 0 t16 0" fill="none" stroke="var(--water-dark)" stroke-width="1.5" opacity=".6"/></pattern>
+  <pattern id="pTArbres" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="var(--t-arbres)"/><circle cx="12.5" cy="12.5" r="8" fill="var(--forest-dark)" opacity=".6"/></pattern>
+  <pattern id="pTEau" width="25" height="12" patternUnits="userSpaceOnUse"><rect width="25" height="12" fill="var(--t-eau)"/><path d="M1 7 q5 -4 11 0 t11 0" fill="none" stroke="var(--water-dark)" stroke-width="1.2" opacity=".55"/></pattern>
+  <pattern id="pHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--fog-soft)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--fog)" stroke-width="3" opacity=".35"/></pattern>
+  <pattern id="pFog" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="var(--fog)"/><circle cx="4" cy="4" r="1.2" fill="var(--ink-soft)" opacity=".25"/><circle cx="12" cy="11" r="1" fill="var(--ink-soft)" opacity=".2"/></pattern>
+  <pattern id="pRock" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="var(--d-rock)"/><circle cx="12" cy="14" r="2" fill="var(--d-rock-2)"/><circle cx="41" cy="33" r="3" fill="var(--d-rock-2)"/><circle cx="25" cy="50" r="1.6" fill="var(--d-rock-2)"/><path d="M48 8l6 4M6 38l5-3" stroke="var(--d-rock-2)" stroke-width="1.5"/></pattern>
+  <pattern id="pFl-pierre" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="var(--d-stone)"/><path d="M25 0V25H0" fill="none" stroke="var(--d-stone-line)" stroke-width="1.2"/></pattern>
+  <pattern id="pFl-bois" width="60" height="16" patternUnits="userSpaceOnUse"><rect width="60" height="16" fill="var(--d-wood)"/><path d="M0 15.5H60M38 0V16" fill="none" stroke="var(--d-wood-line)" stroke-width="1.2"/></pattern>
+  <pattern id="pFl-organique" width="70" height="60" patternUnits="userSpaceOnUse"><rect width="70" height="60" fill="var(--d-flesh)"/><path d="M-5 20C15 5 30 35 50 18S75 25 80 15M5 50C20 40 35 58 55 46" fill="none" stroke="var(--d-vein)" stroke-width="2" stroke-linecap="round"/><circle cx="58" cy="38" r="3" fill="var(--d-vein)" opacity=".6"/></pattern>
+  <pattern id="pFl-terre" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="var(--d-earth)"/><circle cx="8" cy="9" r="1.6" fill="var(--d-earth-dot)"/><circle cx="27" cy="22" r="2.2" fill="var(--d-earth-dot)"/><circle cx="15" cy="33" r="1.3" fill="var(--d-earth-dot)"/></pattern>
+  <pattern id="pFl-ext" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="var(--z-out)"/><circle cx="7" cy="8" r="1.5" fill="var(--forest-dark)" opacity=".5"/><circle cx="21" cy="20" r="1.5" fill="var(--forest-dark)" opacity=".5"/></pattern>
+  <pattern id="pPaper" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="var(--surface)"/><path d="M50 0V50H0" fill="none" stroke="var(--line)" stroke-width="1" opacity=".55"/></pattern>
+</defs>`;
+
+function zoneShape(z, set, opts){
+  const k = (KINDS[set]||{})[z.kind] || {shape:"rect", fill:"--z-room"};
+  const {x,y,w,h} = z;
+  const hidden = opts.mj && !z.revealed;
+  const sel = opts.sel;
+  const stroke = sel ? "var(--accent)" : (hidden ? "var(--ink-soft)" : "var(--z-stroke)");
+  const sw = sel ? 4 : 2;
+  const dash = hidden ? ' stroke-dasharray="8 6"' : "";
+  const op = hidden ? ' opacity=".6"' : "";
+  let g = "";
+  switch(k.shape){
+    case "rect": g = `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6" fill="var(${k.fill})" stroke="${stroke}" stroke-width="${sw}"${dash}/>`; break;
+    case "ellipse": g = `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="var(${k.fill})" stroke="${stroke}" stroke-width="${sw}"${dash}/>`; break;
+    case "forest": g = `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="url(#pTrees)" stroke="${sel?stroke:"var(--forest-dark)"}" stroke-width="${sw}"${dash}/>`; break;
+    case "lake": g = `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="url(#pWater)" stroke="${sel?stroke:"var(--water-dark)"}" stroke-width="${sw}"${dash}/>`; break;
+    case "mountain": {
+      const p = `${x-w/2},${y+h/2} ${x-w*0.1},${y-h/2} ${x+w*0.12},${y-h*0.05} ${x+w*0.25},${y-h*0.3} ${x+w/2},${y+h/2}`;
+      g = `<polygon points="${p}" fill="var(--rock)" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${dash}/>
+           <polygon points="${x-w*0.1},${y-h/2} ${x-w*0.2},${y-h*0.22} ${x-w*0.03},${y-h*0.28} ${x+w*0.05},${y-h*0.2}" fill="var(--snow)"/>`; break; }
+    case "village": {
+      const r = w/2;
+      g = `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--surface)" stroke="${sel?stroke:"var(--village)"}" stroke-width="${sw+1}"${dash}/>
+           <path d="M${x-r*0.45} ${y+r*0.35} V${y-r*0.05} L${x} ${y-r*0.5} L${x+r*0.45} ${y-r*0.05} V${y+r*0.35} Z" fill="var(--village)"/>`; break; }
+    case "pin":
+      g = `<path d="M${x} ${y+h/2} C${x-h*0.6} ${y-h*0.05} ${x-h*0.35} ${y-h/2} ${x} ${y-h/2} C${x+h*0.35} ${y-h/2} ${x+h*0.6} ${y-h*0.05} ${x} ${y+h/2} Z" fill="var(--secret)" stroke="${sel?stroke:"var(--z-stroke)"}" stroke-width="${sel?3:1.5}"${dash}/><circle cx="${x}" cy="${y-h*0.12}" r="${h*0.14}" fill="var(--surface)"/>`; break;
+  }
+  const inside = k.shape==="rect" || k.shape==="ellipse";
+  const ly = inside ? y+6 : y + h/2 + 20;
+  let label = z.name ? `<text class="lbl" x="${x}" y="${ly}" text-anchor="middle" font-size="${inside?19:18}">${esc(z.name)}</text>` : "";
+  let badge = "";
+  if (opts.mj){
+    if (!z.revealed) badge += `<text x="${x}" y="${ly+19}" text-anchor="middle" font-size="13" fill="var(--ink-soft)" style="fill:var(--ink-soft)">sous le brouillard</text>`;
+    if (z.notes && z.notes.trim()){
+      const bx = (inside ? x + w/2 - 14 : x + w/2 + 6), by = (inside ? y - h/2 + 14 : y - h/2);
+      badge += `<circle cx="${bx}" cy="${by}" r="9" fill="var(--secret)"/><text x="${bx}" y="${by+4.5}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--surface)">!</text>`;
+    }
+  }
+  return `<g data-zone="${z.id}" style="cursor:${opts.mj?"pointer":"default"}"${op}>${g}${label}${badge}</g>`;
+}
+function linkShape(l, zones, set, opts){
+  const a = zones.find(z=>z.id===l.from), b = zones.find(z=>z.id===l.to);
+  if (!a || !b) return "";
+  const sel = opts.sel;
+  let stroke="var(--z-stroke)", w=4, dash="";
+  if (set==="lieux"){
+    if (l.kind==="secret"){ stroke="var(--secret)"; dash=' stroke-dasharray="4 8"'; w=4; }
+    if (l.kind==="porte"){ w=5; }
+  } else {
+    if (l.kind==="route"){ stroke="var(--village)"; w=5; }
+    if (l.kind==="sentier"){ stroke="var(--village)"; w=3; dash=' stroke-dasharray="10 8"'; }
+    if (l.kind==="riviere"){ stroke="var(--water-dark)"; w=7; }
+  }
+  if (sel) stroke = "var(--accent)";
+  const fogged = opts.mj && (!a.revealed || !b.revealed || (l.kind==="secret" && !l.revealed));
+  let path;
+  if (l.kind==="riviere"){
+    const mx=(a.x+b.x)/2 + (b.y-a.y)*0.15, my=(a.y+b.y)/2 - (b.x-a.x)*0.15;
+    path = `<path d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"${dash}/>`;
+  } else path = `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"${dash}/>`;
+  let door = "";
+  if (l.kind==="porte"){
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    door = `<rect x="${mx-9}" y="${my-14}" width="18" height="28" rx="2" fill="var(--z-room)" stroke="${stroke}" stroke-width="3" transform="rotate(${ang} ${mx} ${my})"/>`;
+  }
+  const hit = `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="22"/>`;
+  return `<g data-link="${l.id}"${fogged?' opacity=".45"':""} style="cursor:${opts.mj?"pointer":"default"}">${hit}${path}${door}</g>`;
+}
+/* ---- Plan de donjon : salles murées, sols, couloirs et portes ---- */
+const MATS = {pierre:"Pierre taillée", bois:"Bois", organique:"Chair et racines (vivant)", terre:"Terre et roche (grotte)"};
+function hashRand(seed){ let h = 2166136261; for (const ch of String(seed)){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function cavePath(z){
+  const r = hashRand(z.id), n = 16, pts = [];
+  for (let i=0;i<n;i++){ const a = i/n*Math.PI*2, k = 0.84 + r()*0.22; pts.push([z.x + Math.cos(a)*z.w/2*k, z.y + Math.sin(a)*z.h/2*k]); }
+  const f = v => v.toFixed(1);
+  let d = `M${f((pts[n-1][0]+pts[0][0])/2)} ${f((pts[n-1][1]+pts[0][1])/2)} `;
+  for (let i=0;i<n;i++){ const p = pts[i], q = pts[(i+1)%n]; d += `Q${f(p[0])} ${f(p[1])} ${f((p[0]+q[0])/2)} ${f((p[1]+q[1])/2)} `; }
+  return d + "Z";
+}
+function roomShape(z, attrs){
+  if (z.kind === "grotte") return `<path d="${cavePath(z)}" ${attrs}/>`;
+  return `<rect x="${z.x-z.w/2}" y="${z.y-z.h/2}" width="${z.w}" height="${z.h}" rx="${z.kind==="exterieur"?18:3}" ${attrs}/>`;
+}
+function edgePoint(z, tx, ty){
+  const dx = tx - z.x, dy = ty - z.y; if (!dx && !dy) return [z.x, z.y];
+  const t = z.kind === "grotte" ? 0.9/Math.sqrt((dx/(z.w/2))**2 + (dy/(z.h/2))**2)
+    : Math.min(Math.abs(dx) > 1e-6 ? (z.w/2)/Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? (z.h/2)/Math.abs(dy) : Infinity);
+  return [z.x + dx*t, z.y + dy*t];
+}
+function corridor(a, b){
+  const dx = b.x - a.x, dy = b.y - a.y, f = v => +v.toFixed(1);
+  let pts, ea, eb;
+  if (Math.abs(dy) < 24){ const y = (a.y + b.y)/2; pts = [[a.x, y], [b.x, y]]; ea = [Math.sign(dx)||1, 0]; eb = [-(Math.sign(dx)||1), 0]; }
+  else if (Math.abs(dx) < 24){ const x = (a.x + b.x)/2; pts = [[x, a.y], [x, b.y]]; ea = [0, Math.sign(dy)||1]; eb = [0, -(Math.sign(dy)||1)]; }
+  else if (Math.abs(dx) >= Math.abs(dy)){ const mx = (a.x + b.x)/2; pts = [[a.x, a.y], [mx, a.y], [mx, b.y], [b.x, b.y]]; ea = [Math.sign(dx), 0]; eb = [-Math.sign(dx), 0]; }
+  else { const my = (a.y + b.y)/2; pts = [[a.x, a.y], [a.x, my], [b.x, my], [b.x, b.y]]; ea = [0, Math.sign(dy)]; eb = [0, -Math.sign(dy)]; }
+  const d = "M" + pts.map(p => f(p[0]) + " " + f(p[1])).join(" L");
+  const ends = [[a, ea, pts[0]], [b, eb, pts[pts.length-1]]].map(([z, e, p]) => {
+    const x = e[0] ? z.x + e[0]*edgeDist(z, e) : p[0], y = e[1] ? z.y + e[1]*edgeDist(z, e) : p[1];
+    return [x, y, e[0] ? 0 : 90];
+  });
+  const mid = pts.length === 4 ? [f((pts[1][0]+pts[2][0])/2), f((pts[1][1]+pts[2][1])/2)] : [f((pts[0][0]+pts[1][0])/2), f((pts[0][1]+pts[1][1])/2)];
+  return {d, ends, mid};
+}
+function edgeDist(z, e){ return e[0] ? (z.kind === "grotte" ? z.w*0.45 : z.w/2) : (z.kind === "grotte" ? z.h*0.45 : z.h/2); }
+function wrapLabel(name, maxChars){
+  const words = String(name||"").split(/\s+/).filter(Boolean), lines = [];
+  let cur = "";
+  words.forEach(w => { if (!cur) cur = w; else if ((cur + " " + w).length <= maxChars) cur += " " + w; else { lines.push(cur); cur = w; } });
+  if (cur) lines.push(cur);
+  if (lines.length > 3){ lines.length = 3; lines[2] += "…"; }
+  return lines;
+}
+function dungeonSVG(m, mj){
+  const mat = MATS[m.mat] ? m.mat : "pierre";
+  const zones = m.zones || [], byId = Object.fromEntries(zones.map(z => [z.id, z]));
+  const links = (m.links || []).filter(l => byId[l.from] && byId[l.to]);
+  const W = `var(--d-wall-${mat})`, FL = `url(#pFl-${mat})`;
+  const zHidden = z => mj && !z.revealed;
+  const lHidden = l => mj && (!byId[l.from].revealed || !byId[l.to].revealed || (l.kind === "secret" && !l.revealed));
+  let walls = "", floors = "", fog = "", deco = "", linkHits = "", rooms = "";
+  let shadow = "", cFloors = "", cFog = "", rFloors = "", rFog = "";
+  links.forEach(l => {
+    const a = byId[l.from], b = byId[l.to], op = lHidden(l) ? ' opacity=".45"' : "";
+    const C = corridor(a, b), fw = l.kind === "secret" ? 18 : 30;
+    shadow += `<path d="${C.d}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="${fw+22}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    walls += `<path d="${C.d}" fill="none" stroke="${W}" stroke-width="${fw+11}" stroke-linejoin="round" stroke-linecap="round"${op}/>`;
+    const fl = `<path d="${C.d}" fill="none" stroke="${FL}" stroke-width="${fw}" stroke-linejoin="round" stroke-linecap="round"${l.kind==="secret"?' stroke-dasharray="16 9"':""}${op}/>`;
+    if (lHidden(l)) cFog += fl + `<path d="${C.d}" fill="none" stroke="url(#pHatch)" stroke-width="${fw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    else cFloors += fl;
+    if (l.kind === "porte") C.ends.forEach(([ex, ey, ang]) => {
+      deco += `<g transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${ang})"${op}><rect x="-5" y="-16" width="10" height="32" rx="1.5" fill="var(--d-door)" stroke="${W}" stroke-width="2"/><line x1="0" y1="-12" x2="0" y2="12" stroke="${W}" stroke-width="1" opacity=".5"/></g>`;
+    });
+    if (l.kind === "secret" && mj) deco += `<circle cx="${C.mid[0]}" cy="${C.mid[1]}" r="12" fill="var(--secret)"/><text x="${C.mid[0]}" y="${C.mid[1]+5}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--surface)">S</text>`;
+    if (mj && S.sel && S.sel.t === "link" && S.sel.id === l.id) deco += `<path d="${C.d}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="12 8" stroke-linejoin="round"/>`;
+    linkHits += `<g data-link="${l.id}" style="cursor:${mj?"pointer":"default"}"><path d="${C.d}" fill="none" stroke="transparent" stroke-width="40"/></g>`;
+  });
+  floors = cFloors; fog = cFog;
+  zones.forEach(z => {
+    const op = zHidden(z) ? ' opacity=".45"' : "", out = z.kind === "exterieur";
+    if (!out) shadow += roomShape(z, `fill="#000" fill-opacity=".28" stroke="#000" stroke-opacity=".28" stroke-width="22" stroke-linejoin="round"`);
+    walls += roomShape(z, `fill="${out?"var(--d-out-edge)":W}" stroke="${out?"var(--d-out-edge)":W}" stroke-width="${out?4:11}" stroke-linejoin="round"${op}`);
+    rFloors += roomShape(z, `fill="${out?"url(#pFl-ext)":FL}"${op}`);
+    if (!out) rFloors += roomShape(z, `fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5"${op}`);
+    if (zHidden(z)) rFog += roomShape(z, `fill="url(#pHatch)"`);
+    const sel = mj && ((S.sel && S.sel.t === "zone" && S.sel.id === z.id) || S.linkFrom === z.id);
+    const lines = wrapLabel(z.name, Math.max(8, Math.floor(z.w/10.5))), lh = 20, y0 = z.y - (lines.length-1)*lh/2 + 6;
+    let badge = "";
+    if (mj){
+      if (zHidden(z)) badge += `<text x="${z.x}" y="${y0 + lines.length*lh}" text-anchor="middle" font-size="13" class="dlbl-s">sous le brouillard</text>`;
+      if (z.notes && z.notes.trim()){ const bx = z.x + z.w/2 - 16, by = z.y - z.h/2 + 16; badge += `<circle cx="${bx}" cy="${by}" r="10" fill="var(--secret)"/><text x="${bx}" y="${by+5}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--surface)">!</text>`; }
+    }
+    rooms += `<g data-zone="${z.id}" style="cursor:${mj?"pointer":"default"}">${roomShape(z, 'fill="transparent"')}${sel ? roomShape(z, 'fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="12 8"') : ""}<text class="dlbl" text-anchor="middle" font-size="18">${lines.map((t,i)=>`<tspan x="${z.x}" y="${y0 + i*lh}">${esc(t)}</tspan>`).join("")}</text>${badge}</g>`;
+  });
+  const empty = !mj && !zones.length ? `<text x="${VB.w/2}" y="${VB.h/2}" text-anchor="middle" font-size="26" class="dlbl-rock">Rien n'est encore dévoilé.</text>` : "";
+  return `<svg class="map" viewBox="0 0 ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(m.name)}">${DEFS}
+    <rect x="0" y="0" width="${VB.w}" height="${VB.h}" fill="url(#pRock)" data-bg="1"/>
+    <g pointer-events="none">${shadow}</g><g>${walls}</g><g pointer-events="none">${fog}</g><g>${floors}</g><g>${rFloors}</g><g pointer-events="none">${rFog}</g><g pointer-events="none">${deco}</g>${linkHits}${rooms}${empty}
+    <text x="${VB.w-20}" y="${VB.h-18}" text-anchor="end" class="coord dlbl-rock">1 dalle ≈ 1,5 m</text></svg>`;
+}
+function graphSVG(m, mj){
+  const set = m.type;
+  if (set === "lieux" && m.style !== "schema") return dungeonSVG(m, mj);
+  const zones = m.zones || [];
+  let out = `<rect x="0" y="0" width="${VB.w}" height="${VB.h}" fill="url(#pPaper)" data-bg="1"/>`;
+  out += (m.links||[]).map(l=>linkShape(l, zones, set, {mj, sel:mj&&S.sel&&S.sel.t==="link"&&S.sel.id===l.id})).join("");
+  out += zones.map(z=>zoneShape(z, set, {mj, sel:mj&&((S.sel&&S.sel.t==="zone"&&S.sel.id===z.id)||S.linkFrom===z.id)})).join("");
+  if (set==="region" && m.scale) out += `<text x="${VB.w-20}" y="${VB.h-20}" text-anchor="end" class="coord">${esc(m.scale)}</text>`;
+  if (set==="region") out += compass(70, 80);
+  if (!mj && zones.length===0) out += `<text x="${VB.w/2}" y="${VB.h/2}" text-anchor="middle" font-size="26" style="fill:var(--ink-soft)">Rien n'est encore dévoilé.</text>`;
+  return `<svg class="map" viewBox="0 0 ${VB.w} ${VB.h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(m.name)}">${DEFS}${out}</svg>`;
+}
+function compass(x,y){
+  return `<g opacity=".7"><circle cx="${x}" cy="${y}" r="30" fill="none" stroke="var(--ink-soft)" stroke-width="1.5"/><polygon points="${x},${y-34} ${x-7},${y} ${x+7},${y}" fill="var(--ink)"/><polygon points="${x},${y+34} ${x-7},${y} ${x+7},${y}" fill="var(--ink-soft)"/><text x="${x}" y="${y-40}" text-anchor="middle" class="coord" style="fill:var(--ink)">N</text></g>`;
+}
+function terrainFill(t){
+  return t==="arbres"?"url(#pTArbres)":t==="eau"?"url(#pTEau)":`var(--t-${t||"sol"})`;
+}
+function combatSVG(m, mj){
+  const W=m.cols*CS, H=m.rows*CS, pad=30;
+  let cells="", fog="";
+  for (let r=0;r<m.rows;r++) for (let c=0;c<m.cols;c++){
+    const i=r*m.cols+c, t=m.terrain[i];
+    const x=c*CS, y=r*CS;
+    if (t===null){ cells += `<rect x="${x}" y="${y}" width="${CS}" height="${CS}" fill="url(#pFog)"/>`; continue; }
+    cells += `<rect x="${x}" y="${y}" width="${CS}" height="${CS}" fill="${terrainFill(t)}"/>`;
+    if (mj && !m.revealed[i]) fog += `<rect x="${x}" y="${y}" width="${CS}" height="${CS}" fill="url(#pHatch)"/>`;
+  }
+  let grid="";
+  for (let c=0;c<=m.cols;c++) grid += `<line x1="${c*CS}" y1="0" x2="${c*CS}" y2="${H}"/>`;
+  for (let r=0;r<=m.rows;r++) grid += `<line x1="0" y1="${r*CS}" x2="${W}" y2="${r*CS}"/>`;
+  let coords="";
+  for (let c=0;c<m.cols;c++) coords += `<text class="coord" x="${c*CS+CS/2}" y="-10" text-anchor="middle">${colLetter(c)}</text>`;
+  for (let r=0;r<m.rows;r++) coords += `<text class="coord" x="-12" y="${r*CS+CS/2+5}" text-anchor="middle">${r+1}</text>`;
+  const toks = (m.tokens||[]).map(t=>{
+    const cx=t.c*CS+CS/2, cy=t.r*CS+CS/2, rr=CS*0.38;
+    const sel = mj && S.sel && S.sel.t==="token" && S.sel.id===t.id;
+    const ini = esc((t.name||"?").replace(/[^A-Za-zÀ-ÿ0-9]/g,"").slice(0,2) || "?");
+    return `<g data-token="${t.id}" style="cursor:${mj?"grab":"default"}"${t.hidden&&mj?' opacity=".55"':""}>
+      <circle cx="${cx}" cy="${cy+2}" r="${rr}" fill="var(--fog)" opacity=".25"/>
+      <circle cx="${cx}" cy="${cy}" r="${rr}" fill="var(--tok-${t.side})" stroke="${sel?"var(--ink)":"var(--surface)"}" stroke-width="${sel?4:2.5}"${t.hidden&&mj?' stroke-dasharray="5 4"':""}/>
+      <text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--surface)">${ini}</text></g>`;
+  }).join("");
+  return `<svg class="map" viewBox="${-pad} ${-pad} ${W+pad+6} ${H+pad+6}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(m.name)}">${DEFS}
+    <g data-grid="1">${cells}${fog}</g>
+    <g stroke="var(--fog)" stroke-opacity=".25" stroke-width="1" pointer-events="none">${grid}</g>
+    ${coords}${toks}</svg>`;
+}
+function mapSVG(m, mj){ return m.type==="combat" ? combatSVG(m, mj) : graphSVG(m, mj); }
+
+/* ============ Interaction sur la carte ============ */
+function svgPoint(svg, e){
+  const p = svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY;
+  const ctm = svg.getScreenCTM(); if (!ctm) return {x:0,y:0};
+  const r = p.matrixTransform(ctm.inverse()); return {x:r.x, y:r.y};
+}
+function bindMap(){
+  const wrap = document.getElementById("canvas");
+  if (!wrap) return;
+  wrap.onpointerdown = e => {
+    const svg = wrap.querySelector("svg"); const m = cur(); if (!svg || !m || S.view!=="mj") return;
+    const pt = svgPoint(svg, e);
+    const zEl = e.target.closest("[data-zone]"), lEl = e.target.closest("[data-link]"), tEl = e.target.closest("[data-token]");
+    if (m.type === "combat") return combatDown(m, pt, tEl, e, wrap);
+    graphDown(m, pt, zEl, lEl, e, wrap);
+  };
+  wrap.onpointermove = e => {
+    if (!S.drag && !S.paint) return;
+    const svg = wrap.querySelector("svg"); const m = cur(); if (!svg || !m) return;
+    const pt = svgPoint(svg, e);
+    if (S.drag && S.drag.kind==="zone"){
+      const z = m.zones.find(z=>z.id===S.drag.id); if (!z) return;
+      z.x = Math.round(Math.max(20, Math.min(VB.w-20, pt.x - S.drag.dx)));
+      z.y = Math.round(Math.max(20, Math.min(VB.h-20, pt.y - S.drag.dy)));
+      S.drag.moved = true; drawMap();
+    } else if (S.drag && S.drag.kind==="token"){
+      const t = m.tokens.find(t=>t.id===S.drag.id); if (!t) return;
+      const c = Math.floor(pt.x/CS), r = Math.floor(pt.y/CS);
+      if (c>=0 && c<m.cols && r>=0 && r<m.rows && (c!==t.c || r!==t.r)){ t.c=c; t.r=r; S.drag.moved=true; drawMap(); }
+    } else if (S.paint){ paintCell(m, pt); }
+  };
+  const end = () => {
+    const m = cur();
+    if ((S.drag && S.drag.moved) || (S.paint && S.paint.changed)) { scheduleSave(m.id, 300); }
+    S.drag = null; S.paint = null;
+  };
+  wrap.onpointerup = end; wrap.onpointercancel = end;
+}
+function graphDown(m, pt, zEl, lEl, e, wrap){
+  const zid = zEl && zEl.dataset.zone, lid = lEl && lEl.dataset.link;
+  if (S.tool === "add"){
+    if (zid){ selectThing("zone", zid); return; }
+    const k = S.kind || Object.keys(KINDS[m.type])[0];
+    const z = zone(m.type, k, Math.round(pt.x), Math.round(pt.y), KINDS[m.type][k].label);
+    m.zones.push(z); S.sel = {t:"zone", id:z.id}; scheduleSave(m.id); drawMap(); renderPanel();
+    return;
+  }
+  if (S.tool === "link"){
+    if (!zid){ S.linkFrom = null; drawMap(); renderHint(); return; }
+    if (!S.linkFrom){ S.linkFrom = zid; drawMap(); renderHint(); return; }
+    if (S.linkFrom === zid){ S.linkFrom = null; drawMap(); renderHint(); return; }
+    const kind = S.linkKind || Object.keys(LINKS[m.type])[0];
+    const l = {id:uid8(), from:S.linkFrom, to:zid, kind, revealed:false};
+    m.links.push(l); S.linkFrom = null; S.sel = {t:"link", id:l.id};
+    scheduleSave(m.id); drawMap(); renderPanel(); renderHint();
+    return;
+  }
+  if (S.tool === "fog"){
+    if (zid){ const z = m.zones.find(z=>z.id===zid); z.revealed = !z.revealed; scheduleSave(m.id, 200); drawMap(); if (S.sel && S.sel.id===zid) renderPanel(); toast(z.revealed ? `« ${z.name||"Lieu"} » dévoilé` : `« ${z.name||"Lieu"} » caché`); }
+    else if (lid){ const l = m.links.find(l=>l.id===lid); if (l.kind==="secret"){ l.revealed=!l.revealed; scheduleSave(m.id,200); drawMap(); toast(l.revealed?"Passage secret dévoilé":"Passage secret caché"); } }
+    return;
+  }
+  // select / move
+  if (zid){
+    const z = m.zones.find(z=>z.id===zid);
+    S.drag = {kind:"zone", id:zid, dx:pt.x-z.x, dy:pt.y-z.y, moved:false};
+    try{ wrap.setPointerCapture(e.pointerId); }catch(_){}
+    if (!S.sel || S.sel.id !== zid) selectThing("zone", zid);
+  } else if (lid) selectThing("link", lid);
+  else if (S.sel) selectThing(null);
+}
+function combatDown(m, pt, tEl, e, wrap){
+  const c = Math.floor(pt.x/CS), r = Math.floor(pt.y/CS);
+  const inGrid = c>=0 && c<m.cols && r>=0 && r<m.rows;
+  const tid = tEl && tEl.dataset.token;
+  if (S.tool === "select"){
+    if (tid){ S.drag = {kind:"token", id:tid, moved:false}; try{ wrap.setPointerCapture(e.pointerId); }catch(_){} if (!S.sel||S.sel.id!==tid) selectThing("token", tid); }
+    else if (S.sel) selectThing(null);
+    return;
+  }
+  if (S.tool === "token"){
+    if (tid){ selectThing("token", tid); return; }
+    if (!inGrid) return;
+    const n = m.tokens.filter(t=>t.side===S.side).length + 1;
+    const t = {id:uid8(), name:`${SIDES[S.side]} ${n}`, side:S.side, c, r, hidden:S.side==="monstre"};
+    m.tokens.push(t); S.sel = {t:"token", id:t.id}; scheduleSave(m.id); drawMap(); renderPanel();
+    return;
+  }
+  if (!inGrid) return;
+  const i = r*m.cols+c;
+  if (S.tool === "paint"){ S.paint = {mode:"terrain", value:S.brush, changed:false}; }
+  else if (S.tool === "fog"){ S.paint = {mode:"fog", value:!m.revealed[i], changed:false}; }
+  else return;
+  try{ wrap.setPointerCapture(e.pointerId); }catch(_){}
+  paintCell(m, pt);
+}
+function paintCell(m, pt){
+  const c = Math.floor(pt.x/CS), r = Math.floor(pt.y/CS);
+  if (c<0||c>=m.cols||r<0||r>=m.rows) return;
+  const i = r*m.cols+c;
+  if (S.paint.mode==="terrain"){ if (m.terrain[i]!==S.paint.value){ m.terrain[i]=S.paint.value; S.paint.changed=true; drawMap(); } }
+  else { if (m.revealed[i]!==S.paint.value){ m.revealed[i]=S.paint.value; S.paint.changed=true; drawMap(); } }
+}
+function selectThing(t, id){ S.sel = t ? {t, id} : null; S.armedDelete=false; drawMap(); renderPanel(); }
+
+/* ============ Rendu de l'interface ============ */
+function helpHTML(){
+  const sec = (title, body) => `<section class="help-sec"><h3>${title}</h3>${body}</section>`;
+  return `<section class="board help">
+    <div class="help-head"><div><span class="eyebrow-h">Mode d'emploi</span><h2>Utiliser la Cartographie</h2>
+      <p class="muted">L'application qui montre les lieux de vos aventures, à ouvrir à côté de La Table du Conteur pendant la partie.</p></div>
+      <button class="btn primary" id="helpClose">Revenir aux cartes</button></div>
+    ${SITE ? `<div class="siteintro">
+      <span class="eyebrow-h">Les Mondes d'Uncaslemohican · version du site</span>
+      <b class="gen-title">La Cartographie sans IA, sans compte</b>
+      <ol><li>Touchez <b>Revenir aux cartes</b>, puis choisissez une sorte de carte : <b>page blanche</b> ou <b>exemple</b> tout prêt.</li>
+      <li>Dessinez vos lieux et cachez sous le <b>brouillard</b> ce que les héros n'ont pas encore découvert.</li>
+      <li>Pendant la partie, touchez <b>Montrer cette carte aux joueurs</b>, puis <b>Ouvrir l'écran des joueurs</b> : une seconde fenêtre s'ouvre, à mettre sur un autre écran ou une télé.</li></ol>
+      <p class="muted"><b>Vos cartes</b> restent dans ce navigateur, sur cet appareil uniquement. Pour les garder ailleurs ou changer d'appareil : <b>Exporter toutes les cartes</b> (en bas), puis <b>Importer une sauvegarde</b> sur l'autre appareil.</p>
+      <p class="muted"><b>Ce qui demande Claude</b> (la préparation de la carte par Claude, l'import d'une partie de la Table, la carte qui s'affiche toute seule sur le téléphone des joueurs) ne fonctionne pas ici : ouvrez la Cartographie dans Claude, sur invitation de l'auteur.</p>
+    </div>` : ""}
+    <div class="help-grid">
+    ${sec("1. Créer une carte", `<p>Touchez <b>Nouvelle carte</b> en haut. Trois sortes de cartes :</p>
+      <ul><li><b>Plan de lieux</b> : salles, grottes, extérieurs reliés par des passages, des portes ou des passages secrets.</li>
+      <li><b>Carte de région</b> : villages, villes, forêts, montagnes, lacs et lieux, reliés par des routes, des sentiers et des rivières. L'échelle se règle dans la fiche de la carte.</li>
+      <li><b>Plateau de combat</b> : une grille repérée (colonnes A, B, C…, lignes 1, 2, 3…) où l'on peint le terrain et place les pions.</li></ul>
+      <p>Partez d'une <b>page blanche</b>, d'un <b>exemple</b> tout prêt${SITE ? "" : ", ou laissez <b>Claude préparer la carte</b> (voir 2)"}.</p>`)}
+    ${SITE ? sec("2. Préparer une carte avec Claude", `<p>Sur le site, il n'y a pas d'IA : vous dessinez vous-même, ou vous partez d'un <b>exemple</b>.</p>
+      <p>Dans la Cartographie ouverte dans Claude (sur invitation de l'auteur), Claude peut <b>préparer la carte</b> à partir de quelques phrases, ou d'une <b>partie de La Table du Conteur</b>. Vous pouvez ensuite l'<b>exporter</b> là-bas et l'<b>importer</b> ici.</p>`) : ""}
+    ${SITE ? "" : sec("2. Faire préparer la carte par Claude", `<p>Sur l'écran <b>Nouvelle carte</b>, dans l'encadré « Claude prépare la carte » :</p>
+      <ol><li>Décrivez l'aventure en quelques phrases : où elle se passe, ce que cherchent les héros, les dangers.</li>
+      <li>Choisissez la sorte de carte (ou « Claude choisit selon l'histoire ») et la taille.</li>
+      <li>Touchez <b>Préparer la carte</b>. Comptez de 20 secondes à 2 minutes. La première fois, l'application demande l'autorisation d'utiliser Claude.</li></ol>
+      <p>Claude dessine les lieux et les chemins, écrit une <b>note secrète</b> pour chaque lieu et ne laisse visible que le point de départ. Si l'histoire le demande, il prépare deux cartes (par exemple la région puis le donjon).</p>
+      <p>Un bandeau <b>« à relire »</b> s'affiche : vérifiez les lieux et les notes, modifiez ce que vous voulez, puis touchez <b>J'ai relu</b>.</p>`)}
+    ${SITE ? "" : sec("3. Importer une partie de La Table du Conteur", `<ol><li>Dans La Table du Conteur, ouvrez <b>Parties</b> et touchez <b>Exporter la partie</b> (fichier .json) ou <b>Exporter le récit (.md)</b>. La sauvegarde .json est la plus complète.</li>
+      <li>Dans la Cartographie, touchez <b>Importer une partie de la Table</b>, tout en haut de l'écran (pas besoin d'ouvrir une carte), et choisissez ce fichier. Le bouton <b>Importer une sauvegarde</b>, en bas, reconnaît aussi une partie de la Table.</li>
+      <li>Si la partie a déjà commencé, laissez cochée <b>Dévoiler les lieux où les héros sont déjà passés</b> : ces lieux restent visibles, les autres sont cachés, et les notes rappellent ce qui s'y est passé.</li>
+      <li>Si vous avez préparé l'aventure dans l'<b>Atelier du MJ</b> (lieux, scènes, PNJ), cochez <b>Utiliser les secrets de ma préparation</b> : Claude les range dans les notes secrètes. Quand Claude est le MJ de la partie, laissez-la décochée pour garder la surprise.</li>
+      <li>Touchez <b>Préparer la carte</b>, puis relisez-la.</li></ol>`)}
+    ${sec((SITE ? "3" : "4") + ". Dessiner et modifier", `<p>Les outils, au-dessus de la carte :</p>
+      <ul><li><b>Déplacer</b> : touchez un lieu, une liaison ou un pion pour ouvrir sa fiche à droite (en dessous sur téléphone) ; faites-le glisser pour le déplacer.</li>
+      <li><b>Ajouter un lieu</b> : choisissez la sorte de lieu, puis touchez la carte là où il doit apparaître.</li>
+      <li><b>Relier</b> : touchez un premier lieu puis un second ; choisissez avant la sorte de liaison.</li>
+      <li><b>Peindre</b> (combat) : choisissez un terrain (sol, mur, eau, arbres, gouffre) puis glissez le doigt sur la grille.</li>
+      <li><b>Pion</b> (combat) : choisissez le camp (héros, monstre, PNJ) puis touchez une case. Les monstres arrivent cachés aux joueurs.</li></ul>
+      <p>La fiche permet de renommer, changer la taille, cocher « visible par les joueurs » et supprimer (il faut confirmer une seconde fois).</p>
+      <p>Un plan de lieux est dessiné comme un <b>vrai plan de donjon</b> : salles murées, sol dallé, couloirs et portes ; les grottes ont des contours irréguliers. Touchez un endroit vide de la carte pour ouvrir sa fiche : <b>Matière</b> change le sol et les murs (pierre, bois, chair et racines, terre) et <b>Dessin</b> permet de revenir à un schéma simple.</p>`)}
+    ${sec((SITE ? "4" : "5") + ". Le brouillard et les notes secrètes", `<p>Avec l'outil <b>Brouillard</b>, touchez un lieu (ou glissez sur les cases de combat) pour le <b>dévoiler</b> ou le <b>cacher</b> aux joueurs. Les boutons « Tout dévoiler » et « Tout cacher » agissent sur toute la carte.</p>
+      <p>Dans votre vue, ce qui est caché apparaît en <b>pointillés</b> (ou <b>hachuré</b> sur la grille). Un passage secret reste invisible tant que vous ne l'avez pas dévoilé.</p>
+      <p>Les <b>notes secrètes</b> (cadre rouge) se trouvent dans la fiche de chaque lieu et de chaque carte. Un petit <b>« ! »</b> rouge signale un lieu qui en a. Elles ne sont jamais envoyées aux joueurs.</p>`)}
+    ${SITE ? sec("5. Montrer la carte aux joueurs", `<ol><li>Ouvrez la carte du moment et touchez <b>Montrer cette carte aux joueurs</b>.</li>
+      <li>Touchez <b>Ouvrir l'écran des joueurs</b> : une seconde fenêtre s'ouvre sur le même appareil. Glissez-la sur un autre écran ou une télé, et touchez <b>Plein écran</b>.</li>
+      <li>Cette fenêtre se met à jour toute seule à chaque lieu que vous dévoilez. Les joueurs n'y voient ni vos notes, ni ce qui est sous le brouillard.</li></ol>
+      <p>Sur le site, cet écran ne peut pas s'afficher sur un autre téléphone : pour cela, il faut la Cartographie dans Claude. Le bouton <b>Vue joueurs</b>, en haut, vous montre ce qu'ils voient ; <b>Ne plus montrer</b> efface la carte de leur écran.</p>`) : ""}
+    ${SITE ? "" : sec("6. Montrer la carte aux joueurs", `<ol><li>Partagez l'application avec votre fils depuis le menu <b>Partager</b> de l'artefact (la lecture seule suffit). Il doit être connecté à son compte Claude.</li>
+      <li>Ouvrez la carte du moment et touchez <b>Montrer cette carte aux joueurs</b>.</li>
+      <li>Sur son écran, la carte apparaît toute seule, puis chaque lieu au moment où vous le dévoilez. Il ne voit ni vos notes, ni ce qui est sous le brouillard, et il ne peut rien modifier.</li></ol>
+      <p>Le bouton <b>Vue joueurs</b>, en haut, vous montre exactement ce qu'il voit. <b>Ne plus montrer</b> efface la carte de son écran.</p>`)}
+    ${SITE ? sec("6. Enregistrer et sauvegarder", `<p>Vos cartes s'<b>enregistrent toutes seules dans ce navigateur</b>, sur cet appareil (le haut de l'écran l'indique). Si vous videz les données du navigateur, elles disparaissent : exportez-les de temps en temps.</p>
+      <p>En bas : <b>Exporter toutes les cartes</b> crée un fichier .json dans votre dossier Téléchargements ; <b>Importer une sauvegarde</b> le recharge, ici ou sur un autre appareil. Une sauvegarde faite dans la Cartographie de Claude s'importe aussi.</p>`) : ""}
+    ${SITE ? "" : sec("7. Enregistrer et sauvegarder", `<p>Vos cartes s'<b>enregistrent toutes seules</b> et se retrouvent sur votre téléphone comme sur votre PC (le haut de l'écran indique « Enregistré »).</p>
+      <p>En bas : <b>Exporter toutes les cartes</b> crée un fichier .json à ranger dans le dossier « Cartographie Table du Conteur » ; <b>Importer une sauvegarde</b> le recharge.</p>`)}
+    </div>
+  </section>`;
+}
+function renderAll(){
+  renderTop();
+  const main = document.getElementById("main");
+  if (S.role === "player") return renderPlayer();
+  if (S.role === "loading") return;
+  if (S.help){
+    main.innerHTML = helpHTML();
+    const hc = document.getElementById("helpClose"); if (hc) hc.onclick = () => { S.help = false; renderAll(); window.scrollTo(0,0); };
+    return;
+  }
+  const m = cur();
+  if (!m){ main.innerHTML = emptyHTML(); bindEmpty(); return; }
+  if (S.view === "joueurs"){ renderOwnerPreview(); return; }
+  main.innerHTML = `
+  <div style="display:flex;flex-direction:column;gap:12px">
+    ${reviewHTML(m)}
+    ${castHTML(m)}
+    <div class="work">
+      <section class="board">
+        <div class="tools" id="tools"></div>
+        <div class="hint" id="hint"></div>
+        <div class="canvas-wrap" id="canvas"></div>
+      </section>
+      <aside class="panel" id="panel"></aside>
+    </div>
+    ${saveHTML()}
+  </div>`;
+  renderTools(); renderHint(); drawMap(); renderPanel(); bindCast(); bindSave(); bindMap();
+  const ro = document.getElementById("reviewOk"); if (ro) ro.onclick = () => { S.reviewIds = S.reviewIds.filter(id=>id!==m.id); renderAll(); };
+}
+function renderTop(){
+  const tc = document.getElementById("topControls");
+  const sub = document.getElementById("subtitle");
+  if (S.role === "player"){
+    tc.innerHTML = SITE && document.fullscreenEnabled ? `<button class="btn" id="fsBtn">Plein écran</button>` : "";
+    sub.textContent = "de la Table du Conteur · vue des joueurs";
+    const fs = document.getElementById("fsBtn");
+    if (fs) fs.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); };
+    return;
+  }
+  if (S.role === "loading"){ tc.innerHTML = ""; return; }
+  sub.textContent = "de la Table du Conteur · vue du meneur";
+  const ids = Object.keys(S.maps).sort((a,b)=>(S.maps[a].name||"").localeCompare(S.maps[b].name||"","fr"));
+  tc.innerHTML = `
+    ${ids.length ? `<select id="mapPick" aria-label="Carte ouverte">${ids.map(id=>`<option value="${id}"${id===S.currentId?" selected":""}>${esc(S.maps[id].name)} · ${TYPES[S.maps[id].type].label}</option>`).join("")}</select>` : ""}
+    ${ids.length ? `<button class="btn" id="newBtn">Nouvelle carte</button>` : ""}
+    ${ids.length ? `<div class="seg" role="group" aria-label="Vue"><button id="vMJ" aria-pressed="${S.view==="mj"}">Vue MJ</button><button id="vJ" aria-pressed="${S.view==="joueurs"}">Vue joueurs</button></div>` : ""}
+    ${S.sample ? `<label class="btn" for="topTale">Importer une partie de la Table</label><input type="file" id="topTale" accept=".json,.md,.txt,.markdown,application/json,text/markdown,text/plain" hidden>` : ""}
+    <button class="btn" id="helpBtn" aria-pressed="${S.help}">Mode d'emploi</button>
+    <span class="status" id="status"></span>`;
+  const tt = document.getElementById("topTale");
+  if (tt) tt.onchange = () => { const file = tt.files && tt.files[0]; tt.value = ""; if (file) readTaleFile(file, true); };
+  const hb = document.getElementById("helpBtn"); if (hb) hb.onclick = () => { S.help = !S.help; renderAll(); window.scrollTo(0,0); };
+  const pick = document.getElementById("mapPick");
+  if (pick) pick.onchange = () => { S.currentId = pick.value; S.sel=null; S.linkFrom=null; S.tool="select"; S.armedDelete=false; renderAll(); };
+  const nb = document.getElementById("newBtn"); if (nb) nb.onclick = () => { S.currentIdBack = S.currentId; S.currentId = null; S.sel = null; renderAll(); };
+  const v1 = document.getElementById("vMJ"), v2 = document.getElementById("vJ");
+  if (v1) v1.onclick = () => { S.view="mj"; renderAll(); };
+  if (v2) v2.onclick = () => { S.view="joueurs"; S.sel=null; renderAll(); };
+  renderStatus();
+}
+function renderStatus(){
+  const el = document.getElementById("status"); if (!el) return;
+  if (S.local){ el.innerHTML = SITE ? "Enregistré dans ce navigateur, sur cet appareil" : "Enregistré sur cet appareil seulement"; return; }
+  if (S.pending > 0 || S.dirty.size) el.innerHTML = "Enregistrement…";
+  else if (S.slow) el.innerHTML = "Connexion lente : les cartes peuvent ne pas être à jour";
+  else el.innerHTML = "<b>Enregistré</b> · téléphone et PC";
+}
+function emptyHTML(){
+  const back = S.currentIdBack && S.maps[S.currentIdBack];
+  return `<section class="board"><div class="empty">
+    <h2>${Object.keys(S.maps).length ? "Nouvelle carte" : "Votre premier atlas"}</h2>
+    ${genHTML()}
+    <p>${S.sample ? "Ou dessinez-la vous-même : choisissez" : "Choisissez"} la sorte de carte. Vous pouvez partir d'une page blanche ou d'un exemple tout prêt à modifier.</p>
+    <div class="cards">${Object.entries(TYPES).map(([k,t])=>`
+      <div class="card" style="cursor:default"><b>${t.label}</b><span>${t.desc}</span>
+        <div class="row" style="margin-top:6px"><button class="btn primary" data-new="${k}">Page blanche</button><button class="btn" data-ex="${k}">Exemple</button></div></div>`).join("")}
+    </div>
+    ${SITE && !S.sample ? `<p class="muted">Sur le site, vous dessinez vous-même vos cartes. Pour que Claude les prépare, ouvrez la Cartographie dans Claude. Tout est expliqué dans le <b>Mode d'emploi</b>, en haut.</p>` : ""}
+    ${back ? `<button class="btn" id="cancelNew">Revenir à « ${esc(back.name)} »</button>` : ""}
+  </div></section>${saveHTML()}`;
+}
+function bindEmpty(){
+  document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>addMap(newMap(b.dataset.new, "Nouveau "+TYPES[b.dataset.new].label.toLowerCase())));
+  document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>addMap(exampleMap(b.dataset.ex)));
+  const c = document.getElementById("cancelNew"); if (c) c.onclick = () => { S.currentId = S.currentIdBack; S.currentIdBack=null; renderAll(); };
+  bindGen(); bindGenRest(); bindSave();
+}
+function reviewHTML(m){
+  if (!S.reviewIds.includes(m.id)) return "";
+  const others = S.reviewIds.filter(id=>id!==m.id && S.maps[id]);
+  return `<div class="review">
+    <div style="min-width:0"><b>Carte préparée par Claude, à relire</b>
+    <p class="muted">Touchez chaque lieu pour lire ses notes secrètes (le « ! » rouge), déplacez ou renommez ce que vous voulez. Seul le point de départ est visible des joueurs.${others.length ? ` Une autre carte vous attend aussi dans la liste : « ${esc(S.maps[others[0]].name)} ».` : ""}</p></div>
+    <button class="btn" id="reviewOk">J'ai relu</button>
+  </div>`;
+}
+function castHTML(m){
+  const on = S.projectedId === m.id;
+  const other = S.projectedId && S.projectedId !== m.id && S.maps[S.projectedId];
+  return `<div class="cast">
+    <span class="live${S.projectedId?" on":""}">${S.projectedId ? "Les joueurs voient" : "Les joueurs ne voient rien"}</span>
+    <span style="min-width:0">${S.projectedId ? esc((S.maps[S.projectedId]||{}).name||"une carte") : "Montrez une carte quand la partie commence."}</span>
+    <span style="flex:1"></span>
+    ${on ? `<button class="btn" id="stopCast">Ne plus montrer</button>` : `<button class="btn primary" id="startCast">${other?"Montrer cette carte à la place":"Montrer cette carte aux joueurs"}</button>`}
+    ${SITE ? `<button class="btn" id="openPlayers">Ouvrir l'écran des joueurs</button>` : ""}
+  </div>`;
+}
+function bindCast(){
+  const a = document.getElementById("startCast"), b = document.getElementById("stopCast");
+  if (a) a.onclick = () => { S.projectedId = S.currentId; publishNow(); renderAll(); toast("Les joueurs voient maintenant cette carte"); };
+  if (b) b.onclick = () => { S.projectedId = null; publishNow(); renderAll(); toast("Plus rien n'est montré aux joueurs"); };
+  const o = document.getElementById("openPlayers");
+  if (o) o.onclick = () => { const w = window.open(location.pathname + "#joueurs", "cartographie-joueurs"); if (!w) toast("Le navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site."); };
+}
+function renderTools(){
+  const m = cur(); const el = document.getElementById("tools"); if (!el || !m) return;
+  const tb = (id,label) => `<button class="tool" data-tool="${id}" aria-pressed="${S.tool===id}">${label}</button>`;
+  let h = "";
+  if (m.type === "combat"){
+    h += tb("select","Déplacer") + tb("paint","Peindre") + tb("token","Pion") + tb("fog","Brouillard");
+    if (S.tool === "paint") h += `<span class="sep"></span>` + Object.entries(TERRAINS).map(([k,l])=>`<button class="chip" data-brush="${k}" aria-pressed="${S.brush===k}"><span class="sw" style="background:${k==="arbres"?"var(--t-arbres)":k==="eau"?"var(--t-eau)":`var(--t-${k})`}"></span>${l}</button>`).join("");
+    if (S.tool === "token") h += `<span class="sep"></span>` + Object.entries(SIDES).map(([k,l])=>`<button class="chip" data-side="${k}" aria-pressed="${S.side===k}"><span class="sw" style="background:var(--tok-${k});border-radius:50%"></span>${l}</button>`).join("");
+    if (S.tool === "fog") h += `<span class="sep"></span><button class="chip" id="revealAll">Tout dévoiler</button><button class="chip" id="hideAll">Tout cacher</button>`;
+  } else {
+    h += tb("select","Déplacer") + tb("add","Ajouter un lieu") + tb("link","Relier") + tb("fog","Brouillard");
+    if (S.tool === "add"){
+      const ks = KINDS[m.type]; if (!S.kind || !ks[S.kind]) S.kind = Object.keys(ks)[0];
+      h += `<span class="sep"></span>` + Object.entries(ks).map(([k,v])=>`<button class="chip" data-kind="${k}" aria-pressed="${S.kind===k}">${v.label}</button>`).join("");
+    }
+    if (S.tool === "link"){
+      const ls = LINKS[m.type]; if (!S.linkKind || !ls[S.linkKind]) S.linkKind = Object.keys(ls)[0];
+      h += `<span class="sep"></span>` + Object.entries(ls).map(([k,v])=>`<button class="chip" data-lkind="${k}" aria-pressed="${S.linkKind===k}">${v.label}</button>`).join("");
+    }
+    if (S.tool === "fog") h += `<span class="sep"></span><button class="chip" id="revealAll">Tout dévoiler</button><button class="chip" id="hideAll">Tout cacher</button>`;
+  }
+  el.innerHTML = h;
+  el.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ S.tool=b.dataset.tool; S.linkFrom=null; renderTools(); renderHint(); drawMap(); });
+  el.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{ S.kind=b.dataset.kind; renderTools(); });
+  el.querySelectorAll("[data-lkind]").forEach(b=>b.onclick=()=>{ S.linkKind=b.dataset.lkind; renderTools(); });
+  el.querySelectorAll("[data-brush]").forEach(b=>b.onclick=()=>{ S.brush=b.dataset.brush; renderTools(); });
+  el.querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{ S.side=b.dataset.side; renderTools(); });
+  const ra = document.getElementById("revealAll"), ha = document.getElementById("hideAll");
+  const setAll = v => { if (m.type==="combat") m.revealed = m.revealed.map(()=>v); else m.zones.forEach(z=>z.revealed=v); scheduleSave(m.id,100); drawMap(); renderPanel(); };
+  if (ra) ra.onclick = () => setAll(true);
+  if (ha) ha.onclick = () => setAll(false);
+}
+function renderHint(){
+  const el = document.getElementById("hint"); const m = cur(); if (!el || !m) return;
+  const H = {
+    select: m.type==="combat" ? "Touchez un pion pour le choisir, faites-le glisser pour le déplacer." : "Touchez un lieu ou une liaison pour le modifier. Faites glisser un lieu pour le déplacer.",
+    add: "Choisissez une sorte de lieu, puis touchez la carte là où il doit apparaître.",
+    link: S.linkFrom ? "Touchez maintenant le second lieu à relier." : "Touchez un premier lieu, puis un second pour les relier.",
+    fog: m.type==="combat" ? "Glissez sur les cases pour lever ou remettre le brouillard. Les cases hachurées sont cachées aux joueurs." : "Touchez un lieu pour le dévoiler ou le cacher aux joueurs. Touchez un passage secret pour le dévoiler.",
+    paint: "Choisissez un terrain puis glissez le doigt sur la grille.",
+    token: "Choisissez le camp puis touchez une case. Les monstres arrivent cachés aux joueurs."
+  };
+  el.textContent = H[S.tool] || "";
+}
+function drawMap(){
+  const wrap = document.getElementById("canvas"); const m = cur(); if (!wrap || !m) return;
+  wrap.innerHTML = mapSVG(m, true);
+}
+function field(id,label,input){ return `<div class="field"><label for="${id}">${label}</label>${input}</div>`; }
+function renderPanel(){
+  const el = document.getElementById("panel"); const m = cur(); if (!el || !m) return;
+  let h = "";
+  const s = S.sel;
+  if (s && s.t==="zone"){
+    const z = m.zones.find(z=>z.id===s.id);
+    if (!z){ S.sel=null; return renderPanel(); }
+    const ks = KINDS[m.type];
+    h = `<h2>${esc(z.name||"Lieu")}</h2>
+      ${field("zName","Nom",`<input type="text" id="zName" value="${esc(z.name)}">`)}
+      ${field("zKind","Sorte",`<select id="zKind">${Object.entries(ks).map(([k,v])=>`<option value="${k}"${k===z.kind?" selected":""}>${v.label}</option>`).join("")}</select>`)}
+      <div class="row">${field("zW","Largeur",`<input type="number" id="zW" min="20" max="600" step="10" value="${z.w}" style="width:90px">`)}${field("zH","Hauteur",`<input type="number" id="zH" min="20" max="600" step="10" value="${z.h}" style="width:90px">`)}</div>
+      <div class="field inline"><input type="checkbox" id="zRev"${z.revealed?" checked":""}><label for="zRev">Visible par les joueurs</label></div>
+      <div class="field secret-note"><label for="zNotes">Notes secrètes du MJ</label><textarea id="zNotes" placeholder="Pièges, monstres, trésors, indices…">${esc(z.notes)}</textarea></div>
+      <button class="btn danger${S.armedDelete?" armed":""}" id="delThing">${S.armedDelete?"Confirmer : supprimer ce lieu":"Supprimer ce lieu"}</button>`;
+  } else if (s && s.t==="link"){
+    const l = m.links.find(l=>l.id===s.id);
+    if (!l){ S.sel=null; return renderPanel(); }
+    const a = m.zones.find(z=>z.id===l.from), b = m.zones.find(z=>z.id===l.to);
+    h = `<h2>${esc(LINKS[m.type][l.kind]?.label||"Liaison")}</h2>
+      <p class="muted">Entre « ${esc(a?.name||"?")} » et « ${esc(b?.name||"?")} ».</p>
+      ${field("lKind","Sorte",`<select id="lKind">${Object.entries(LINKS[m.type]).map(([k,v])=>`<option value="${k}"${k===l.kind?" selected":""}>${v.label}</option>`).join("")}</select>`)}
+      ${l.kind==="secret" ? `<div class="field inline"><input type="checkbox" id="lRev"${l.revealed?" checked":""}><label for="lRev">Découvert par les joueurs</label></div>` : `<p class="muted">Les joueurs la voient dès que les deux lieux sont dévoilés.</p>`}
+      <button class="btn danger${S.armedDelete?" armed":""}" id="delThing">${S.armedDelete?"Confirmer : supprimer":"Supprimer cette liaison"}</button>`;
+  } else if (s && s.t==="token"){
+    const t = m.tokens.find(t=>t.id===s.id);
+    if (!t){ S.sel=null; return renderPanel(); }
+    h = `<h2>${esc(t.name)}</h2>
+      <p class="muted">Case ${colLetter(t.c)}${t.r+1}</p>
+      ${field("tName","Nom",`<input type="text" id="tName" value="${esc(t.name)}">`)}
+      ${field("tSide","Camp",`<select id="tSide">${Object.entries(SIDES).map(([k,v])=>`<option value="${k}"${k===t.side?" selected":""}>${v}</option>`).join("")}</select>`)}
+      <div class="field inline"><input type="checkbox" id="tHid"${t.hidden?" checked":""}><label for="tHid">Caché aux joueurs</label></div>
+      <button class="btn danger${S.armedDelete?" armed":""}" id="delThing">${S.armedDelete?"Confirmer : retirer ce pion":"Retirer ce pion"}</button>`;
+  } else {
+    h = `<h2>${esc(m.name)}</h2>
+      ${field("mName","Nom de la carte",`<input type="text" id="mName" value="${esc(m.name)}">`)}
+      ${m.type==="lieux" ? `<div class="row">${field("mStyle","Dessin",`<select id="mStyle"><option value="donjon"${m.style!=="schema"?" selected":""}>Plan de donjon</option><option value="schema"${m.style==="schema"?" selected":""}>Schéma simple</option></select>`)}${m.style!=="schema" ? field("mMat","Matière",`<select id="mMat">${Object.entries(MATS).map(([k,v])=>`<option value="${k}"${(m.mat||"pierre")===k?" selected":""}>${v}</option>`).join("")}</select>`) : ""}</div>` : ""}
+      ${m.type==="region" ? field("mScale","Échelle",`<input type="text" id="mScale" value="${esc(m.scale||"")}" placeholder="1 case = une journée de marche">`) : ""}
+      ${m.type==="combat" ? `<div class="row">${field("mCols","Colonnes",`<input type="number" id="mCols" min="4" max="40" value="${m.cols}" style="width:90px">`)}${field("mRows","Lignes",`<input type="number" id="mRows" min="4" max="30" value="${m.rows}" style="width:90px">`)}</div>` : ""}
+      <div class="field secret-note"><label for="mNotes">Notes secrètes de la carte</label><textarea id="mNotes" placeholder="Ce qui se passe ici, l'ordre des scènes…">${esc(m.notes)}</textarea></div>
+      <h3>Résumé</h3>
+      <p class="muted">${summary(m)}</p>
+      <button class="btn danger${S.armedDelete?" armed":""}" id="delMap">${S.armedDelete?"Confirmer : supprimer la carte":"Supprimer cette carte"}</button>`;
+  }
+  el.innerHTML = h;
+  bindPanel(m);
+}
+function summary(m){
+  if (m.type==="combat"){
+    const rev = m.revealed.filter(Boolean).length, tot = m.revealed.length;
+    return `${m.cols} × ${m.rows} cases, ${rev} dévoilées sur ${tot}. ${m.tokens.length} pion${m.tokens.length>1?"s":""}.`;
+  }
+  const rev = m.zones.filter(z=>z.revealed).length;
+  return `${m.zones.length} lieu${m.zones.length>1?"x":""}, dont ${rev} dévoilé${rev>1?"s":""}. ${m.links.length} liaison${m.links.length>1?"s":""}.`;
+}
+function bindPanel(m){
+  const on = (id, ev, fn) => { const e = document.getElementById(id); if (e) e[ev] = fn; };
+  const s = S.sel;
+  const changed = (redrawPanelHead) => { scheduleSave(m.id, 700); drawMap(); if (redrawPanelHead){ const h=document.querySelector("#panel h2"); if (h) h.textContent = redrawPanelHead; } };
+  if (s && s.t==="zone"){
+    const z = m.zones.find(z=>z.id===s.id);
+    on("zName","oninput",e=>{ z.name=e.target.value; changed(z.name||"Lieu"); });
+    on("zKind","onchange",e=>{ z.kind=e.target.value; const k=KINDS[m.type][z.kind]; z.w=k.w; z.h=k.h; changed(); renderPanel(); });
+    on("zW","onchange",e=>{ z.w=Math.max(20,Math.min(600,+e.target.value||z.w)); changed(); });
+    on("zH","onchange",e=>{ z.h=Math.max(20,Math.min(600,+e.target.value||z.h)); changed(); });
+    on("zRev","onchange",e=>{ z.revealed=e.target.checked; changed(); });
+    on("zNotes","oninput",e=>{ z.notes=e.target.value; changed(); });
+    on("delThing","onclick",()=>{ if(!S.armedDelete){S.armedDelete=true;return renderPanel();} m.zones=m.zones.filter(x=>x.id!==z.id); m.links=m.links.filter(l=>l.from!==z.id&&l.to!==z.id); S.sel=null; S.armedDelete=false; scheduleSave(m.id,100); drawMap(); renderPanel(); });
+  } else if (s && s.t==="link"){
+    const l = m.links.find(l=>l.id===s.id);
+    on("lKind","onchange",e=>{ l.kind=e.target.value; changed(); renderPanel(); });
+    on("lRev","onchange",e=>{ l.revealed=e.target.checked; changed(); });
+    on("delThing","onclick",()=>{ if(!S.armedDelete){S.armedDelete=true;return renderPanel();} m.links=m.links.filter(x=>x.id!==l.id); S.sel=null; S.armedDelete=false; scheduleSave(m.id,100); drawMap(); renderPanel(); });
+  } else if (s && s.t==="token"){
+    const t = m.tokens.find(t=>t.id===s.id);
+    on("tName","oninput",e=>{ t.name=e.target.value; changed(t.name||"Pion"); });
+    on("tSide","onchange",e=>{ t.side=e.target.value; changed(); });
+    on("tHid","onchange",e=>{ t.hidden=e.target.checked; changed(); });
+    on("delThing","onclick",()=>{ if(!S.armedDelete){S.armedDelete=true;return renderPanel();} m.tokens=m.tokens.filter(x=>x.id!==t.id); S.sel=null; S.armedDelete=false; scheduleSave(m.id,100); drawMap(); renderPanel(); });
+  } else {
+    on("mName","oninput",e=>{ m.name=e.target.value; scheduleSave(m.id,700); const h=document.querySelector("#panel h2"); if(h) h.textContent=m.name; const o=document.querySelector(`#mapPick option[value="${m.id}"]`); if(o) o.textContent=`${m.name} · ${TYPES[m.type].label}`; });
+    on("mScale","oninput",e=>{ m.scale=e.target.value; changed(); });
+    on("mStyle","onchange",e=>{ m.style=e.target.value; changed(); renderPanel(); });
+    on("mMat","onchange",e=>{ m.mat=e.target.value; changed(); });
+    on("mNotes","oninput",e=>{ m.notes=e.target.value; scheduleSave(m.id,700); });
+    const resize = () => {
+      const nc = Math.max(4,Math.min(40, +document.getElementById("mCols").value||m.cols));
+      const nr = Math.max(4,Math.min(30, +document.getElementById("mRows").value||m.rows));
+      const t = Array(nc*nr).fill("sol"), rv = Array(nc*nr).fill(false);
+      for (let r=0;r<Math.min(nr,m.rows);r++) for (let c=0;c<Math.min(nc,m.cols);c++){ t[r*nc+c]=m.terrain[r*m.cols+c]; rv[r*nc+c]=m.revealed[r*m.cols+c]; }
+      m.cols=nc; m.rows=nr; m.terrain=t; m.revealed=rv;
+      m.tokens = m.tokens.filter(k=>k.c<nc && k.r<nr);
+      scheduleSave(m.id,300); drawMap(); renderPanel();
+    };
+    on("mCols","onchange",resize); on("mRows","onchange",resize);
+    on("delMap","onclick",()=>{ if(!S.armedDelete){S.armedDelete=true;return renderPanel();} const n=m.name; deleteMap(m.id); S.armedDelete=false; S.sel=null; renderAll(); toast(`« ${n} » supprimée`); });
+  }
+}
+function saveHTML(){
+  return `<footer class="save"><span class="lab">Sauvegarde</span>
+    ${S.dl || SITE ? `<button class="btn" id="exportBtn"${Object.keys(S.maps).length?"":" disabled"}>Exporter toutes les cartes</button>` : ""}
+    <label class="btn" for="importFile" style="display:inline-block">Importer une sauvegarde</label>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <span class="status">${SITE ? "Le fichier .json arrive dans votre dossier Téléchargements" : "Fichier .json à ranger dans JDR\\Cartographie\\sauvegardes"}</span></footer>`;
+}
+function bindSave(){
+  const ex = document.getElementById("exportBtn");
+  if (ex) ex.onclick = async () => {
+    const d = new Date(), p = n => String(n).padStart(2,"0");
+    const name = `cartographie-sauvegarde-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+    const data = JSON.stringify({app:"cartographie-table-du-conteur", version:1, exportedAt:d.toISOString(), maps:Object.values(S.maps)}, null, 1);
+    if (!S.dl){
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([data], {type:"application/json"}));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+      toast("Sauvegarde exportée dans vos Téléchargements"); return;
+    }
+    try { await S.dl.save({filename:name, data}); toast("Sauvegarde exportée"); }
+    catch(e){ if (e && e.code==="declined") return; if (e && e.code==="rate_limited") toast("Une fenêtre d'enregistrement est déjà ouverte."); else toast("Export impossible ici."); }
+  };
+  const im = document.getElementById("importFile");
+  if (im) im.onchange = () => {
+    const f = im.files && im.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const obj = JSON.parse(rd.result);
+        if (isTableSave(obj)){
+          if (!S.sample){ toast(SITE ? "C'est une partie de La Table du Conteur : pour en tirer une carte, ouvrez la Cartographie dans Claude." : "C'est une partie de La Table du Conteur : il faut Claude pour en tirer une carte, et il n'est pas disponible ici."); return; }
+          openTaleScreen();
+          loadTableSave(obj, f.name); renderAll(); window.scrollTo(0,0);
+          toast("C'est une partie de la Table : touchez « Préparer la carte »");
+          return;
+        }
+        const list = Array.isArray(obj) ? obj : (obj.maps || []);
+        let n = 0;
+        list.forEach(m=>{
+          if (!m || !TYPES[m.type]) return;
+          if (!m.id) m.id = uid8();
+          if (m.type==="combat"){ if(!Array.isArray(m.terrain)||!Array.isArray(m.revealed)) return; m.tokens = m.tokens||[]; }
+          else { m.zones = m.zones||[]; m.links = m.links||[]; }
+          S.maps[m.id] = m; scheduleSave(m.id, 0); n++;
+        });
+        if (!n){ toast("Ce fichier ne contient pas de carte."); return; }
+        if (!S.currentId) S.currentId = list.find(m=>m&&S.maps[m.id])?.id;
+        renderAll(); toast(`${n} carte${n>1?"s":""} importée${n>1?"s":""}`);
+      }catch(e){ toast("Ce fichier n'est pas une sauvegarde de Cartographie."); }
+    };
+    rd.readAsText(f);
+  };
+}
+function renderOwnerPreview(){
+  const main = document.getElementById("main");
+  const v = S.projectedId ? project(S.maps[S.projectedId]) : null;
+  main.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px">
+    <p class="muted" style="text-align:center">Aperçu exact de ce que vos joueurs voient en ce moment sur leur écran.</p>
+    ${playerBody(v)}</div>`;
+}
+function playerBody(v){
+  if (!v) return `<section class="board"><div class="empty"><h2>La carte est encore roulée</h2><p>Le meneur de jeu n'a encore rien montré. La carte apparaîtra ici toute seule.</p></div></section>`;
+  return `<div class="player-head"><span class="eyebrow">${esc(TYPES[v.type]?.label||"")}</span><h2>${esc(v.name)}</h2></div>
+    <section class="board"><div class="canvas-wrap">${mapSVG(v,false)}</div></section>`;
+}
+function renderPlayer(){
+  const main = document.getElementById("main");
+  if (!S.playerLoaded){ main.innerHTML = `<section class="board"><div class="empty"><h2>Ouverture de la carte…</h2><p>${S.slow?"La connexion est lente. La carte apparaîtra dès qu'elle arrive.":"Un instant."}</p></div></section>`; return; }
+  main.innerHTML = playerBody(S.playerView);
+}
+
+/* ============ Démarrage ============ */
+const SITE = !!window.__CARTO_SITE;
+const LS_JOUEURS = "cartographie.joueurs.v1";
+function lireJoueurs(){ try{ const v = JSON.parse(localStorage.getItem(LS_JOUEURS)||"null"); return v && typeof v==="object" ? v : null; }catch(e){ return null; } }
+function startLocal(){
+  S.local = true; S.role = "mj";
+  S.maps = localLoad();
+  S.currentId = Object.keys(S.maps)[0] || null;
+  if (SITE){ const j = lireJoueurs(); S.projectedId = j && j.mapId && S.maps[j.mapId] ? j.mapId : null; if (S.projectedId) publishNow(); }
+  renderAll();
+}
+function startSitePlayer(){
+  S.role = "player"; S.local = true; document.body.classList.add("joueurs");
+  const lire = () => { const j = lireJoueurs(); S.playerView = j && j.view || null; S.playerLoaded = true; renderPlayer(); };
+  window.addEventListener("storage", e => { if (e.key === LS_JOUEURS || e.key === null) lire(); });
+  renderAll(); lire();
+}
+async function boot(){
+  if (SITE){ if (/joueurs/.test(location.hash)) startSitePlayer(); else startLocal(); return; }
+  if (!window.claude || typeof window.claude.use !== "function"){ startLocal(); return; }
+  let db=null, user=null;
+  try{ [db, user] = await Promise.all([claude.use("db"), claude.use("user")]); }catch(e){}
+  try{ S.dl = await claude.use("downloads"); }catch(e){ S.dl = null; }
+  const isOwner = user ? await user.isOwner() : false;
+  if (!db){ startLocal(); return; }
+  S.db = db;
+  if (!isOwner){ startPlayer(); return; }
+  try{ S.sample = await claude.use("sample"); }catch(e){ S.sample = null; }
+  const id = user ? await user.id() : null;
+  if (!id){ startLocal(); return; }
+  S.uid = id; S.role = "mj";
+  renderAll();
+  let first = true;
+  const slowT = setTimeout(()=>{ S.slow = true; renderStatus(); }, 10000);
+  db.collection("data/users/"+S.uid).onSnapshot(snap=>{
+    if (!snap.metadata.fromCache){ clearTimeout(slowT); S.slow=false; }
+    let touchedCurrent = false, structural = false;
+    snap.docChanges().forEach(ch=>{
+      const d = ch.doc, mid = d.id;
+      if (ch.type === "removed"){ if (!S.dirty.has(mid) && S.maps[mid]){ delete S.maps[mid]; structural = true; if (S.currentId===mid){ S.currentId=null; } } return; }
+      const remote = d.data(); const loc = S.maps[mid];
+      if (S.dirty.has(mid)) return;
+      if (!loc || (remote.updatedAt||0) > (loc.updatedAt||0)){
+        S.maps[mid] = clone(remote);
+        if (!loc) structural = true;
+        if (mid === S.currentId) touchedCurrent = true;
+      }
+    });
+    if (first){ first=false; if (!S.currentId) S.currentId = Object.keys(S.maps)[0] || null; renderAll(); return; }
+    if (structural){ if (!S.currentId) S.currentId = Object.keys(S.maps)[0]||null; renderAll(); }
+    else if (touchedCurrent && !S.drag && !S.paint){
+      const ae = document.activeElement; const typing = ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.closest("#panel");
+      drawMap(); if (!typing) renderPanel(); renderTop();
+    }
+    renderStatus();
+  }, err=>{ clearTimeout(slowT); toast("Les cartes ne peuvent pas être chargées pour l'instant."); });
+  db.doc("public/current").onSnapshot(snap=>{
+    const d = snap.exists ? snap.data() : null;
+    const pid = d && d.mapId || null;
+    if (pid !== S.projectedId){ S.projectedId = pid; if (S.role==="mj") renderAll(); }
+  }, ()=>{});
+}
+function startPlayer(){
+  S.role = "player"; renderAll();
+  const slowT = setTimeout(()=>{ S.slow = true; if (!S.playerLoaded) renderPlayer(); }, 10000);
+  S.db.doc("public/current").onSnapshot(snap=>{
+    if (!snap.metadata.fromCache) clearTimeout(slowT);
+    const d = snap.exists ? snap.data() : null;
+    S.playerView = d && d.view || null; S.playerLoaded = true;
+    renderPlayer();
+  }, err=>{ clearTimeout(slowT); S.playerLoaded = true; renderPlayer(); });
+}
+boot();
+</script>
