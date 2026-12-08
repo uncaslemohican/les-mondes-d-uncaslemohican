@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Bibliothèque d'aventures - © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés. Reproduction, modification ou diffusion interdites sans l'accord écrit de l'auteur. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bibliothèque d'aventures · Les Mondes d'Uncaslemohican</title><script>window.__BIB_SITE = true;</script>
+<meta name="claude:search" content="Atelier d'écriture et catalogue d'aventures de jeu de rôle, en français. On range ses aventures par monde et par durée, on écrit pour chacune un scénario pour un Maître du Jeu IA et un chemin à embranchements jouable sans IA, on voit le plan des branches, on vérifie et on teste l'aventure, puis on l'exporte vers La Table du Conteur. Une sorte de livre dont vous êtes le héros à fabriquer soi-même.">
+<meta name="author" content="Thierry JACQUEMET (Uncaslemohican)">
+<meta name="copyright" content="© 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE : la salle d'archives d'un conteur, calme et précise ; on y écrit, on range, on vérifie.
+   IDEA : une bibliothèque de livres-dont-vous-êtes-le-héros ; chaque aventure est un livre à dos coloré par son monde.
+   PICTURE : le plan de l'aventure, ses paragraphes reliés en branches, au cœur de chaque fiche.
+   COLOUR and TYPE : forêt de nuit et os (comme le site), cire vermillon, or ; Alegreya SC / Alegreya / Alegreya Sans.
+   LAYOUT : barre du haut, catalogue en rayonnages ; fiche avec onglets (présentation, scénario, chemin, plan, tester, vérifier). */
+:root{color-scheme:light dark;
+--bg:light-dark(#eaefe8,#16231d);--bg2:light-dark(#dfe6dd,#1d2e26);--card:light-dark(#f9fbf6,#22352c);--ink:light-dark(#1b2621,#efe6d2);--muted:light-dark(#56645c,#b9b29f);
+--line:light-dark(#c3cdc4,#3a5146);--acc:light-dark(#2f5b4b,#8fb3a0);--acc-ink:light-dark(#f4f7f2,#10201a);--wax:light-dark(#b8472a,#e0653f);--gold:light-dark(#8a6414,#e9c46a);
+--ok:light-dark(#2f7a46,#7fc79a);--warn:light-dark(#9a6a00,#e9c46a);--err:light-dark(#b3321f,#ff8a6e);
+--fd:"Alegreya SC",Georgia,serif;--ft:"Alegreya",Georgia,serif;--fu:"Alegreya Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fu);overflow-x:clip;padding:0 max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;text-wrap:balance;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sitebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--surface-2,rgba(255,255,255,.06));border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.92rem;margin-top:10px}.sitebar a{color:inherit}.siteintro{border:2px solid var(--gold);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.siteintro ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) 0 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;margin-inline-end:auto;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.brand svg{flex:none}
+.brand b{font-family:var(--fd);font-size:22px;display:block;line-height:1}
+.brand small{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:500 15px var(--fu);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.wax{background:var(--wax);border-color:var(--wax);color:#fff}
+.btn.danger{color:var(--err);border-color:var(--err)}
+.btn.danger.armed{background:var(--err);color:#fff}
+.btn.small{min-height:36px;padding:0 10px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.status{font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],input[type=search],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:84px;line-height:1.5;font-family:var(--ft);font-size:17px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+label.f>span.h{font-size:13px;color:var(--muted);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.muted{color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:30;max-width:90vw}
+.cr{text-align:center;font-size:13px;color:var(--muted);padding-top:8px}
+.cr a{color:inherit}
+</style>
+<div class="app" id="app">
+  <div class="sitebar" id="sitebar"><span><b>Version du site</b> : sans IA et sans compte Claude. Vos aventures restent dans ce navigateur.</span><a class="btn primary" href="index.html">← Retour au site</a></div>
+  <header class="top">
+    <button class="brand" id="home" type="button" aria-label="Retour au catalogue">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="7" height="27" rx="1.5" fill="#e0653f"/><rect x="13" y="11" width="7" height="24" rx="1.5" fill="#e9c46a"/><rect x="21" y="6" width="7" height="29" rx="1.5" fill="#8fb3a0"/><path d="M30 12l5 1.4-5.6 22-5-1.4Z" fill="#b9b29f"/><path d="M3 36h34" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span><b>Bibliothèque d'aventures</b><small>de la Table du Conteur</small></span>
+    </button>
+    <div class="row" id="topbar"></div>
+  </header>
+  <main id="main"><div class="card"><h2>Ouverture de la bibliothèque…</h2><p class="muted">Les aventures arrivent.</p></div></main>
+  <footer class="cr" id="footer">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 1 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<style>
+.shelfhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+.shelfhead h2{font-size:clamp(28px,4vw,40px)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.book{position:relative;text-align:start;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px 12px 12px 6px;padding:16px 16px 14px 24px;display:flex;flex-direction:column;gap:6px;min-height:190px}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;border-radius:6px 0 0 6px;background:var(--c,var(--acc))}
+.book:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:no-preference){.book{transition:transform .15s}}
+.book h3{font-size:20px}
+.book .w{font-size:13px;color:var(--muted)}
+.book p{margin:0;font-family:var(--ft);font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg2);color:var(--ink);white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.err{color:var(--err)}.tag.warn{color:var(--warn)}
+.tag.e-brouillon{color:var(--muted)}.tag.e-tester{color:var(--warn)}.tag.e-prete{color:var(--ok)}
+.emptyshelf{border:2px dashed var(--line);border-radius:14px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.emptyshelf p{margin:0;max-width:60ch}
+.sec-title{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.sec-title h3{font-size:24px}
+</style>
+
+<style>
+.fichehead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.fichehead h2{font-size:clamp(26px,3.6vw,38px);margin-inline-end:auto}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tabs button{flex:none;font:500 16px var(--fu);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--wax)}
+.tabs .n{font-size:12px;font-weight:700;margin-inline-start:4px;padding:1px 7px;border-radius:999px;background:var(--bg2)}
+.tabs .n.err{background:var(--err);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:12px}
+.note{border-inline-start:4px solid var(--gold);background:var(--bg2);padding:10px 14px;border-radius:0 10px 10px 0;margin:0}
+.note.ro{border-color:var(--acc)}
+.aibox{border:1px solid var(--acc);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.aibox h3{font-size:20px}
+.busy{display:flex;gap:10px;align-items:center}
+.busy i{width:14px;height:14px;border-radius:50%;background:var(--wax);flex:none}
+@media (prefers-reduced-motion:no-preference){.busy i{animation:blink 1s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}}
+.err-t{color:var(--err);margin:0}
+details.item{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details.item>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center}
+details.item>summary::before{content:"▸";color:var(--muted)}
+details.item[open]>summary::before{content:"▾"}
+details.item>.in{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+</style>
+
+<style>
+.para{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
+.para.flash{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.para .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.para .num{font-family:var(--fd);font-size:24px;min-width:56px}
+.para .ph select{width:auto}
+.para .probs{margin:0;padding-inline-start:18px;color:var(--err);font-size:14px}
+.suite{border-inline-start:3px solid var(--acc);padding-inline-start:12px;display:flex;flex-direction:column;gap:8px}
+.suite.k-test{border-color:var(--gold)}.suite.k-combat{border-color:var(--wax)}.suite.k-fin{border-color:var(--ok)}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) auto;gap:8px;align-items:center}
+@media(max-width:600px){.choice{grid-template-columns:minmax(0,1fr) auto}.choice select{grid-column:1/-1;grid-row:2}}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;line-height:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:72px;z-index:3;background:var(--bg);padding:8px 0}
+.rawtext{min-height:60vh;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+</style>
+
+<style>
+.planwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:75vh}
+.planwrap svg{display:block}
+.planwrap text{font-family:var(--fu)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:16px;height:12px;border-radius:3px;border:2px solid;display:inline-block}
+.reader{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.reader .page{font-family:var(--ft);font-size:19px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.reader .page p{margin:0 0 .7em}
+.reader .no{font-family:var(--fd);font-size:30px;color:var(--wax)}
+.reader .opts{display:flex;flex-direction:column;gap:8px}
+.reader .opts .btn{justify-content:flex-start;white-space:normal;text-align:start;padding:10px 16px}
+.trace{font-size:14px;color:var(--muted)}
+.checks{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.checks li b.k{flex:none;font-size:12.5px;padding:2px 8px;border-radius:999px;color:#fff}
+.k-E{background:var(--err)}.k-A{background:var(--warn)}.k-I{background:var(--acc)}
+.checks li .t{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stats b{display:block;font-family:var(--fd);font-size:30px;line-height:1}
+.stats span{font-size:14px;color:var(--muted)}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.help section{border-top:3px solid var(--line);padding-top:10px}
+.help h3{font-size:21px;margin-bottom:6px}
+.help p,.help li{font-family:var(--ft);font-size:17px}
+.help ul,.help ol{padding-inline-start:1.2em;margin:.3em 0}
+.help code{font-size:15px;background:var(--bg2);padding:1px 5px;border-radius:4px}
+</style>
+<script type="text/plain" id="table-aventures">
+### classique | Le moulin aux lanternes | 30 à 45 min | La petite Lisa, fille du meunier de Pierrelune, a disparu. Chaque nuit, des lanternes vertes dansent autour du vieux moulin abandonné…
+§1
+Pierrelune, à la tombée du jour. Le meunier Aldo vous attrape par la manche, les yeux rougis : « Ma Lisa a disparu hier soir. On a vu des lanternes vertes au vieux moulin, de l'autre côté de la rivière. Personne n'ose y aller. Je vous en prie… » Il vous tend une bourse maigre et une lanterne.
++ objet Lanterne du meunier
+> Partir tout de suite vers le vieux moulin => 2
+> Interroger d'abord les villageois à l'auberge => 3
+§2
+Le chemin longe la rivière. La nuit tombe vite. Au gué, l'eau est haute et le courant fort ; un peu plus loin, un vieux pont de bois grince sous le vent.
+> Traverser à gué => 4
+> Prendre le vieux pont => 5
+§3
+À l'auberge du Chaudron, la vieille Berthe baisse la voix : « Les lanternes, c'est les gobelins. Mais ils n'ont jamais osé enlever un enfant… Quelqu'un les commande. Il paraît que la cave du moulin descend dans une ancienne crypte. » Un chasseur ajoute : « Le pont est pourri. Passez par le gué, en tenant la corde. »
++ objet Corde
+> Partir vers le moulin, par le gué => 4
+§4
+Vous entrez dans l'eau glacée jusqu'à la taille. Le courant tire fort sur vos jambes.
+? corps 11 | Traverser le gué sans être emporté => 6 / 7
+§5
+Le pont gémit à chaque pas. Au milieu, une planche cède sous vos pieds !
+? agilite 12 | Se rattraper à temps => 6 / 7
+§6
+Vous arrivez de l'autre côté, trempés mais entiers. Le moulin se dresse sur la colline, ses ailes déchirées immobiles. Une lanterne verte vacille à une fenêtre, puis s'éteint. Deux silhouettes trapues montent la garde devant la porte, en se chamaillant.
+> Attaquer les gardes par surprise => 8
+> Les contourner pour entrer par l'arrière => 9
+§7
+Vous perdez l'équilibre et l'eau glacée vous emporte sur quelques mètres avant que vous ne regagniez la berge, transis et couverts de bleus.
++ pv -2
+> Continuer vers le moulin => 6
+§8
+Vous bondissez hors des fourrés. Les deux gobelins poussent un cri aigu et dégainent leurs couteaux rouillés.
+! Gobelin chapardeur x2 => 10
+§9
+À l'arrière du moulin, une petite porte est entrouverte. Elle donne sur la salle des meules, où traînent des sacs éventrés. Vous entendez, en dessous, des chants gutturaux et des pleurs d'enfant.
+? agilite 12 | Entrer sans faire de bruit => 11 / 8
+§10
+Les gardes s'effondrent. Sur l'un d'eux, vous trouvez une clé de fer et un bout de papier griffonné : « Le maître veut l'enfant pour la nuit sans lune. »
++ objet Clé de fer, or 3
+> Entrer dans le moulin => 11
+§11
+La salle des meules. Au centre, la grande meule de pierre a été déplacée : un escalier taillé dans le roc descend dans le noir. Une odeur de cire et de terre humide en monte.
+> Descendre l'escalier => 12
+> Fouiller d'abord la salle des meules => 13
+§12
+L'escalier débouche dans une crypte voûtée. Des niches creusées dans les murs abritent de vieux ossements. Au fond, une grille fermée par un cadenas ; derrière, vous apercevez une lueur verte.
+> Ouvrir la grille avec la clé de fer (si vous l'avez) => 15
+> Forcer la grille => 14
+§13
+Sous des sacs de farine, vous trouvez un petit coffre : trois potions de soin et un vieux carnet. Le meunier d'avant y raconte qu'un mage, Malric, louait la cave « pour ses études ». La dernière page dit : « Il parle aux morts. »
++ objet Potions de soin x3, pv 2
+> Descendre l'escalier => 12
+§14
+Vous empoignez les barreaux rouillés.
+? corps 13 | Arracher la grille => 15 / 16
+§15
+La grille s'ouvre en grinçant. Le bruit réveille les morts : dans les niches, deux squelettes se redressent, les orbites brillant de vert.
+! Squelette x2 => 17
+§16
+Le cadenas résiste et le vacarme alerte tout le monde : les deux squelettes des niches se redressent et un gobelin accourt en criant.
+! Squelette x2, Gobelin chapardeur => 17
+§17
+Au-delà de la grille, une salle ronde éclairée de lanternes vertes. Lisa est assise dans un cercle tracé à la craie, les poignets liés, terrifiée mais en vie. Devant elle, un homme maigre en robe grise lève les yeux d'un grimoire : « Vous arrivez trop tôt. » Malric fait un geste, et un énorme orc sort de l'ombre.
+> Attaquer Malric et son garde => 18
+> Parlementer pour gagner du temps => 19
+§18
+L'orc charge en rugissant pendant que Malric recule vers l'autel.
+! Orc pillard => 20 / 23
+§19
+« Pourquoi une enfant ? » Malric sourit : « La nuit sans lune, une âme innocente ouvre la porte des morts. » Pendant qu'il parle, l'un de vous se glisse vers le cercle de craie.
+? esprit 12 | Effacer le cercle sans être vu => 21 / 18
+§20
+L'orc s'écroule dans un fracas. Malric pâlit, jette son grimoire au feu et s'enfuit par un passage secret en hurlant qu'il reviendra. Vous libérez Lisa.
++ or 15, xp 50
+> Ramener Lisa au village => 22
+§21
+Le cercle s'efface sous votre botte. Les lanternes vertes s'éteignent toutes en même temps : le sort est rompu. Furieux, Malric lâche son orc sur vous et s'enfuit dans le noir.
++ xp 20
+! Orc pillard => 20 / 23
+§22
+À l'aube, tout Pierrelune vous attend sur la place. Aldo serre sa fille si fort qu'elle rit en protestant. Le soir même, on vous offre un festin, et Berthe vous glisse à l'oreille : « Malric reviendra. Cette fois, vous saurez où le chercher. »
++ or 10, xp 50
+= victoire
+§23
+Vous vous réveillez sur le sol froid de la crypte, la tête lourde. Les lanternes sont éteintes ; l'orc et Malric ont disparu. Dans le cercle de craie à moitié effacé, Lisa vous secoue en pleurant : le jour s'est levé avant la fin du rituel, et le mage a fui sans elle. Vous la ramenez au village, couverts de bleus. Elle est sauve… mais Malric court toujours, et il sait maintenant qui vous êtes.
++ xp 20
+= mitigee
+### classique | Le péage du troll | 30 à 45 min | Sur la route marchande, un troll réclame un péage au vieux pont de pierre. Mais les marchands disparus ne sont peut-être pas de son fait…
+§1
+La route des marchands serpente entre les collines. Au carrefour, une caravane est arrêtée. Le marchand Tobias se tord les mains : « Le troll du vieux pont réclame un péage, et trois caravanes ont disparu ce mois-ci ! Escortez-nous de l'autre côté et vous aurez trente pièces d'or. »
+> Accepter et partir vers le pont => 2
+> Demander d'abord où les caravanes ont disparu => 3
+§2
+Le vieux pont de pierre enjambe un torrent. Assis dessus, un troll gigantesque taille un bâton avec un couteau énorme. Il lève un œil jaune : « Péage. Une pièce par tête. Deux par cheval. Pas de discussion. »
+> Payer le péage => 4
+> Refuser et menacer le troll => 5
+> Lui demander, poliment, ce qui est arrivé aux caravanes => 6
+§3
+Tobias hésite : « On a retrouvé une charrette vide dans le bois des Pendus, à l'écart de la route. Pas de traces de troll. Mais des traces de bottes, beaucoup. » Un garde marmonne : « Les trolls ne portent pas de bottes. »
++ xp 10
+> Aller au pont => 2
+> Fouiller le bois des Pendus => 7
+§4
+Le troll compte les pièces avec soin, puis s'écarte : « Bon voyage. Attention au bois. Le bois mange les gens. Pas moi. » Il se renfrogne.
++ or -3
+> Passer et continuer la route => 8
+> Lui demander ce qu'il sait du bois => 6
+§5
+Le troll se lève. Il est deux fois plus grand que le plus grand d'entre vous. « Pas de discussion », répète-t-il en levant son bâton.
+? esprit 14 | Le calmer avant qu'il ne frappe => 6 / 9
+§6
+Le troll se gratte la tête. « Moi, péage. Honnête. Les gens qui disparaissent, c'est les hommes du bois. Ils prennent les caravanes et disent que c'est moi. Ça fait du tort au péage. » Il vous regarde : « Vous les chassez, et vous passez gratuit. Toujours. »
++ xp 20
+> Accepter l'accord du troll => 7
+§7
+Le bois des Pendus est sombre et silencieux. Des cordes pendent encore aux branches. Vous suivez les traces de bottes jusqu'à une clairière où brûle un feu de camp.
+? agilite 12 | Approcher sans être vu => 10 / 11
+§8
+La caravane passe le pont. Mais dans le bois, des sifflets retentissent : des bandits surgissent des fourrés pour attaquer les chariots !
+! Bandit de grand chemin x3 => 12
+§9
+Le bâton du troll s'abat. Vous esquivez de justesse, mais le combat est engagé.
++ pv -2
+! Troll de pont pv 9 => 13 / 14
+§10
+Vous voyez tout depuis les fourrés : une dizaine de bandits autour du feu, des marchandises volées en tas, et un chef balafré qui rit : « Tant que tout le monde accuse le troll, on est tranquilles ! » Un prisonnier ligoté gémit près d'un arbre.
+> Libérer discrètement le prisonnier => 15
+> Attaquer le camp => 16
+§11
+Une branche craque sous vos pieds. « Qui va là ? » Trois bandits se jettent sur vous.
+! Bandit de grand chemin x3 => 16
+§12
+Les bandits survivants s'enfuient dans le bois en laissant des sacs de marchandises volées. Tobias blêmit : « Ce sont nos ballots… ceux des caravanes disparues ! »
++ xp 20
+> Suivre les fuyards dans le bois => 7
+§13
+Le troll s'effondre, vaincu, et gémit : « Pas juste… Moi, honnête… » Vous comprenez qu'il ne mentait peut-être pas. Tobias vous paie, mais le doute vous ronge.
++ or 30
+= mitigee
+§14
+Le troll vous écrase un à un, puis vous dépose, assommés, de l'autre côté du pont. « Pas de discussion », grogne-t-il. Vous vous réveillez couverts de bleus, sans la caravane.
+= defaite
+§15
+Vous rampez jusqu'au prisonnier et tranchez ses liens. C'est le fils d'un marchand disparu : « Leur chef s'appelle Crâne-Fendu. Il garde l'or dans la grotte, derrière la cascade. » Mais un bandit vous aperçoit et donne l'alerte !
++ xp 20
+> Combattre avant qu'ils ne soient tous prêts => 16
+§16
+Les bandits se ruent sur vous, leur chef Crâne-Fendu en tête, la hache levée.
+! Bandit de grand chemin x2, Orc pillard => 17
+§17
+Le chef tombe. Les derniers bandits jettent leurs armes. Derrière la cascade, vous trouvez le butin des caravanes disparues : des étoffes, des épices… et un coffre d'or.
++ or 40, xp 50
+> Retourner au pont pour annoncer la nouvelle au troll => 18
+§18
+Le troll écoute, puis éclate d'un rire qui fait trembler le pont. « Vous, passage gratuit. Toujours. Et vos amis aussi. » Il vous tend un caillou poli : « Montrer ça. Tous les trolls savent. » Tobias, rassuré, double votre récompense.
++ objet Caillou du troll, or 30
+= victoire
+### chasseurs | Le portail de rang E | 30 à 45 min | Votre premier raid : un petit portail de rang E s'est ouvert sur un parking d'Incheon. Simple, en principe…
+§1
+Un parking désert d'Incheon, à six heures du matin. Un portail bleu tourbillonne entre deux piliers de béton. L'agent de l'Association, un homme fatigué en gilet jaune, vérifie vos licences : « Rang E. Gobelins, en principe. Le boss doit être un hobgobelin. Vous avez deux heures avant que le portail ne se referme. » Une fenêtre bleue s'ouvre devant vos yeux : [Quête : nettoyer le donjon].
+> Entrer dans le portail => 2
+§2
+De l'autre côté, une grotte humide éclairée de cristaux bleus. Le tunnel se sépare en deux : à gauche, des traces de petits pieds griffus ; à droite, un courant d'air froid et un bruit d'eau.
+> Prendre à gauche, vers les traces => 3
+> Prendre à droite, vers l'eau => 4
+§3
+Une salle basse : quatre gobelins se disputent un sac de minerai brillant. Ils ne vous ont pas encore vus.
+? agilite 12 | Les surprendre => 5 / 6
+§4
+Un lac souterrain couvert de brume. Sur la rive, un rat de la taille d'un chien ronge un vieux sac de chasseur abandonné.
+! Rat de portail x2 => 7
+§5
+Vous frappez avant qu'ils ne comprennent : l'un d'eux tombe tout de suite, les autres hurlent.
+! Gobelin de portail x2 => 8
+§6
+Un caillou roule sous votre pied. Les gobelins sifflent l'alarme et l'un d'eux grimpe sur un rocher avec un arc.
+! Gobelin de portail x2, Gobelin archer => 8
+§7
+Dans le sac abandonné, une carte de licence au nom d'un chasseur de rang E disparu il y a un mois, et une potion. Au dos de la licence, quelqu'un a griffonné : « Ne pas toucher le cristal rouge. »
++ objet Potion de soin, xp 10
+> Revenir en arrière et prendre à gauche => 3
+§8
+[Vous avez vaincu les gobelins.] Le sac de minerai contient des éclats de mana qui valent quelques centaines de milliers de wons à l'Association. Au fond de la salle, un passage monte vers une grande caverne.
++ or 20, xp 30
+> Monter vers la caverne => 9
+§9
+La caverne du boss. Au centre, sur un trône de pierre, un hobgobelin couvert de ferraille aiguise une épée. Derrière lui, un cristal rouge pulse comme un cœur. Il se lève et rugit.
+> Combattre le hobgobelin => 10
+> Viser d'abord le cristal rouge => 11
+§10
+Le hobgobelin bondit, et deux gobelins sortent des rochers pour le soutenir.
+! Hobgobelin, Gobelin de portail x2 => 12
+§11
+Vous frappez le cristal rouge. Il se fissure… et la caverne tremble. Une fenêtre rouge s'affiche : [Avertissement : le donjon devient instable.]
+? esprit 12 | Comprendre ce qui se passe => 13 / 14
+§12
+Le hobgobelin tombe. Le portail derrière le trône s'illumine : la sortie est ouverte. Mais le cristal rouge pulse de plus en plus vite, et une fissure rouge court sur le mur.
+> Sortir tout de suite => 15
+> Examiner le cristal rouge avant de partir => 11
+§13
+Vous comprenez : le cristal nourrit le portail. Brisé, il ferait du portail un « portail rouge », un donjon dont on ne peut plus sortir. Vous retenez vos coups à temps. Le hobgobelin, lui, ne s'est pas arrêté.
++ xp 20
+! Hobgobelin => 12
+§14
+Vous frappez encore. Le cristal se brise. Une lumière rouge envahit tout : [Le portail est devenu rouge. Sortie fermée.] Des hurlements montent des profondeurs.
+! Loup de fer x2 => 16
+§15
+Vous franchissez le portail juste avant qu'il ne se referme. Sur le parking, le soleil se lève. L'agent de l'Association ouvre de grands yeux en voyant votre butin. [Quête accomplie. Récompense : +1 point de caractéristique.]
++ xp 50, or 20
+= victoire
+§16
+Les loups de fer tombent, mais d'autres hurlements répondent au loin. Dans un coin, vous repérez une fissure lumineuse : un passage instable vers la sortie.
+? corps 13 | Élargir la fissure à la force des bras => 17 / 18
+§17
+La pierre cède. Vous plongez par la fissure et roulez sur le béton du parking, haletants. Le portail rouge se referme derrière vous. L'agent vous fixe : « Vous… vous êtes sortis d'un portail rouge ? » Votre réputation vient de changer.
++ xp 80
+= victoire
+§18
+La fissure ne cède pas. Vous résistez des heures dans la caverne rouge, jusqu'à ce qu'une équipe de rang B force le passage pour vous sortir de là, épuisés et blessés. Vivants. Mais l'Association n'oubliera pas le cristal brisé.
++ pv -3
+= mitigee
+### chasseurs | L'appât | 30 à 45 min | La guilde des Lames d'Argent vous engage comme porteurs pour un raid de rang D. La paie est trop belle pour être honnête.
+§1
+Le hall des Lames d'Argent, une petite guilde de Séoul. Leur chef, Ma Dong-gu, sourire éclatant et costume trop cher, vous tend un contrat : « Porteurs pour un raid de rang D. Trois millions de wons chacun. Vous ne combattez pas, vous portez. » Ses deux chasseurs échangent un regard gêné.
+> Signer le contrat => 2
+> Se renseigner d'abord sur la guilde => 3
+§2
+Le portail s'ouvre dans un entrepôt abandonné. Dans le donjon, une mine aux galeries étroites. Ma Dong-gu vous fait passer devant : « Les porteurs ouvrent la marche. Tradition. »
+? esprit 12 | Remarquer quelque chose d'anormal => 4 / 5
+§3
+Un vieux chasseur, au bar d'en face, ricane : « Les Lames d'Argent ? Leurs porteurs reviennent rarement. Ils les envoient devant pour déclencher les pièges. Le boss de ce portail est un golem. On dit qu'il ne s'occupe que de ceux qui bougent. »
++ xp 20
+> Signer quand même, mais rester sur ses gardes => 2
+§4
+Des marques fraîches au sol : des pièges à pression, désamorcés… sauf sur votre chemin. On vous utilise comme appâts.
++ xp 20
+> Confronter Ma Dong-gu => 6
+> Faire semblant de rien et attendre le bon moment => 7
+§5
+Un déclic sous votre pied : une volée de pierres s'abat du plafond.
++ pv -2
+> Continuer en serrant les dents => 7
+§6
+Ma Dong-gu cesse de sourire : « Vous êtes payés pour porter, pas pour réfléchir. » Ses deux chasseurs hésitent, puis s'écartent de lui. L'un murmure : « On ne savait pas. »
+? esprit 13 | Convaincre ses chasseurs de vous rejoindre => 8 / 9
+§7
+La galerie s'ouvre sur une salle pleine de kobolds mineurs qui creusent les parois. Ma Dong-gu vous pousse en avant : « Allez-y, porteurs ! »
+! Kobold mineur x3 => 10
+§8
+Les deux chasseurs rangent leurs armes et se placent à vos côtés. Ma Dong-gu blêmit, puis s'enfuit en courant vers les profondeurs du donjon.
++ xp 30
+> Le poursuivre => 11
+§9
+Les chasseurs baissent les yeux et suivent leur chef. Vous voilà seuls, au fond d'un donjon de rang D.
+> Avancer prudemment => 7
+§10
+Les kobolds tombent. Ma Dong-gu applaudit, puis file vers une salle où brille un minerai rare. Vous comprenez qu'il veut le butin pendant que le boss s'occupe de vous.
+> Le suivre => 11
+§11
+Une immense salle circulaire. Au centre, un golem d'argile haut de trois mètres se réveille, les yeux rouges. Ma Dong-gu, accroupi derrière un rocher, ramasse des cristaux : « Occupez-le ! »
+> Combattre le golem => 12
+> Rester parfaitement immobiles (le golem ne voit que ce qui bouge) => 13
+§12
+Le golem frappe le sol de ses poings : la salle entière tremble.
+! Golem d'argile => 14 / 15
+§13
+Vous retenez votre souffle. Le golem passe devant vous sans vous voir… et se tourne vers Ma Dong-gu, qui fourre des cristaux dans son sac.
+? agilite 13 | Rester immobiles assez longtemps => 16 / 12
+§14
+Le golem s'effondre en un tas d'argile fumante. [Donjon nettoyé.] Ma Dong-gu sort de sa cachette, les bras pleins de cristaux : « Bien joué, mes porteurs ! On partage… disons quatre-vingt-dix, dix ? »
+> Exiger une part juste => 17
+> Le dénoncer à l'Association en sortant => 18
+§15
+Le golem vous écrase les uns après les autres. Les chasseurs des Lames d'Argent vous tirent hors du donjon, à demi assommés. Vous vous réveillez à l'hôpital… et Ma Dong-gu a disparu avec tout le butin.
+= defaite
+§16
+Le golem saisit Ma Dong-gu, qui hurle, puis le jette contre le mur et retourne à son sommeil. Le chef de guilde est sonné, mais vivant. Vous ramassez les cristaux et le traînez vers la sortie.
++ or 30, xp 40
+> Le remettre à l'Association => 18
+§17
+Ma Dong-gu ricane… jusqu'à ce que ses propres chasseurs se placent derrière vous. Il lâche la moitié des cristaux en grommelant.
++ or 30, xp 30
+= mitigee
+§18
+À l'Association, l'enquêtrice Choi écoute votre récit, puis consulte les dossiers des porteurs disparus. Le lendemain, la guilde des Lames d'Argent est dissoute. Les deux chasseurs vous proposent de fonder votre propre équipe. Et la prime de l'Association pour le golem vous revient.
++ or 50, xp 50
+= victoire
+### isekai | Réveil dans la forêt de Verdelune | 30 à 45 min | Vous ouvrez les yeux dans une forêt inconnue, avec un écran de statut devant le visage. Bienvenue dans l'Autre Monde.
+§1
+Une lumière verte filtre à travers les feuilles. Vous êtes allongés dans l'herbe, dans des corps qui ne sont pas tout à fait les vôtres. Une fenêtre bleue flotte devant vos yeux : [Bienvenue, voyageur. Monde : Elendia. Niveau 1.] Vos souvenirs de la Terre sont là, intacts. Au loin, une fumée monte au-dessus des arbres.
+> Marcher vers la fumée => 2
+> Explorer les environs d'abord => 3
+§2
+En chemin, un petit slime bleu saute sur le sentier, tremblotant. Il vous regarde avec de grands yeux ronds.
+> L'attaquer pour gagner de l'expérience => 4
+> Lui tendre la main => 5
+§3
+Au pied d'un vieux chêne, vous trouvez une source claire et un sac oublié : un couteau, du pain et une carte griffonnée. Un village, Brindille, est marqué à une heure de marche. Une croix rouge indique une « caverne des gobelins ».
++ objet Carte griffonnée, pv 2
+> Partir vers la fumée => 2
+§4
+Le slime pousse un petit cri et rebondit sur vous.
+! Slime => 6
+§5
+Le slime se frotte contre votre main, puis s'installe sur votre épaule. [Un slime souhaite vous suivre. Il ne combat pas, mais il sait sentir le danger.]
++ objet Slime apprivoisé, xp 20
+> Continuer vers la fumée => 7
+§6
+[Vous avez vaincu un slime. +10 points d'expérience.] Il laisse une petite gelée bleue qui sent la menthe. Vous vous sentez bêtement fiers.
++ xp 10
+> Continuer vers la fumée => 7
+§7
+La fumée vient de Brindille, un village de fermes… en partie brûlé. Une jeune fille pleure devant une maison : « Les gobelins ont emmené mon frère Pip ! Leur chef est un énorme hobgobelin. Les gardes de la ville ne viendront pas avant trois jours… »
+> Promettre de ramener Pip => 8
+> Demander une récompense d'abord => 9
+§8
+La jeune fille, Nell, vous serre dans ses bras. Le forgeron du village vous prête de vieilles armes : « C'est tout ce que j'ai. Ramenez-le. » La caverne est à l'est, au bout de la rivière.
++ objet Armes du forgeron, xp 10
+> Partir vers la caverne => 10
+§9
+Nell vous regarde, choquée. Le forgeron crache par terre : « Des aventuriers… Toujours les mêmes. » Il vous tend quand même cinq pièces de cuivre. Vous vous sentez un peu minables.
++ or 5
+> Partir vers la caverne => 10
+§10
+L'entrée de la caverne est gardée par deux gobelins et un loup gris attaché à une chaîne. Le loup lève le museau et renifle l'air.
+? agilite 12 | Approcher sans être sentis => 11 / 12
+§11
+Vous contournez l'entrée et trouvez une fissure dans la roche, à peine assez large pour se faufiler. Elle mène droit dans la caverne.
+> Se faufiler par la fissure => 13
+§12
+Le loup aboie. Les gobelins se jettent sur vous en piaillant.
+! Gobelin des plaines x2, Loup gris => 13
+§13
+Une grande grotte éclairée de torches. Des cages en bois au fond : Pip est dans l'une d'elles. Près du feu, un gobelin en robe de plumes agite un bâton : un chaman. Et sur un tas de fourrures, un hobgobelin énorme dort en ronflant.
+> Libérer Pip en silence => 14
+> Attaquer le chaman pendant que le chef dort => 15
+§14
+Vous vous glissez jusqu'aux cages. Le cadenas est grossier.
+? esprit 12 | Crocheter le cadenas => 16 / 15
+§15
+Le chaman vous voit et hurle une formule. Le hobgobelin ouvre un œil, puis se lève en saisissant sa hache.
+! Gobelin chaman, Hobgobelin capitaine => 17 / 18
+§16
+Le cadenas cède en silence. Pip se jette dans vos bras sans un bruit. Vous ressortez par la fissure, le cœur battant. Derrière vous, le hobgobelin ronfle toujours.
++ xp 40
+= victoire
+§17
+Le hobgobelin s'écroule. [Niveau supérieur !] Une lumière dorée vous traverse. Vous libérez Pip, et les gobelins survivants s'enfuient dans la forêt. À Brindille, Nell et tout le village vous acclament : vos premiers amis dans ce monde.
++ xp 80, or 15
+= victoire
+§18
+Le hobgobelin vous met en déroute. Vous fuyez la caverne, blessés. Mais Nell ne vous en veut pas : « Vous avez essayé. » Trois jours plus tard, les gardes de la ville ramènent Pip… et vous vous jurez de devenir plus forts.
+= defaite
+### isekai | L'examen de la guilde des aventuriers | 30 à 45 min | Pour obtenir votre carte d'aventurier, il faut réussir l'examen de rang F : le donjon d'essai sous la guilde. Un rival ne compte pas jouer fair-play.
+§1
+La guilde des aventuriers de la ville de Lorn : une salle bruyante qui sent la bière et le cuir. La réceptionniste, Mira, oreilles d'elfe et sourire professionnel, vous tend un formulaire : « Examen de rang F : traverser le donjon d'essai et rapporter le cristal du troisième étage. » Derrière vous, un jeune noble en armure dorée ricane : « Des gueux qui passent l'examen ? Ça va être drôle. »
+> L'ignorer et descendre au donjon => 2
+> Lui répondre du tac au tac => 3
+§2
+Premier étage : un couloir de pierre éclairé de torches magiques. Trois portes. Sur la première, une tête de mort griffonnée à la craie ; sur la deuxième, rien ; sur la troisième, une flèche et le mot « ici » d'une écriture récente.
+> La porte à la tête de mort => 4
+> La porte sans rien => 5
+> La porte « ici » => 6
+§3
+« Je m'appelle Cédric de Valmont, futur héros de ce royaume. Souvenez-vous de mon nom quand vous rentrerez en pleurant. » Il part devant avec ses deux gardes du corps, en jetant un sac de pièces à Mira « pour passer en premier ».
++ xp 10
+> Descendre au donjon => 2
+§4
+Une salle de squelettes de bois, des mannequins d'entraînement… dont l'un est un vrai squelette.
+! Squelette du donjon => 7
+§5
+Une salle vide avec un coffre au milieu. Trop beau pour être vrai.
+? esprit 12 | Remarquer le piège => 8 / 9
+§6
+Un couloir… qui s'arrête net. Un déclic : le sol s'ouvre sous vos pieds ! Cette flèche était un piège laissé par quelqu'un.
+? agilite 12 | S'accrocher au bord => 5 / 10
+§7
+Le squelette s'effondre. Derrière lui, un escalier descend au deuxième étage. Une plaque gravée : « Le courage est le premier examen. »
++ xp 20
+> Descendre => 11
+§8
+Vous tapotez le coffre avec un bâton : il ouvre une gueule pleine de dents ! C'est un mimic. Prévenus, vous pouvez l'éviter… ou tenter votre chance.
+> L'éviter et chercher la sortie => 7
+> Le combattre pour son trésor => 12
+§9
+Vous soulevez le couvercle. Le coffre se referme sur votre bras avec des dents acérées : un mimic !
++ pv -2
+! Mimic => 13
+§10
+Vous tombez au deuxième étage, sur un tas de paille… placé là exprès par la guilde. Mira avait prévu le coup. Un peu sonnés, vous repartez.
++ pv -1
+> Continuer => 11
+§11
+Deuxième étage : une salle de kobolds. Ils posent des pièges en ricanant… et vous reconnaissez la flèche à la craie : ce sont les gardes de Cédric qui les ont payés pour vous ralentir !
+! Kobold piégeur x3 => 14
+§12
+Le mimic claque des mâchoires.
+! Mimic => 13
+§13
+Le mimic vaincu se dissout en pièces de cuivre et laisse une bague simple : [Anneau de l'examiné : +1 PV max.]
++ objet Anneau de l'examiné, or 10, xp 20
+> Continuer => 11
+§14
+Les kobolds vaincus avouent tout en couinant : « Le monsieur doré a payé ! » Au troisième étage, des cris : Cédric et ses gardes sont coincés face à un chevalier squelette.
+> Les aider => 15
+> Les laisser et filer vers le cristal => 16
+§15
+Vous vous jetez entre Cédric et le chevalier squelette. Le noble vous regarde, ébahi.
+! Chevalier squelette => 17 / 18
+§16
+Vous prenez le cristal pendant que les autres se battent. Derrière vous, Cédric crie à l'aide.
+? esprit 13 | Être capables de partir sans eux => 19 / 15
+§17
+Le chevalier squelette tombe en poussière. Cédric, rouge de honte, vous tend la main : « Je… vous dois la vie. » Mira, qui observait tout depuis une boule de cristal, sourit : vous recevez votre carte de rang F avec une mention spéciale, et Cédric est disqualifié pour tricherie.
++ objet Carte d'aventurier (rang F), xp 60, or 10
+= victoire
+§18
+Le chevalier squelette est trop fort. Les instructeurs de la guilde interviennent et vous sortent du donjon. Examen raté… mais Mira a tout vu : Cédric est banni de la guilde, et vous pourrez repasser l'examen la semaine prochaine.
+= mitigee
+§19
+Vous remontez avec le cristal. Mira vous donne la carte de rang F… sans un sourire : « Le premier devoir d'un aventurier, c'est de ne laisser personne derrière. » Cédric et ses gardes sont sauvés par les instructeurs. Il ne l'oubliera pas, et vous non plus.
++ objet Carte d'aventurier (rang F), xp 30
+= mitigee
+### necro | La cérémonie d'éveil | 30 à 45 min | Le jour de la cérémonie d'éveil à l'Académie d'Aubeclaire. Votre classe est de rang C… et un message doré change tout.
+§1
+La grande salle de l'Académie d'Aubeclaire est pleine à craquer : élèves, familles, professeurs, recruteurs des guildes. Un à un, les élèves posent la main sur le cristal d'éveil. Les écrans bleus s'allument : [Épéiste, rang B.] Applaudissements. [Mage de foudre, rang A !] Ovation. Puis vient votre tour. Le cristal brille… faiblement. [Rang C.] Un silence, puis des rires. Quelqu'un souffle : « Encore un raté. »
+> Garder la tête haute et quitter la scène => 2
+> Répondre à ceux qui rient => 3
+§2
+Le soir, seuls dans votre chambre, vous fixez votre écran de statut. Puis une fenêtre dorée s'ouvre, comme jamais aucun professeur n'en a décrit : [Vous avez déverrouillé une suppression de limitations.] Votre cœur s'emballe. Votre classe vient de perdre sa limite la plus importante. (Chacun lit sa Suppression des limitations sur sa fiche.)
++ xp 20
+> Garder le secret et s'entraîner en cachette => 4
+> Aller tout de suite au Défi en chaîne => 5
+§3
+Liu Yubei, un élève de rang A aux cheveux vert foncé, s'avance avec un sourire mauvais : « Les rangs C, à la poubelle. » Ses amis éclatent de rire.
+? esprit 12 | Lui répondre sans perdre son calme => 6 / 7
+§4
+Vous passez la nuit à tester votre pouvoir dans le gymnase désert. Ce que vous découvrez dépasse tout ce que les cours enseignent. À l'aube, vous êtes épuisés… et prêts.
++ xp 20
+> Aller au Défi en chaîne => 5
+§5
+Le Défi en chaîne, sous l'académie : une épreuve à étages qui donne de l'expérience mais jamais d'équipement. Le surveillant ricane en voyant votre rang : « Premier étage : dix molosses. Un rang C n'y tient pas cinq minutes. Vous pouvez abandonner quand vous voulez. »
+> Entrer dans le Défi => 8
+§6
+« Le rang ne dit pas tout », répondez-vous calmement. Quelques élèves cessent de rire. Une professeure en cape bleue, aux longs cheveux noirs, vous observe avec intérêt.
++ xp 10
+> Quitter la scène => 2
+§7
+Les mots vous échappent, trop forts. Liu Yubei vous bouscule ; vous tombez au milieu des rires. Un gardien chauve en costume noir s'interpose : « Ça suffit. »
++ pv -1
+> Quitter la scène => 2
+§8
+Une salle de béton grise. Des grognements dans l'ombre : les molosses arrivent, crocs dehors. C'est le moment d'utiliser votre pouvoir.
+! Molosse du Défi x4 => 9 / 10
+§9
+Le premier étage est nettoyé. [Niveau supérieur.] [Niveau supérieur.] Les messages défilent. L'étage suivant s'ouvre : un molosse alpha attend, plus grand que les autres.
+> Monter au deuxième étage => 11
+> Sortir maintenant, avant d'attirer l'attention => 12
+§10
+Les molosses vous submergent. Le surveillant arrête le défi et vous traîne dehors : « Je vous avais prévenus. » Mais au moment de sortir, vous voyez son écran : vous avez tenu bien plus que cinq minutes, et il a l'air troublé.
++ xp 20
+> Revenir le lendemain, mieux préparés => 5
+§11
+Le molosse alpha hurle, et les ombres de la salle lui répondent.
+! Molosse alpha, Molosse du Défi x2 => 13 / 12
+§12
+Vous sortez du Défi en chaîne. Dehors, le surveillant fixe son écran, bouche bée : « Niveau… ce n'est pas possible. » Il saisit son téléphone. Le lendemain, la professeure à la cape bleue vous attend devant la salle de cours.
++ xp 30
+> Aller à sa rencontre => 14
+§13
+L'alpha s'effondre. [Défi en chaîne : nouveau record de l'académie.] Une cloche sonne une fois, quelque part au-dessus de vous. Quand vous ressortez, une foule d'élèves vous attend… et Liu Yubei, livide, au premier rang.
++ xp 60
+> Traverser la foule sans un mot => 14
+§14
+La professeure vous fixe : « Le directeur Yan Kong veut vous voir. Et le Patriarche du Dragon d'Azur sera au test pour novices demain. » Elle baisse la voix : « Quoi que vous cachiez, cachez-le mieux. »
+> Promettre de réussir le test pour novices => 15
+> Lui demander de vous aider à garder le secret => 16
+§15
+Le lendemain, au test pour novices, vous terminez dans les premières places du classement affiché dans le ciel. Gu Xiaohan, le Patriarche, vous regarde longuement, puis sourit dans sa barbe. Votre vie de rang C vient de prendre fin.
++ xp 50
+= victoire
+§16
+Elle hésite, puis hoche la tête : « Je dirai que le surveillant s'est trompé. Mais vous me devez une faveur. » Vous avez une alliée… et une dette. Au test pour novices, vous jouez discret, et seul le Patriarche semble remarquer quelque chose.
++ xp 40
+= victoire
+### necro | La Grotte des gobelins en Infernal | 30 à 45 min | Le Dragon d'Azur vous lance un défi : terminer la Grotte des gobelins (niveau 15) en difficulté Infernal. Personne ne l'a jamais fait à si peu.
+§1
+Le Hall des donjons de la ville. Le Patriarche Gu Xiaohan vous attend devant le portail de la Grotte des gobelins, les mains dans les manches : « Le chef veut une preuve. Niveau 15, difficulté Infernal. Si vous en sortez, vous êtes des nôtres. » Autour de vous, les autres chasseurs chuchotent : « Infernal ? Ils sont fous. » Le gardien du hall vous glisse : « Quatre boss, et des centaines de gobelins. Bonne chance. »
+> Choisir Infernal sur le terminal et entrer => 2
+> Manger d'abord au restaurant du hall (filet de bœuf arcanique) => 3
+§2
+Le portail rouge et violet vous avale. La grotte est immense, éclairée de feux de camp. Partout, des gobelins. Une première vague se rue sur vous en hurlant.
+! Gobelin x3, Gobelin archer => 4 / 8
+§3
+Le filet de bœuf arcanique fond dans la bouche. [Régénération de magie doublée pendant une heure.] Le cuisinier vous fait un clin d'œil : « Offert par la maison, pour ceux qui vont en Infernal. »
++ pv 2, objet Repas arcanique (mana doublée une heure)
+> Entrer dans le portail => 2
+§4
+La première vague tombe. Mais derrière un barrage de rochers, des gobelins d'élite en armure attendent en formation, boucliers levés. Les coups ordinaires rebondissent sur leurs carapaces.
+> Charger de front => 5
+> Chercher une autre solution (explosion, ruse, contournement) => 6
+§5
+Vous chargez droit sur les boucliers.
+! Gobelin d'élite x2 => 7 / 8
+§6
+Vous observez la formation : un point faible, un tas de barils de poix juste derrière eux.
+? esprit 13 | Faire exploser les barils au bon moment => 9 / 5
+§7
+La formation est brisée. Au fond de la caverne, un tambour de guerre résonne : le premier boss arrive, un gobelin géant haut de quatre mètres, une massue d'os à la main.
+> L'affronter => 10
+§8
+Les gobelins d'élite vous repoussent hors du donjon. Vous vous retrouvez dans le hall, blessés, sous les regards moqueurs. Le Patriarche soupire : « Soignez-vous. Il vous reste des entrées aujourd'hui. » Un guérisseur du hall referme vos plaies.
++ pv 4
+> Retenter le donjon => 2
+§9
+Les barils explosent ! La formation vole en éclats, et les gobelins d'élite survivants s'enfuient en piaillant.
++ xp 40
+> Avancer vers le fond de la caverne => 7
+§10
+Le gobelin géant rugit et fait tournoyer sa massue.
+! Gobelin géant pv 7, Gobelin x2 => 11 / 8
+§11
+Le géant s'effondre dans un fracas qui fait trembler la caverne. [Boss vaincu : 1/4.] Trois autres tambours répondent, plus loin. Les trois derniers boss attendent, chacun entouré de sa troupe.
+> Foncer pour battre le record => 12
+> Prendre le temps de souffler et de soigner les blessés => 13
+§12
+Vous enchaînez sans vous arrêter, porté par l'élan. Deux gobelins géants à la fois !
+? corps 13 | Tenir le rythme => 14 / 15
+§13
+Vous vous adossez à un rocher, buvez une potion, reprenez votre souffle. Le temps file, mais vos forces reviennent.
++ pv 3
+> Affronter les derniers boss => 15
+§14
+Vous frappez au bon moment : les deux géants s'effondrent l'un sur l'autre. [Boss vaincus : 3/4.] Il n'en reste qu'un, le plus grand, protégé par ses meilleurs gardes.
++ xp 60
+> Le dernier boss => 16
+§15
+Les deux géants vous attendent, massues levées.
+! Gobelin géant x2 pv 4 => 14 / 8
+§16
+Le dernier gobelin géant porte une couronne de fer. Il frappe le sol, et les murs tremblent.
+! Gobelin géant pv 7, Gobelin d'élite => 17 / 8
+§17
+Le roi des gobelins tombe. [Donjon terminé en difficulté Infernal.] Puis, au-dessus de vous, la cloche du donjon sonne… une fois… deux fois… trois fois. [Nouveau record mondial.] Quand vous ressortez, le hall entier s'est tu. Gu Xiaohan s'incline légèrement : « Bienvenue au Dragon d'Azur. » Le butin du boss brille à vos pieds.
++ or 50, xp 100, objet Équipement épique du roi gobelin
+= victoire
+</script>
+<script>
+{
+"use strict";
+/* ================= Données de référence (reprises de La Table du Conteur) ================= */
+const SITE = !!window.__BIB_SITE;
+const MONDES = {classique:"Fantasy classique",feerique:"Forêts enchantées",heros:"Âge des héros",dechus:"Royaumes déchus",marais:"Marais maudits",deserts:"Déserts de sable et d'os",est:"Terres de l'Est",pirates:"Mers et îles",archipel:"Archipel des tempêtes",nordique:"Terres du Nord",titans:"Montagnes des Titans",frontiere:"Frontière sauvage",souterrain:"Sous le monde",cites:"Cités verticales",steppes:"Steppes des Cavaliers",brumes:"Vallée des Brumes",soleil:"Empire du Soleil Noir",chasseurs:"Portails et Chasseurs",isekai:"L'Autre Monde (isekai)",overgeared:"Overgeared (Satisfy)",exile:"Le Chevalier Exilé (isekai)",necro:"Rise of the Limitless Necromancer",murim:"Murim (arts martiaux)",spatial:"Space opera"};
+const COUL = {classique:"#e9c46a",feerique:"#7fc79a",heros:"#d9a35b",dechus:"#9c6b5a",marais:"#6f8f6a",deserts:"#d8b26e",est:"#c9584a",pirates:"#5f9fc0",archipel:"#4f8aa8",nordique:"#9fb8c8",titans:"#a39b90",frontiere:"#7e9c6a",souterrain:"#8a7a9a",cites:"#b38fb0",steppes:"#c9a96a",brumes:"#9aa9a6",soleil:"#c27a2c",chasseurs:"#8fb3a0",isekai:"#c9b98f",overgeared:"#6c8fd1",exile:"#b07a5a",necro:"#e0653f",murim:"#c94f4f",spatial:"#7a8fd8"};
+const DUREES = ["20 min","30 à 45 min","1 h","2 h"];
+const ETATS = {brouillon:"Brouillon",tester:"À tester",prete:"Prête"};
+const STATS = {corps:"Corps",agilite:"Agilité",esprit:"Esprit"};
+const FINS = {victoire:"Victoire",mitigee:"Fin mitigée",defaite:"Défaite"};
+const SUITES = {choix:"Des choix",test:"Une épreuve (jet de dé)",combat:"Un combat",fin:"Une fin"};
+const SC_GEN = [
+  ["titre","Titre de l'aventure","text","Un titre court qui donne envie."],
+  ["accroche","L'accroche","area","Ce qui lance l'aventure et pourquoi les héros s'en mêlent : un événement, une demande, un mystère."],
+  ["enjeu","L'enjeu","area","Ce qui arrive si les héros échouent ou ne font rien. Sans enjeu, pas de tension."],
+  ["antagoniste","L'antagoniste","area","Qui ou quoi s'oppose aux héros, ce qu'il veut, et pourquoi il pense avoir raison."],
+  ["fils","Indices et fils rouges","area","Les informations que les héros doivent découvrir. Règle des 3 indices : 3 façons de trouver chaque information importante."],
+  ["denouements","Dénouements possibles","area","Au moins deux fins : une victoire, une victoire qui coûte cher, un échec qui ouvre une suite."],
+  ["secours","Imprévus prêts à l'emploi","area","Rebondissements de secours, si les joueurs sortent des sentiers prévus."]
+];
+const SC = {
+  scenes:{label:"Scènes",one:"Scène",fields:[["titre","Titre","text"],["type","Type","select",["Exploration","Rencontre sociale","Combat","Énigme","Poursuite","Repos"]],["lieu","Lieu","text"],["aLire","Texte à lire à voix haute","area"],["objectif","Ce que les héros peuvent y gagner","area"],["obstacles","Obstacles et défis (avec difficultés)","area"],["issues","Issues possibles (au moins deux)","area"],["indices","Indices à trouver ici","area"],["recompense","Récompenses","text"]]},
+  pnjs:{label:"PNJ",one:"PNJ",fields:[["nom","Nom","text"],["role","Rôle dans l'histoire","text"],["apparence","Apparence","text"],["voix","Manière de parler, manie","text"],["veut","Ce qu'il veut","text"],["secret","Son secret","text"],["sait","Ce qu'il sait","area"],["repliques","Répliques prêtes à dire","area"],["reactions","Réactions selon l'attitude","area"],["combat","Statistiques de combat (si besoin)","text"]]},
+  lieux:{label:"Lieux",one:"Lieu",fields:[["nom","Nom","text"],["aLire","Description à lire","area"],["details","Ce qu'on trouve en fouillant","area"],["dangers","Dangers et pièges","area"]]},
+  tresors:{label:"Trésors et objets",one:"Objet",fields:[["nom","Nom","text"],["description","Description","text"],["effet","Effet en jeu","text"],["valeur","Valeur","text"],["ou","Où le trouver","text"]]}
+};
+const LS_KEY = "bibliotheque.aventures.v1";
+const TABLE_TXT = document.getElementById("table-aventures").textContent;
+
+/* ================= Petits outils ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => "av-" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const propre = s => String(s||"").replace(/\s*\|\s*/g," – ").replace(/=>/g,"⇒").replace(/\s*\n\s*/g," ").trim();
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600);}
+const blankScenario = () => ({titre:"",accroche:"",enjeu:"",antagoniste:"",fils:"",denouements:"",secours:"",scenes:[],pnjs:[],lieux:[],tresors:[]});
+const blankSec = n => ({n, txt:"", suite:"choix", choix:[], test:{stat:"corps",dd:12,l:"",ok:0,ko:0}, combat:{ennemis:"",ok:0,ko:0}, gains:"", fin:"victoire"});
+function nouvelleAv(o){ const now=Date.now(); return Object.assign({id:uid(), titre:"Nouvelle aventure", monde:"classique", duree:"30 à 45 min", resume:"", notes:"", etat:"brouillon", scenario:blankScenario(), secs:[], createdAt:now, updatedAt:now}, o||{}); }
+const aScenario = av => { const s=av.scenario||{}; return SC_GEN.some(([k])=>k!=="titre"&&String(s[k]||"").trim()) || Object.keys(SC).some(c=>(s[c]||[]).length); };
+const aChemin = av => (av.secs||[]).length > 0;
+function trouverMonde(x){ const n=norm(x); return Object.keys(MONDES).find(k=>k===n || norm(MONDES[k])===n) || null; }
+
+/* ================= Format texte de la Table (lecture / écriture) ================= */
+function lireTexte(txt){
+  const out = [];
+  String(txt||"").replace(/\r/g,"").split(/^### /m).slice(1).forEach(bloc => {
+    const L = bloc.split("\n"), [monde,titre,duree,resume] = L[0].split(" | ").map(s=>(s||"").trim());
+    const av = nouvelleAv({monde:trouverMonde(monde)||"classique", titre:titre||"Sans titre", duree:duree||"30 à 45 min", resume:resume||""});
+    let cur = null;
+    L.slice(1).forEach(l => {
+      const t = l.trim(); if (!t) return; let m;
+      if ((m = t.match(/^§\s*(\d+)$/))) { cur = blankSec(+m[1]); av.secs.push(cur); return; }
+      if (!cur) return;
+      if ((m = t.match(/^>\s*(.+?)\s*=>\s*(\d+)$/))) { cur.choix.push({l:m[1], to:+m[2]}); cur.suite="choix"; }
+      else if ((m = t.match(/^\?\s*(\w+)\s+(\d+)\s*\|\s*(.+?)\s*=>\s*(\d+)\s*\/\s*(\d+)$/))) { cur.test={stat:m[1],dd:+m[2],l:m[3],ok:+m[4],ko:+m[5]}; cur.suite="test"; }
+      else if ((m = t.match(/^!\s*(.+?)\s*=>\s*(\d+)(?:\s*\/\s*(\d+))?$/))) { cur.combat={ennemis:m[1],ok:+m[2],ko:m[3]?+m[3]:0}; cur.suite="combat"; }
+      else if ((m = t.match(/^\+\s*(.+)$/))) cur.gains = cur.gains ? cur.gains + ", " + m[1] : m[1];
+      else if ((m = t.match(/^=\s*(\w+)/))) { cur.fin = m[1]; cur.suite = "fin"; }
+      else cur.txt += (cur.txt ? "\n" : "") + t;
+    });
+    out.push(av);
+  });
+  return out;
+}
+function versTexte(av){
+  const L = [`### ${av.monde} | ${propre(av.titre)||"Sans titre"} | ${propre(av.duree)} | ${propre(av.resume)}`];
+  [...(av.secs||[])].sort((a,b)=>a.n-b.n).forEach(s => {
+    L.push("§" + s.n);
+    String(s.txt||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(x=>L.push(x));
+    if (String(s.gains||"").trim()) L.push("+ " + propre(s.gains));
+    if (s.suite==="choix") s.choix.forEach(c=>L.push(`> ${propre(c.l)} => ${c.to}`));
+    else if (s.suite==="test") L.push(`? ${s.test.stat} ${s.test.dd} | ${propre(s.test.l)} => ${s.test.ok} / ${s.test.ko}`);
+    else if (s.suite==="combat") L.push(`! ${propre(s.combat.ennemis)} => ${s.combat.ok}` + (s.combat.ko ? ` / ${s.combat.ko}` : ""));
+    else if (s.suite==="fin") L.push("= " + (s.fin||"victoire"));
+  });
+  return L.join("\n");
+}
+const cibles = s => s.suite==="choix" ? s.choix.map(c=>c.to) : s.suite==="test" ? [s.test.ok, s.test.ko] : s.suite==="combat" ? [s.combat.ok, s.combat.ko].filter(Boolean) : [];
+
+/* ================= Vérification ================= */
+function verifier(av){
+  const E=[],A=[],I=[], par={}, secs=av.secs||[], by={};
+  const add = (arr,n,m) => { arr.push({n,m}); if (n!=null && arr!==I) (par[n]=par[n]||[]).push(m); };
+  if (!aChemin(av) && !aScenario(av)) add(E,null,"L'aventure est vide : écrivez un scénario pour le MJ Claude, un chemin sans IA, ou les deux.");
+  if (!String(av.titre||"").trim()) add(A,null,"L'aventure n'a pas de titre.");
+  if (!String(av.resume||"").trim()) add(A,null,"Pas de résumé : il s'affiche dans le choix des aventures de la Table.");
+  let stats = null;
+  if (aChemin(av)){
+    secs.forEach(s => { if (by[s.n]) add(E,s.n,`Deux paragraphes portent le numéro ${s.n}.`); by[s.n]=s; });
+    if (!by[1]) add(E,null,"Il n'y a pas de §1 : une aventure commence toujours au paragraphe 1.");
+    secs.forEach(s => {
+      if (!String(s.txt).trim()) add(A,s.n,"Paragraphe sans texte à lire.");
+      String(s.txt).split("\n").forEach(l => { const m=l.trim().match(/^([>?!+=§]|###)/); if (m) add(E,s.n,`Une ligne du texte commence par « ${m[1]} » : la Table la prendrait pour une instruction. Changez le début de la ligne.`); });
+      if (s.suite==="choix"){
+        if (!s.choix.length) add(E,s.n,"Aucun choix : ce paragraphe ne mène nulle part. Ajoutez un choix ou faites-en une fin.");
+        s.choix.forEach((c,i)=>{ if(!String(c.l).trim()) add(A,s.n,`Le choix ${i+1} n'a pas de texte.`); });
+      }
+      if (s.suite==="test"){
+        if (!STATS[s.test.stat]) add(E,s.n,"Épreuve sans caractéristique (Corps, Agilité ou Esprit).");
+        if (!(s.test.dd>=5 && s.test.dd<=20)) add(E,s.n,"Difficulté de l'épreuve hors limites (entre 5 et 20).");
+        else if (s.test.dd<10 || s.test.dd>14) add(I,s.n,`Difficulté ${s.test.dd} : les aventures de la Table utilisent plutôt 10 à 14.`);
+        if (!String(s.test.l).trim()) add(A,s.n,"L'épreuve n'a pas de texte (ce que les héros tentent).");
+      }
+      if (s.suite==="combat"){
+        if (!String(s.combat.ennemis).trim()) add(E,s.n,"Combat sans adversaire.");
+        if (!s.combat.ko) add(I,s.n,"Combat sans paragraphe prévu en cas de défaite.");
+      }
+      if (s.suite==="fin" && !FINS[s.fin]) add(E,s.n,"Fin sans sorte (victoire, mitigée ou défaite).");
+      cibles(s).forEach(to => { if (!to) add(E,s.n,"Un renvoi n'a pas de paragraphe choisi."); else if (!by[to]) add(E,s.n,`Renvoie au §${to}, qui n'existe pas.`); else if (to===s.n) add(A,s.n,"Renvoie à lui-même."); });
+      String(s.gains||"").split(",").map(x=>x.trim()).filter(Boolean).forEach(g => { if (!/^(objet\s+.+|or\s+-?\d+|xp\s+-?\d+|pv\s+-?\d+)$/i.test(g)) add(A,s.n,`Gain « ${g} » non reconnu : écrivez « objet Nom », « or 10 », « xp 20 » ou « pv -2 ».`); });
+    });
+    // Paragraphes atteints depuis le §1, et distance jusqu'à une fin
+    const dist={}; if (by[1]){ const q=[1]; dist[1]=1; while(q.length){ const n=q.shift(); cibles(by[n]).forEach(t=>{ if(by[t] && dist[t]==null){ dist[t]=dist[n]+1; q.push(t); } }); } }
+    secs.forEach(s => { if (by[1] && dist[s.n]==null) add(A,s.n,"Jamais atteint : aucun chemin ne mène ici depuis le §1."); });
+    const fins = secs.filter(s=>s.suite==="fin");
+    if (!fins.length) add(E,null,"Aucune fin : ajoutez au moins un paragraphe « Une fin ».");
+    else if (!fins.some(f=>f.fin==="victoire")) add(A,null,"Aucune fin « Victoire ».");
+    const versFin = {}; fins.forEach(f=>versFin[f.n]=1);
+    let change=true; while(change){ change=false; secs.forEach(s=>{ if(versFin[s.n]==null){ const d=cibles(s).filter(t=>versFin[t]!=null).map(t=>versFin[t]); if(d.length){ versFin[s.n]=Math.min(...d)+1; change=true; } } }); }
+    secs.forEach(s => { if (dist[s.n]!=null && versFin[s.n]==null && s.suite!=="fin" && cibles(s).length && cibles(s).every(t=>by[t])) add(E,s.n,"Impasse : depuis ici, aucune suite ne mène à une fin (les renvois tournent en rond)."); });
+    const nb = k => secs.filter(s=>s.suite===k).length;
+    stats = {paras:secs.length, choix:nb("choix"), tests:nb("test"), combats:nb("combat"), fins:fins.length, court:versFin[1]||null, atteints:Object.keys(dist).length};
+    if (stats.court) add(I,null,`Le chemin le plus court va du §1 à une fin en ${stats.court} paragraphes (c'est lui que suit le mode 20 min de la Table).`);
+    if (av.duree==="30 à 45 min" && secs.length<12) add(I,null,`${secs.length} paragraphes : un peu court pour 30 à 45 min (les aventures de la Table en ont 17 à 20).`);
+  }
+  if (aScenario(av)){
+    const s = av.scenario;
+    if (!String(s.accroche).trim()) add(A,null,"Scénario : l'accroche est vide.");
+    if (!String(s.enjeu).trim()) add(I,null,"Scénario : pas d'enjeu (ce qui arrive si les héros ne font rien).");
+    if ((s.scenes||[]).length<3) add(I,null,`Scénario : ${(s.scenes||[]).length} scène(s) ; la méthode de l'Atelier en conseille 3 à 5.`);
+    if (!String(s.denouements).trim()) add(I,null,"Scénario : aucun dénouement prévu.");
+  }
+  return {E,A,I,par,stats};
+}
+
+/* ================= État ================= */
+const S = {
+  local:false, db:null, uid:null, dl:null, sample:null, ready:false,
+  mine:{}, table:[], dirty:new Set(), pending:0, slow:false,
+  view:"catalogue", id:null, tab:"pres", raw:false, rawTxt:"",
+  filtre:{q:"",monde:"",etat:"",sorte:""},
+  test:null, armed:null, ai:{busy:false,ctl:null,err:"",msg:""}, undo:{}, relecture:{}, nouv:{monde:"classique",duree:"30 à 45 min",idee:"",titre:"",sc:true,ch:true}
+};
+S.table = lireTexte(TABLE_TXT).map(a => Object.assign(a, {id:"table-"+norm(a.titre).replace(/[^a-z0-9]+/g,"-"), builtin:true, etat:"prete"}));
+const cur = () => S.mine[S.id] || S.table.find(a=>a.id===S.id) || null;
+
+/* ================= Enregistrement ================= */
+function localSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.mine)); }catch(e){ toast("Enregistrement impossible dans ce navigateur."); } }
+function localLoad(){ try{ const v=JSON.parse(localStorage.getItem(LS_KEY)||"{}"); return v&&typeof v==="object"?v:{}; }catch(e){ return {}; } }
+const timers = {};
+function save(av, delay=600){
+  if (!av || av.builtin) return;
+  av.updatedAt = Date.now(); S.dirty.add(av.id); status();
+  clearTimeout(timers[av.id]);
+  timers[av.id] = setTimeout(async () => {
+    if (S.local){ localSave(); S.dirty.delete(av.id); status(); return; }
+    const snap = S.mine[av.id] ? clone(S.mine[av.id]) : null; if (!snap) return;
+    S.pending++; status();
+    try { await S.db.collection("data/users/"+S.uid).doc(av.id).set(snap); S.dirty.delete(av.id); }
+    catch(e){ toast(e&&e.code==="quota_exceeded" ? "Plus de place : supprimez une ancienne aventure." : "Enregistrement impossible pour l'instant, nouvel essai bientôt."); setTimeout(()=>save(S.mine[av.id],0),4000); }
+    S.pending--; status();
+  }, delay);
+}
+async function supprimer(id){
+  delete S.mine[id]; S.dirty.delete(id);
+  if (S.local) localSave();
+  else { try{ await S.db.collection("data/users/"+S.uid).doc(id).delete(); }catch(e){ toast("Suppression impossible pour l'instant."); } }
+}
+function ajouter(av){ S.mine[av.id]=av; save(av,0); }
+function status(){
+  const el=$("#status"); if(!el) return;
+  if (S.local) el.textContent = SITE ? "Enregistré dans ce navigateur" : "Enregistré sur cet appareil seulement";
+  else if (S.pending || S.dirty.size) el.textContent = "Enregistrement…";
+  else if (S.slow) el.textContent = "Connexion lente";
+  else el.textContent = "Enregistré · téléphone et PC";
+}
+
+/* ================= Rendu général ================= */
+function render(){
+  renderTop();
+  const m = $("#main");
+  if (!S.ready){ return; }
+  if (S.view==="aide") m.innerHTML = aideHTML();
+  else if (S.view==="nouvelle") m.innerHTML = nouvelleHTML();
+  else if (S.view==="fiche" && cur()) m.innerHTML = ficheHTML(cur());
+  else { S.view="catalogue"; m.innerHTML = catalogueHTML(); }
+  status();
+}
+function go(view, id){ S.view=view; if(id!==undefined) S.id=id; S.armed=null; S.ai.err=""; S.ai.msg=""; render(); window.scrollTo(0,0); }
+function renderTop(){
+  $("#topbar").innerHTML = `
+    <button class="btn" data-act="catalogue" ${S.view==="catalogue"?'aria-current="page"':""}>Catalogue</button>
+    <button class="btn" data-act="nouvelle">Nouvelle aventure</button>
+    <button class="btn" data-act="aide" aria-pressed="${S.view==="aide"}">Mode d'emploi</button>
+    <span class="status" id="status"></span>`;
+}
+
+/* ================= Catalogue ================= */
+function badgeVerif(av){ const v=verifier(av); return v.E.length ? `<span class="tag err">${v.E.length} problème${v.E.length>1?"s":""}</span>` : v.A.length ? `<span class="tag warn">${v.A.length} remarque${v.A.length>1?"s":""}</span>` : `<span class="tag ok">Vérifiée</span>`; }
+function bookHTML(av){
+  return `<button class="book" style="--c:${COUL[av.monde]||"var(--acc)"}" data-open="${esc(av.id)}">
+    <span class="w">${esc(MONDES[av.monde]||av.monde)} · ${esc(av.duree)}</span>
+    <h3>${esc(av.titre||"Sans titre")}</h3>
+    <p>${esc(av.resume||"Pas encore de résumé.")}</p>
+    <span class="tags">
+      <span class="tag e-${av.etat}">${ETATS[av.etat]||""}</span>
+      ${aScenario(av)?'<span class="tag">Scénario MJ Claude</span>':""}
+      ${aChemin(av)?`<span class="tag">Chemin sans IA · ${av.secs.length} §</span>`:""}
+      ${av.builtin?"":badgeVerif(av)}
+    </span></button>`;
+}
+function passe(av){
+  const f=S.filtre;
+  if (f.monde && av.monde!==f.monde) return false;
+  if (f.etat && av.etat!==f.etat) return false;
+  if (f.sorte==="sc" && !aScenario(av)) return false;
+  if (f.sorte==="ch" && !aChemin(av)) return false;
+  if (f.q){ const q=norm(f.q); if(!norm(av.titre+" "+av.resume+" "+(MONDES[av.monde]||"")).includes(q)) return false; }
+  return true;
+}
+function catalogueHTML(){
+  const mine = Object.values(S.mine).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).filter(passe);
+  const tab = S.table.filter(passe), f=S.filtre, total=Object.keys(S.mine).length;
+  const mondesPresents = [...new Set([...Object.values(S.mine),...S.table].map(a=>a.monde))];
+  return `<div class="stack">
+    <div class="shelfhead"><div><h2>Le catalogue</h2><p class="muted" style="margin:4px 0 0">${total} aventure${total>1?"s":""} à vous · ${S.table.length} aventures de la Table</p></div>
+      <div class="row"><label class="btn" for="imp">Importer</label><input type="file" id="imp" accept=".json,.txt,.md,application/json,text/plain" hidden>
+      <button class="btn" data-act="exportAll" ${total?"":"disabled"}>Exporter toute la bibliothèque</button>
+      <button class="btn wax" data-act="nouvelle">Nouvelle aventure</button></div></div>
+    <div class="filters">
+      <input class="q" type="search" id="fq" placeholder="Chercher un titre, un mot du résumé…" value="${esc(f.q)}" aria-label="Chercher">
+      <select id="fm" aria-label="Monde"><option value="">Tous les mondes</option>${mondesPresents.map(k=>`<option value="${k}"${f.monde===k?" selected":""}>${esc(MONDES[k]||k)}</option>`).join("")}</select>
+      <select id="fe" aria-label="État"><option value="">Tous les états</option>${Object.entries(ETATS).map(([k,l])=>`<option value="${k}"${f.etat===k?" selected":""}>${l}</option>`).join("")}</select>
+      <select id="fs" aria-label="Sorte"><option value="">Scénario ou chemin</option><option value="sc"${f.sorte==="sc"?" selected":""}>Avec scénario MJ Claude</option><option value="ch"${f.sorte==="ch"?" selected":""}>Avec chemin sans IA</option></select>
+    </div>
+    <div class="sec-title"><h3>Mes aventures</h3><span class="muted">${mine.length}</span></div>
+    ${mine.length ? `<div class="shelf">${mine.map(bookHTML).join("")}</div>` : total ? `<p class="muted">Aucune de vos aventures ne correspond à ces filtres.</p>` :
+      `<div class="emptyshelf"><p>Votre rayon est vide. Écrivez une première aventure${SITE ? "" : ", demandez un brouillon à Claude,"} ou partez d'une aventure de la Table : ouvrez-la puis touchez « Faire une copie pour la modifier ».</p><button class="btn wax" data-act="nouvelle">Nouvelle aventure</button></div>`}
+    <div class="sec-title"><h3>Aventures de la Table</h3><span class="muted">lecture seule · ${tab.length}</span></div>
+    ${tab.length ? `<div class="shelf">${tab.map(bookHTML).join("")}</div>` : `<p class="muted">Aucune aventure de la Table ne correspond à ces filtres.</p>`}
+  </div>`;
+}
+
+/* ================= Nouvelle aventure ================= */
+function optsMondes(sel){ return Object.entries(MONDES).map(([k,l])=>`<option value="${k}"${k===sel?" selected":""}>${esc(l)}</option>`).join(""); }
+function optsDurees(sel){ const l=DUREES.includes(sel)?DUREES:[sel,...DUREES]; return l.map(d=>`<option${d===sel?" selected":""}>${esc(d)}</option>`).join(""); }
+function nouvelleHTML(){
+  const n=S.nouv, a=S.ai;
+  return `<div class="stack">
+    <h2 style="font-size:clamp(28px,4vw,40px)">Nouvelle aventure</h2>
+    <div class="card stack">
+      <div class="grid3">
+        <label class="f">Monde<select data-n="monde">${optsMondes(n.monde)}</select></label>
+        <label class="f">Durée prévue<select data-n="duree">${optsDurees(n.duree)}</select></label>
+        <label class="f">Titre (facultatif)<input type="text" data-n="titre" value="${esc(n.titre)}" placeholder="Le moulin aux lanternes"></label>
+      </div>
+      <div class="row"><button class="btn primary" data-act="creerVide">Créer une fiche vide</button><span class="muted">Vous écrivez vous-même le scénario, le chemin, ou les deux.</span></div>
+    </div>
+    ${S.sample ? `<div class="aibox">
+      <h3>Claude écrit un brouillon</h3>
+      <p class="muted" style="margin:0">Décrivez l'aventure en quelques phrases. Claude prépare une fiche complète, à relire et modifier. Comptez 1 à 3 minutes ; cela utilise des messages de votre compte Claude.</p>
+      <label class="f">Votre idée<textarea data-n="idee" placeholder="Exemple : les héros escortent une caravane de sel à travers le désert ; un djinn enfermé dans une lampe volée les suit et réclame sa liberté.">${esc(n.idee)}</textarea></label>
+      <div class="row"><label class="row"><input type="checkbox" data-n="sc" ${n.sc?"checked":""}> Scénario pour le MJ Claude</label><label class="row"><input type="checkbox" data-n="ch" ${n.ch?"checked":""}> Chemin sans IA</label></div>
+      ${a.busy ? `<div class="busy"><i></i><span>${esc(a.msg||"Claude écrit…")}</span><button class="btn small" data-act="stopAI">Arrêter</button></div>` : `<div class="row"><button class="btn wax" data-act="brouillon">Écrire le brouillon</button></div>`}
+      ${a.err ? `<p class="err-t">${esc(a.err)}</p>` : ""}
+    </div>` : `<p class="note">${SITE ? "Sur le site, il n'y a pas d'aide de Claude : la Bibliothèque dans Claude peut écrire des brouillons." : "L'aide de Claude n'est pas disponible dans cette vue."}</p>`}
+  </div>`;
+}
+
+/* ================= Fiche ================= */
+const TABS = [["pres","Présentation"],["scenario","Scénario MJ Claude"],["chemin","Chemin sans IA"],["plan","Plan"],["tester","Tester"],["verif","Vérifier"]];
+function ficheHTML(av){
+  const v = verifier(av), ro = !!av.builtin, dis = ro ? " disabled" : "";
+  const body = {pres:presHTML, scenario:scenarioHTML, chemin:cheminHTML, plan:planHTML, tester:testerHTML, verif:verifHTML}[S.tab] || presHTML;
+  return `<div class="stack">
+    <div class="fichehead">
+      <h2>${esc(av.titre||"Sans titre")}</h2>
+      <div class="row">
+        ${ro ? `<button class="btn wax" data-act="copie">Faire une copie pour la modifier</button>` : `<select id="etat" aria-label="État" style="width:auto">${Object.entries(ETATS).map(([k,l])=>`<option value="${k}"${av.etat===k?" selected":""}>${l}</option>`).join("")}</select>`}
+        <button class="btn" data-act="exportOne">Exporter pour la Table</button>
+        ${ro ? "" : `<button class="btn" data-act="copie">Dupliquer</button>`}
+        ${ro ? "" : `<button class="btn danger ${S.armed==="del"?"armed":""}" data-act="del">${S.armed==="del"?"Confirmer la suppression":"Supprimer"}</button>`}
+      </div>
+    </div>
+    ${ro ? `<p class="note ro">Aventure livrée avec La Table du Conteur : on peut la lire, voir son plan, la tester et l'exporter. Pour la modifier, faites-en une copie dans vos aventures.</p>` : ""}
+    ${S.undo[av.id] ? `<p class="note">Claude vient de modifier cette aventure. <button class="btn small" data-act="undo">Annuler la dernière aide de Claude</button></p>` : ""}
+    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==="verif"&&!ro&&v.E.length?`<span class="n err">${v.E.length}</span>`:k==="chemin"?`<span class="n">${av.secs.length}</span>`:""}</button>`).join("")}</div>
+    <fieldset style="border:0;padding:0;margin:0;min-width:0"${S.tab==="pres"||S.tab==="scenario"?dis:""}>${body(av, v)}</fieldset>
+  </div>`;
+}
+function presHTML(av){
+  return `<div class="stack">
+    <div class="card stack">
+      <label class="f">Titre<input type="text" data-f="titre" value="${esc(av.titre)}"></label>
+      <div class="grid2">
+        <label class="f">Monde<select data-f="monde">${optsMondes(av.monde)}</select></label>
+        <label class="f">Durée prévue<select data-f="duree">${optsDurees(av.duree)}</select></label>
+      </div>
+      <label class="f">Résumé (une ou deux phrases, affiché dans la Table)<textarea data-f="resume" style="min-height:70px">${esc(av.resume)}</textarea></label>
+      <label class="f">Notes de l'auteur (jamais montrées aux joueurs)<textarea data-f="notes" placeholder="Idées, sources, joueurs à qui la proposer…">${esc(av.notes||"")}</textarea></label>
+    </div>
+    <div class="grid2">
+      <div class="card stack"><h3>Scénario pour le MJ Claude</h3><p class="muted" style="margin:0">${aScenario(av) ? `${(av.scenario.scenes||[]).length} scène(s), ${(av.scenario.pnjs||[]).length} PNJ, ${(av.scenario.lieux||[]).length} lieu(x).` : "Pas encore écrit."} Il s'envoie dans l'Atelier du MJ de la Table.</p><div class="row"><button class="btn" data-tab="scenario">Ouvrir le scénario</button></div></div>
+      <div class="card stack"><h3>Chemin sans IA</h3><p class="muted" style="margin:0">${aChemin(av) ? `${av.secs.length} paragraphes.` : "Pas encore écrit."} Il se joue dans l'onglet Sans IA de la Table, comme les aventures toutes prêtes.</p><div class="row"><button class="btn" data-tab="chemin">Ouvrir le chemin</button>${aChemin(av)?`<button class="btn" data-tab="tester">Tester</button>`:""}</div></div>
+    </div>
+    ${av.builtin ? "" : `<p class="muted">Créée le ${new Date(av.createdAt).toLocaleDateString("fr-FR")} · modifiée le ${new Date(av.updatedAt).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</p>`}
+  </div>`;
+}
+function champ(attr, [k,l,type,extra], val, help){
+  if (type==="area") return `<label class="f">${esc(l)}${help?`<span class="h">${esc(help)}</span>`:""}<textarea ${attr}="${k}">${esc(val)}</textarea></label>`;
+  if (type==="select") return `<label class="f">${esc(l)}<select ${attr}="${k}">${(extra.includes(val)||!val?extra:[val,...extra]).map(o=>`<option${o===val?" selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
+  return `<label class="f">${esc(l)}<input type="text" ${attr}="${k}" value="${esc(val)}"></label>`;
+}
+function aiBox(titre, texte, act, bouton){
+  if (!S.sample || cur().builtin) return "";
+  const a=S.ai;
+  return `<div class="aibox"><h3>${titre}</h3><p class="muted" style="margin:0">${texte}</p>
+    ${a.busy ? `<div class="busy"><i></i><span>${esc(a.msg||"Claude travaille…")}</span><button class="btn small" data-act="stopAI">Arrêter</button></div>` : `<div class="row"><button class="btn wax" data-act="${act}">${bouton}</button></div>`}
+    ${a.err ? `<p class="err-t">${esc(a.err)}</p>` : ""}</div>`;
+}
+function scenarioHTML(av){
+  const s = av.scenario;
+  return `<div class="stack">
+    <p class="muted" style="margin:0">Le scénario suit la méthode de l'Atelier du MJ : il se range tel quel dans la préparation de la Table, et le MJ Claude le suit pendant la partie.</p>
+    ${aChemin(av) ? aiBox("Claude crée le scénario à partir du chemin", aScenario(av) ? "Le scénario actuel sera remplacé (vous pourrez annuler)." : "Claude lit le chemin sans IA et en tire l'accroche, les scènes, les PNJ, les lieux et les trésors.", "versScenario", "Créer le scénario") : ""}
+    <div class="card stack">${SC_GEN.map(f=>champ("data-sc",f,s[f[0]]||"",f[3])).join("")}</div>
+    ${Object.entries(SC).map(([col,def])=>`<div class="stack">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${def.label} <span class="muted" style="font-size:16px">${(s[col]||[]).length}</span></h3><button class="btn small" data-add="${col}">+ ${def.one}</button></div>
+      ${(s[col]||[]).map((it,i)=>`<details class="item" ${it._open?"open":""} data-det="${col}:${i}"><summary>${esc(def.one)} ${i+1}${it.titre||it.nom?" : "+esc(it.titre||it.nom):""}</summary><div class="in">
+        ${def.fields.map(f=>champ(`data-it="${col}:${i}" data-k`,f,it[f[0]]||"")).join("")}
+        <div class="row"><button class="btn small danger ${S.armed===col+i?"armed":""}" data-delit="${col}:${i}">${S.armed===col+i?"Confirmer":"Supprimer"}</button></div></div></details>`).join("")}
+    </div>`).join("")}
+  </div>`;
+}
+function optsCible(av, val){
+  const secs=[...av.secs].sort((a,b)=>a.n-b.n);
+  return `<option value="0"${!val?" selected":""}>— choisir —</option>` + secs.map(s=>`<option value="${s.n}"${s.n===val?" selected":""}>§${s.n} ${esc(String(s.txt).slice(0,38))}${String(s.txt).length>38?"…":""}</option>`).join("") + `<option value="new">➕ Nouveau paragraphe</option>`;
+}
+function paraHTML(av, s, idx, v){
+  const p = (v.par[s.n]||[]), k=s.suite, c=`data-s="${idx}"` + (av.builtin?" disabled":"");
+  let suite = "";
+  if (k==="choix") suite = s.choix.map((ch,j)=>`<div class="choice"><input type="text" ${c} data-k="choix.${j}.l" value="${esc(ch.l)}" placeholder="Texte du choix" aria-label="Choix ${j+1}"><select ${c} data-k="choix.${j}.to" aria-label="Mène au paragraphe">${optsCible(av,ch.to)}</select><button class="x" ${c} data-delch="${j}" aria-label="Retirer ce choix">×</button></div>`).join("") + `<div class="row"><button class="btn small" ${c} data-addch="1">+ Un choix</button></div>`;
+  else if (k==="test") suite = `<div class="grid3"><label class="f">Caractéristique<select ${c} data-k="test.stat">${Object.entries(STATS).map(([a,b])=>`<option value="${a}"${s.test.stat===a?" selected":""}>${b}</option>`).join("")}</select></label><label class="f">Difficulté (10 à 14)<input type="number" min="5" max="20" ${c} data-k="test.dd" value="${s.test.dd}"></label><label class="f">Ce que les héros tentent<input type="text" ${c} data-k="test.l" value="${esc(s.test.l)}"></label></div>
+    <div class="grid2"><label class="f">Si réussite, aller au<select ${c} data-k="test.ok">${optsCible(av,s.test.ok)}</select></label><label class="f">Si échec, aller au<select ${c} data-k="test.ko">${optsCible(av,s.test.ko)}</select></label></div>`;
+  else if (k==="combat") suite = `<label class="f">Adversaires<span class="h">Séparés par des virgules ; « x2 » pour le nombre, « pv 9 » pour des points de vie précis. Ex. : Gobelin x2, Troll de pont pv 9</span><input type="text" ${c} data-k="combat.ennemis" value="${esc(s.combat.ennemis)}"></label>
+    <div class="grid2"><label class="f">Si victoire, aller au<select ${c} data-k="combat.ok">${optsCible(av,s.combat.ok)}</select></label><label class="f">Si défaite, aller au (facultatif)<select ${c} data-k="combat.ko">${optsCible(av,s.combat.ko).replace("— choisir —","— rien —")}</select></label></div>`;
+  else suite = `<label class="f">Sorte de fin<select ${c} data-k="fin">${Object.entries(FINS).map(([a,b])=>`<option value="${a}"${s.fin===a?" selected":""}>${b}</option>`).join("")}</select></label>`;
+  return `<article class="para" id="p${s.n}">
+    <div class="ph"><span class="num">§${s.n}</span>
+      <label class="row" style="gap:6px"><span class="muted">Suite :</span><select ${c} data-k="suite">${Object.entries(SUITES).map(([a,b])=>`<option value="${a}"${k===a?" selected":""}>${b}</option>`).join("")}</select></label>
+      <span style="flex:1"></span>
+      <button class="btn small" data-s="${idx}" data-try="1">Tester d'ici</button>
+      ${av.builtin?"":`<button class="btn small danger ${S.armed==="p"+s.n?"armed":""}" ${c} data-delp="1">${S.armed==="p"+s.n?"Confirmer":"Supprimer"}</button>`}</div>
+    ${p.length ? `<ul class="probs">${p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <label class="f">Texte à lire aux joueurs<textarea ${c} data-k="txt">${esc(s.txt)}</textarea></label>
+    <label class="f">Gains et pertes (facultatif)<span class="h">Ex. : objet Corde, or 10, xp 20, pv -2</span><input type="text" ${c} data-k="gains" value="${esc(s.gains)}"></label>
+    <div class="suite k-${k}">${suite}</div>
+  </article>`;
+}
+function cheminHTML(av, v){
+  const ro = av.builtin;
+  if (S.raw) return `<div class="stack"><p class="muted" style="margin:0">Le chemin au format texte de la Table. Vous pouvez le modifier ou y coller une aventure, puis toucher « Appliquer le texte ».</p>
+    <div class="row"><button class="btn primary" data-act="rawApply" ${ro?"disabled":""}>Appliquer le texte</button><button class="btn" data-act="rawClose">Revenir aux paragraphes</button><button class="btn" data-act="copyTxt">Copier le texte</button></div>
+    <textarea class="rawtext" id="raw" ${ro?"readonly":""}>${esc(S.rawTxt)}</textarea></div>`;
+  const secs = av.secs.map((s,i)=>[s,i]).sort((a,b)=>a[0].n-b[0].n);
+  return `<div class="stack">
+    ${aScenario(av) ? aiBox("Claude crée le chemin à partir du scénario", aChemin(av) ? "Le chemin actuel sera remplacé (vous pourrez annuler)." : "Claude transforme les scènes du scénario en paragraphes à choix, épreuves et combats, avec plusieurs fins.", "versChemin", "Créer le chemin") : ""}
+    <div class="toolbar">
+      ${ro?"":`<button class="btn primary" data-act="addPara">+ Paragraphe</button>`}
+      <button class="btn" data-act="rawOpen">Voir le texte</button>
+      ${secs.length ? `<button class="btn" data-tab="tester">Tester</button><button class="btn" data-tab="plan">Plan</button>` : ""}
+      ${secs.length>6 ? `<select id="jump" style="width:auto" aria-label="Aller au paragraphe"><option value="">Aller au §…</option>${secs.map(([s])=>`<option value="${s.n}">§${s.n}</option>`).join("")}</select>` : ""}
+    </div>
+    ${secs.length ? secs.map(([s,i])=>paraHTML(av,s,i,v)).join("") : `<div class="card"><p style="margin:0">Le chemin est vide. Touchez « + Paragraphe » pour écrire le §1, le début de l'aventure. Chaque paragraphe se termine par des choix, une épreuve, un combat ou une fin.</p></div>`}
+    ${secs.length>2 && !ro ? `<div class="row"><button class="btn primary" data-act="addPara">+ Paragraphe</button></div>` : ""}
+  </div>`;
+}
+
+/* ----- Plan ----- */
+function planHTML(av){
+  if (!aChemin(av)) return `<div class="card"><p style="margin:0">Le plan montre les branches du chemin sans IA. Écrivez d'abord quelques paragraphes.</p></div>`;
+  const by={}; av.secs.forEach(s=>by[s.n]=s);
+  const depth={}, cols=[];
+  if (by[1]){ depth[1]=0; const q=[1]; while(q.length){ const n=q.shift(); cibles(by[n]).forEach(t=>{ if(by[t]&&depth[t]==null){ depth[t]=depth[n]+1; q.push(t);} }); } }
+  Object.keys(depth).forEach(n=>{ (cols[depth[n]]=cols[depth[n]]||[]).push(+n); });
+  const orphan = av.secs.filter(s=>depth[s.n]==null).map(s=>s.n).sort((a,b)=>a-b);
+  if (orphan.length) cols.push(orphan);
+  const W=74,H=40,GX=58,GY=22, pos={};
+  cols.forEach((c,i)=>{ c.sort((a,b)=>a-b); c.forEach((n,j)=>pos[n]={x:20+i*(W+GX), y:20+j*(H+GY)}); });
+  const maxRows=Math.max(...cols.map(c=>c.length)), wid=40+cols.length*(W+GX)-GX, hei=40+maxRows*(H+GY)-GY;
+  const col = s => s.suite==="fin" ? (s.fin==="victoire"?"var(--ok)":s.fin==="defaite"?"var(--err)":"var(--gold)") : s.suite==="combat" ? "var(--wax)" : s.suite==="test" ? "var(--gold)" : "var(--acc)";
+  let edges="", nodes="";
+  av.secs.forEach(s=>{ const a=pos[s.n]; if(!a) return; const ts=cibles(s);
+    ts.forEach((t,ti)=>{ const b=pos[t]; if(!b) return; const ko = (s.suite==="test"||s.suite==="combat") && ti===1;
+      const x1=a.x+W, y1=a.y+H/2, x2=b.x, y2=b.y+H/2;
+      const d = x2>x1 ? `M${x1} ${y1} C${x1+GX/2} ${y1} ${x2-GX/2} ${y2} ${x2} ${y2}` : b.x===a.x ? `M${x1} ${y1} C${x1+30} ${y1} ${x1+30} ${y2} ${x1+2} ${y2}` : `M${a.x+W/2} ${a.y+H} C${a.x+W/2} ${a.y+H+60} ${b.x+W/2} ${b.y+H+60} ${b.x+W/2} ${b.y+H}`;
+      edges += `<path d="${d}" fill="none" stroke="${ko?"var(--err)":"var(--muted)"}" stroke-width="1.6" ${ko?'stroke-dasharray="5 4"':""} marker-end="url(#ar)" opacity=".8"/>`; }); });
+  av.secs.forEach(s=>{ const a=pos[s.n]; if(!a) return; const bad=(verifier.cache||{})[s.n];
+    nodes += `<g data-goto="${s.n}" style="cursor:pointer"><title>§${s.n} : ${esc(String(s.txt).slice(0,120))}</title><rect x="${a.x}" y="${a.y}" width="${W}" height="${H}" rx="8" fill="var(--card)" stroke="${col(s)}" stroke-width="${s.suite==="fin"?3.5:2.2}" ${depth[s.n]==null?'stroke-dasharray="4 3"':""}/><text x="${a.x+W/2}" y="${a.y+H/2+6}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">§${s.n}</text>${s.suite==="fin"?`<text x="${a.x+W-6}" y="${a.y+13}" text-anchor="end" font-size="11" fill="${col(s)}">${s.fin==="victoire"?"★":s.fin==="defaite"?"✕":"◐"}</text>`:""}</g>`; });
+  return `<div class="stack">
+    <p class="muted" style="margin:0">De gauche à droite : le §1, puis les paragraphes qu'on atteint en 1, 2, 3 étapes… Touchez un paragraphe pour l'ouvrir. ${orphan.length?"La dernière colonne, en pointillés, regroupe les paragraphes jamais atteints.":""}</p>
+    <div class="legend"><span><i style="border-color:var(--acc)"></i>Choix</span><span><i style="border-color:var(--gold)"></i>Épreuve</span><span><i style="border-color:var(--wax)"></i>Combat</span><span><i style="border-color:var(--ok)"></i>Victoire ★</span><span><i style="border-color:var(--gold)"></i>Fin mitigée ◐</span><span><i style="border-color:var(--err)"></i>Défaite ✕</span><span><i style="border-color:var(--err);border-style:dashed"></i>Échec ou défaite</span></div>
+    <div class="planwrap"><svg width="${wid}" height="${hei+70}" viewBox="0 0 ${wid} ${hei+70}" role="img" aria-label="Plan des branches de l'aventure"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker></defs>${edges}${nodes}</svg></div>
+  </div>`;
+}
+
+/* ----- Tester ----- */
+function testerHTML(av){
+  if (!aChemin(av)) return `<div class="card"><p style="margin:0">Écrivez d'abord le chemin sans IA pour pouvoir le tester.</p></div>`;
+  const by={}; av.secs.forEach(s=>by[s.n]=s);
+  if (!S.test || S.test.id!==av.id) S.test = {id:av.id, n:by[1]?1:av.secs[0].n, trace:[]};
+  const s = by[S.test.n];
+  if (!s) return `<div class="card stack"><p class="err-t">Le §${S.test.n} n'existe pas.</p><div class="row"><button class="btn" data-act="tRestart">Recommencer au début</button></div></div>`;
+  const go = (n,l,cls="") => `<button class="btn ${cls}" data-tgo="${n}" ${by[n]?"":"disabled"}>${esc(l)} → §${n}${by[n]?"":" (n'existe pas)"}</button>`;
+  let opts="";
+  if (s.suite==="choix") opts = s.choix.map(c=>go(c.to,c.l||"(choix sans texte)")).join("") || `<p class="err-t">Aucun choix : les joueurs seraient bloqués ici.</p>`;
+  else if (s.suite==="test") opts = `<p style="margin:0"><b>Épreuve de ${STATS[s.test.stat]||"?"}, difficulté ${s.test.dd}</b> : ${esc(s.test.l)}</p>${go(s.test.ok,"Réussite","primary")}${go(s.test.ko,"Échec")}`;
+  else if (s.suite==="combat") opts = `<p style="margin:0"><b>Combat</b> : ${esc(s.combat.ennemis)}</p>${go(s.combat.ok,"Victoire","primary")}${s.combat.ko?go(s.combat.ko,"Défaite"):""}`;
+  else opts = `<p style="margin:0;font-family:var(--fd);font-size:24px;color:${s.fin==="victoire"?"var(--ok)":s.fin==="defaite"?"var(--err)":"var(--gold)"}">${FINS[s.fin]||"Fin"}</p>`;
+  return `<div class="reader">
+    <div class="row" style="justify-content:space-between"><span class="trace">Chemin suivi : ${[...S.test.trace,S.test.n].map(n=>"§"+n).join(" → ")}</span>
+      <span class="row">${S.test.trace.length?`<button class="btn small" data-act="tBack">← Revenir</button>`:""}<button class="btn small" data-act="tRestart">Recommencer</button>${av.builtin?"":`<button class="btn small" data-goto="${s.n}">Modifier ce §</button>`}</span></div>
+    <div class="page"><div class="no">§${s.n}</div>${String(s.txt).split("\n").filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")||'<p class="muted">(paragraphe sans texte)</p>'}
+      ${String(s.gains).trim()?`<p class="muted" style="font-family:var(--fu);font-size:15px">Gains et pertes : ${esc(s.gains)}</p>`:""}</div>
+    <div class="opts">${opts}</div>
+    <p class="muted" style="margin:0;font-size:14px">Ici, c'est vous qui décidez de la réussite d'une épreuve ou de l'issue d'un combat, pour essayer chaque branche. Dans la Table, les dés décident.</p>
+  </div>`;
+}
+
+/* ----- Vérifier ----- */
+function verifHTML(av, v){
+  const li = (k,x) => `<li><b class="k k-${k}">${k==="E"?"Problème":k==="A"?"Remarque":"Info"}</b><span class="t">${x.n!=null?`<button class="btn small" data-goto="${x.n}">§${x.n}</button> `:""}${esc(x.m)}</span></li>`;
+  const st = v.stats, rel = S.relecture[av.id];
+  return `<div class="stack">
+    ${st ? `<div class="stats"><div><b>${st.paras}</b><span>paragraphes</span></div><div><b>${st.choix}</b><span>à choix</span></div><div><b>${st.tests}</b><span>épreuves</span></div><div><b>${st.combats}</b><span>combats</span></div><div><b>${st.fins}</b><span>fins</span></div><div><b>${st.court??"—"}</b><span>§ au plus court</span></div></div>` : ""}
+    ${!v.E.length && !v.A.length ? `<p class="note" style="border-color:var(--ok)"><b>Tout est en ordre.</b> L'aventure peut être exportée vers la Table.${av.builtin||av.etat==="prete"?"":` <button class="btn small" data-act="setPrete">La marquer « Prête »</button>`}</p>` : ""}
+    <ul class="checks">${v.E.map(x=>li("E",x)).join("")}${v.A.map(x=>li("A",x)).join("")}${v.I.map(x=>li("I",x)).join("")}</ul>
+    ${aiBox("Claude relit l'aventure", "Orthographe, équilibre des combats et des épreuves, cohérence de l'histoire. Chaque remarque peut être appliquée d'un clic ou ignorée.", "relire", "Lancer la relecture")}
+    ${rel ? `<div class="stack"><h3 style="font-size:24px">Relecture de Claude</h3>${rel.length ? `<ul class="checks">${rel.map((r,i)=>`<li><b class="k k-${r.type==="orthographe"?"I":"A"}">${esc(r.type||"remarque")}</b><span class="t">${r.ou?`<b>${esc(r.ou)}</b> · `:""}${esc(r.remarque)}${r.correction&&!r.fait?`<br><span class="muted">Proposition : ${esc(r.correction)}</span>`:""}</span>${r.fait?`<span class="tag ok">Appliquée</span>`:r.correction&&r.cible?`<button class="btn small" data-apply="${i}">Appliquer</button>`:""}</li>`).join("")}</ul>` : `<p class="muted">Claude n'a rien trouvé à redire.</p>`}</div>` : ""}
+  </div>`;
+}
+
+/* ================= Mode d'emploi ================= */
+function aideHTML(){
+  return `<div class="stack"><div class="row" style="justify-content:space-between"><h2 style="font-size:clamp(28px,4vw,40px)">Mode d'emploi</h2><button class="btn primary" data-act="catalogue">Revenir au catalogue</button></div>
+  <p class="muted" style="margin:0;max-width:70ch">La Bibliothèque d'aventures range vos aventures et vous aide à les écrire. Chaque aventure peut avoir deux faces : un <b>scénario pour le MJ Claude</b> et un <b>chemin à embranchements</b> qui se joue sans IA dans la Table.</p>
+  ${SITE ? `<div class="siteintro">
+    <b>La Bibliothèque sans IA, sans compte</b>
+    <ol><li>Dans le <b>Catalogue</b>, ouvrez une des aventures de la Table, puis l'onglet <b>Tester</b> pour la parcourir comme un livre dont vous êtes le héros.</li>
+    <li>Pour écrire la vôtre : <b>Nouvelle aventure</b>, puis <b>Créer une fiche vide</b>. Ou ouvrez une aventure de la Table et touchez <b>Faire une copie pour la modifier</b>.</li>
+    <li>Écrivez le chemin, regardez le <b>Plan</b>, puis <b>Vérifier</b> et <b>Tester</b>.</li></ol>
+    <p class="muted" style="margin:0"><b>Vos aventures</b> restent dans ce navigateur, sur cet appareil uniquement. Pour les garder ailleurs ou changer d'appareil : <b>Exporter toute la bibliothèque</b>, puis <b>Importer</b> sur l'autre appareil.</p>
+    <p class="muted" style="margin:0"><b>Les aides de Claude</b> (écrire un brouillon, transformer un scénario, relire) ne fonctionnent pas ici : elles sont dans la Bibliothèque ouverte dans Claude.</p>
+  </div>` : ""}
+  <div class="help">
+    <section><h3>1. Le catalogue</h3><p>En haut, <b>Catalogue</b> montre vos aventures puis celles livrées avec la Table (8 pour la première vague). Chaque livre indique le monde, la durée, l'état (<b>Brouillon</b>, <b>À tester</b>, <b>Prête</b>) et ce qu'il contient. Les filtres trient par monde, état ou sorte ; la recherche porte sur le titre et le résumé.</p><p>Les aventures de la Table sont en lecture seule : ouvrez-en une et touchez <b>Faire une copie pour la modifier</b>.</p></section>
+    <section><h3>2. Créer une aventure</h3><p>Touchez <b>Nouvelle aventure</b>, choisissez le monde et la durée, puis :</p><ul><li><b>Créer une fiche vide</b> pour tout écrire vous-même ;</li>${SITE ? "" : `<li>ou <b>Claude écrit un brouillon</b> : décrivez votre idée en quelques phrases, cochez scénario et/ou chemin, puis touchez « Écrire le brouillon » (1 à 3 minutes). Le brouillon arrive en état « Brouillon », à relire.</li>`}</ul>${SITE ? `<p>Sur le site, il n'y a pas d'IA : vous écrivez tout vous-même.</p>` : ""}</section>
+    <section><h3>3. Le scénario pour le MJ Claude</h3><p>Onglet <b>Scénario MJ Claude</b> : les mêmes cases que l'Atelier du MJ (accroche, enjeu, antagoniste, indices, dénouements, imprévus), puis les scènes, PNJ, lieux et trésors, à ajouter avec les boutons « + ».</p>${SITE ? `<p>Ce scénario sert au MJ Claude, dans la Table ouverte dans Claude.</p>` : `<p>S'il y a déjà un chemin, <b>Claude crée le scénario à partir du chemin</b>.</p>`}</section>
+    <section><h3>4. Le chemin sans IA</h3><p>Onglet <b>Chemin sans IA</b> : une suite de paragraphes numérotés. On commence toujours au <b>§1</b>. Pour chacun : le texte à lire, les gains (<code>objet Corde, or 10, xp 20, pv -2</code>), puis <b>une seule suite</b> :</p><ul><li><b>Des choix</b> : chaque choix mène à un paragraphe (« ➕ Nouveau paragraphe » le crée tout de suite) ;</li><li><b>Une épreuve</b> : Corps, Agilité ou Esprit, une difficulté de 10 à 14, un paragraphe si réussite et un si échec ;</li><li><b>Un combat</b> : les adversaires (<code>Gobelin x2, Troll de pont pv 9</code>), un paragraphe si victoire et, si vous voulez, un si défaite ;</li><li><b>Une fin</b> : victoire, mitigée ou défaite.</li></ul><p><b>Voir le texte</b> montre le chemin au format de la Table : on peut le copier, ou y coller une aventure puis « Appliquer le texte ». S'il y a un scénario, <b>Claude crée le chemin à partir du scénario</b>.</p></section>
+    <section><h3>5. Le plan et le test</h3><p><b>Plan</b> dessine les branches, de gauche à droite à partir du §1 ; couleurs : choix (vert), épreuve (or), combat (vermillon), fins. Touchez un paragraphe pour l'ouvrir.</p><p><b>Tester</b> joue le chemin comme un livre : vous décidez vous-même des réussites et des victoires pour essayer chaque branche. « Tester d'ici », sur un paragraphe, démarre le test à cet endroit.</p></section>
+    <section><h3>6. Vérifier et faire relire</h3><p><b>Vérifier</b> repère les choix qui mènent nulle part, les paragraphes jamais atteints, les impasses, les gains mal écrits, l'absence de fin… Les problèmes sont aussi signalés en rouge sur chaque paragraphe. Touchez « §n » pour y aller.</p>${SITE ? "" : `<p><b>Claude relit l'aventure</b> : orthographe, équilibre, cohérence ; chaque correction proposée s'applique d'un clic. Après chaque aide de Claude, <b>Annuler la dernière aide de Claude</b> remet l'aventure comme avant.</p>`}</section>
+    <section><h3>7. Envoyer à la Table</h3><p><b>Exporter pour la Table</b> crée un fichier .json qui contient le scénario et le chemin. La Table saura l'importer à sa prochaine mise à jour : le chemin ira dans l'onglet Sans IA, le scénario dans l'Atelier du MJ.</p><p>En attendant, vous pouvez déjà tester le chemin ici, dans l'onglet <b>Tester</b>.</p></section>
+    <section><h3>8. Enregistrer et sauvegarder</h3><p>${SITE ? "Vos aventures s'enregistrent dans ce navigateur, sur cet appareil." : "Vos aventures s'enregistrent toutes seules et se retrouvent sur le téléphone comme sur le PC (en haut : « Enregistré »)."}</p><p>Dans le catalogue : <b>Exporter toute la bibliothèque</b> crée un fichier .json ${SITE ? "dans votre dossier Téléchargements" : "à ranger dans le dossier « Bibliotheque d'aventures »"} ; <b>Importer</b> recharge une sauvegarde, une aventure exportée, ou un texte au format de la Table (.txt).</p></section>
+  </div></div>`;
+}
+
+/* ================= Actions ================= */
+function nouvelleSec(av){ const n = av.secs.length ? Math.max(...av.secs.map(s=>s.n))+1 : 1; const s=blankSec(n); s.choix.push({l:"",to:0}); av.secs.push(s); return s; }
+function setPath(o, path, val){ const k=path.split("."); let x=o; for(let i=0;i<k.length-1;i++) x=x[k[i]]; x[k[k.length-1]]=val; }
+function flash(n){ setTimeout(()=>{ const el=document.getElementById("p"+n); if(el){ el.scrollIntoView({block:"start"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1600); } },30); }
+function rerenderKeepScroll(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function nomFichier(t){ return String(t||"aventure").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 _.-]+/g," ").replace(/\s+/g," ").trim().slice(0,60)||"aventure"; }
+async function telecharger(name, data){
+  if (S.dl){ try{ await S.dl.save({filename:name, data}); toast("Fichier enregistré : " + name); }catch(e){ if(!(e&&e.code==="declined")) toast(e&&e.code==="rate_limited"?"Une fenêtre d'enregistrement est déjà ouverte.":"Export impossible ici."); } return; }
+  try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("Fichier dans vos Téléchargements : " + name); }catch(e){ toast("Export impossible ici."); }
+}
+const paquet = list => JSON.stringify({app:"bibliotheque-aventures", version:1, exportedAt:new Date().toISOString(), aventures:list.map(a=>{ const c=clone(a); delete c.builtin; return c; }), textes:list.filter(aChemin).map(versTexte)}, null, 1);
+function nettoyerAv(o){
+  const av = nouvelleAv();
+  ["titre","resume","notes","duree"].forEach(k=>{ if(typeof o[k]==="string") av[k]=o[k]; });
+  av.monde = MONDES[o.monde] ? o.monde : (trouverMonde(o.monde)||"classique");
+  av.etat = ETATS[o.etat] ? o.etat : "brouillon";
+  const sc = o.scenario||{}; SC_GEN.forEach(([k])=>{ if(sc[k]!=null) av.scenario[k]=String(sc[k]); });
+  Object.entries(SC).forEach(([col,def])=>{ av.scenario[col] = (Array.isArray(sc[col])?sc[col]:[]).map(it=>{ const r={}; def.fields.forEach(([k,,t,x])=>r[k]= it&&it[k]!=null ? String(it[k]) : (t==="select"?x[0]:"")); return r; }); });
+  if (Array.isArray(o.secs)) av.secs = o.secs.filter(s=>s&&Number.isFinite(+s.n)).map(s=>Object.assign(blankSec(+s.n), {txt:String(s.txt||""), suite:SUITES[s.suite]?s.suite:"choix", choix:Array.isArray(s.choix)?s.choix.map(c=>({l:String(c.l||""),to:+c.to||0})):[], test:Object.assign(blankSec(0).test, s.test||{}), combat:Object.assign(blankSec(0).combat, s.combat||{}), gains:String(s.gains||""), fin:FINS[s.fin]?s.fin:"victoire"}));
+  return av;
+}
+function importer(file){
+  const rd = new FileReader();
+  rd.onload = () => {
+    const txt = String(rd.result||""); let list = [];
+    try{
+      if (/^\s*[\[{]/.test(txt)){ const o=JSON.parse(txt); list = (Array.isArray(o)?o:(o.aventures||[])).map(nettoyerAv); }
+      else list = lireTexte(txt);
+    }catch(e){ toast("Ce fichier n'est ni une sauvegarde de la Bibliothèque, ni un texte d'aventure."); return; }
+    if (!list.length){ toast("Aucune aventure trouvée dans ce fichier."); return; }
+    list.forEach(a=>{ a.id=uid(); ajouter(a); });
+    toast(list.length>1 ? `${list.length} aventures importées` : `« ${list[0].titre} » importée`);
+    render();
+  };
+  rd.readAsText(file);
+}
+function copie(av){ const c=nettoyerAv(clone(av)); c.titre = av.builtin ? av.titre : av.titre+" (copie)"; c.etat = av.builtin ? "tester" : av.etat; ajouter(c); S.tab="pres"; go("fiche", c.id); toast("Copie créée dans vos aventures"); }
+
+/* ================= Aides de Claude ================= */
+const REGLES = `FORMAT DU CHEMIN SANS IA (texte brut, exactement comme ceci) :
+- Première ligne : ### CLE_DU_MONDE | Titre | Durée | Résumé en une phrase
+- Chaque paragraphe commence par une ligne seule « §N » (N entier ; le départ est toujours §1).
+- Puis le texte à lire aux joueurs : 2 à 5 phrases vivantes, au présent, en vouvoyant le groupe (« vous »).
+- Gains ou pertes éventuels sur UNE ligne : « + objet Nom de l'objet, or 10, xp 20, pv -2 » (pv négatif = blessure).
+- Puis UNE SEULE sorte de suite :
+  * des choix, un par ligne : « > Texte du choix => N »
+  * OU une épreuve : « ? corps 12 | Ce que les héros tentent => N_réussite / N_échec » (caractéristique : corps, agilite ou esprit ; difficulté 10 à 14)
+  * OU un combat : « ! Gobelin x2, Troll de pont pv 9 => N_victoire / N_défaite » (« / N_défaite » facultatif ; adversaires simples : gobelin, kobold, loup, bandit, squelette, orc, troll, araignée géante… « xN » = nombre)
+  * OU une fin : « = victoire », « = mitigee » ou « = defaite »
+- Aucune ligne de texte ne commence par >, ?, !, +, = ou §. Chaque renvoi pointe vers un paragraphe qui existe. Tous les paragraphes sont atteignables depuis §1 et chaque branche finit par une fin.
+- Prévu pour 2 ou 3 héros débutants. Pour 30 à 45 min : 16 à 22 paragraphes, 2 à 4 épreuves, 2 à 4 combats, au moins 3 fins dont une victoire ; 20 min : 9 à 12 paragraphes ; 1 h : 24 à 30.
+
+EXEMPLE (début d'une aventure de la Table) :
+${TABLE_TXT.trim().split("\n").slice(0,22).join("\n")}`;
+const SCHEMA_SC = `"scenario": {"titre":"","accroche":"","enjeu":"","antagoniste":"","fils":"","denouements":"","secours":"",
+ "scenes":[{"titre":"","type":"Exploration|Rencontre sociale|Combat|Énigme|Poursuite|Repos","lieu":"","aLire":"","objectif":"","obstacles":"","issues":"","indices":"","recompense":""}],
+ "pnjs":[{"nom":"","role":"","apparence":"","voix":"","veut":"","secret":"","sait":"","repliques":"","reactions":"","combat":""}],
+ "lieux":[{"nom":"","aLire":"","details":"","dangers":""}],
+ "tresors":[{"nom":"","description":"","effet":"","valeur":"","ou":""}]}`;
+const CONSIGNE_SC = `Le scénario suit la méthode de l'Atelier du MJ : accroche et enjeu clairs ; un antagoniste qui veut quelque chose ; 3 à 5 scènes variées, chacune avec un objectif, un obstacle chiffré (ex. « Agilité 12 ») et au moins deux issues ; règle des 3 indices ; 2 ou 3 PNJ (ce qu'ils veulent, cachent, savent, 2 répliques) ; 2 à 4 lieux ; 1 à 3 trésors marquants ; au moins deux dénouements ; 2 imprévus de secours.`;
+function contexteMonde(av){ return `Monde : ${MONDES[av.monde]||av.monde} (clé ${av.monde}). Durée visée : ${av.duree}. Langue : français, ton de conte d'aventure, adapté à un adolescent et à des adultes.`; }
+function lancerAI(fn){
+  if (!S.sample || S.ai.busy) return;
+  S.ai = {busy:true, ctl:new AbortController(), err:"", msg:"Claude réfléchit…"}; rerenderKeepScroll();
+  fn(S.ai.ctl.signal).catch(e=>{
+    const c = e && e.code;
+    S.ai.err = c==="aborted"||e?.name==="AbortError" ? "Arrêté." : c==="rate_limited" ? "Claude est très demandé : réessayez dans une minute." : (c==="not_granted"||c==="sampling_disabled") ? "L'aide de Claude n'est pas autorisée ici." : "Claude n'a pas pu terminer : " + (e&&e.message||"erreur") + ". Réessayez.";
+  }).finally(()=>{ S.ai.busy=false; S.ai.ctl=null; rerenderKeepScroll(); });
+}
+const askJSON = (prompt, signal) => S.sample.json(prompt, {signal, cache:false, modelTier:"complex", onText:({text})=>{ const n=(text.match(/§\d+/g)||[]).length; S.ai.msg = n ? `Claude écrit… (${n} paragraphes)` : text && text!=="Thinking..." ? "Claude écrit…" : "Claude réfléchit…"; const el=document.querySelector(".busy span"); if(el) el.textContent=S.ai.msg; }});
+function brouillon(){
+  const n=S.nouv; if (!String(n.idee).trim()){ S.ai.err="Décrivez d'abord votre idée en quelques phrases."; return render(); }
+  if (!n.sc && !n.ch){ S.ai.err="Cochez au moins le scénario ou le chemin."; return render(); }
+  const base = nouvelleAv({monde:n.monde, duree:n.duree, titre:n.titre||"Nouvelle aventure"});
+  lancerAI(async signal => {
+    const p = `Tu es l'auteur des aventures de « La Table du Conteur », un jeu de rôle familial. Écris une aventure complète.
+${contexteMonde(base)}
+${n.titre?`Titre voulu : ${n.titre}\n`:""}Idée de l'auteur : ${n.idee}
+
+${n.sc?CONSIGNE_SC:""}
+${n.ch?REGLES:""}
+
+Réponds UNIQUEMENT avec un objet JSON : {"titre":"","resume":"une ou deux phrases d'accroche"${n.sc?`,\n${SCHEMA_SC}`:""}${n.ch?`,\n"chemin":"le chemin complet au format texte ci-dessus, avec \\n entre les lignes"`:""}}`;
+    const r = await askJSON(p, signal);
+    const av = nettoyerAv({monde:n.monde, duree:n.duree, titre:r.titre||base.titre, resume:r.resume||"", scenario:n.sc?r.scenario:null, etat:"brouillon"});
+    if (n.ch && r.chemin){ const l=lireTexte(String(r.chemin).startsWith("###")?r.chemin:`### ${n.monde} | x | x | x\n`+r.chemin); if(l[0]) av.secs=l[0].secs; }
+    av.notes = "Brouillon écrit par Claude le " + new Date().toLocaleDateString("fr-FR") + " à partir de l'idée : " + n.idee;
+    ajouter(av); S.nouv.idee=""; S.tab="pres"; S.view="fiche"; S.id=av.id;
+    toast("Brouillon prêt : relisez-le, puis vérifiez-le");
+  });
+}
+function versChemin(){
+  const av=cur(); lancerAI(async signal => {
+    const p = `Tu es l'auteur des aventures de « La Table du Conteur ». Transforme ce scénario de Maître du Jeu en chemin à embranchements jouable sans IA (un « livre dont vous êtes le héros »), fidèle aux scènes, PNJ, lieux, indices et dénouements.
+${contexteMonde(av)}
+Titre : ${av.titre}
+SCÉNARIO :
+${JSON.stringify(av.scenario)}
+
+${REGLES}
+
+Réponds UNIQUEMENT avec un objet JSON : {"chemin":"le chemin complet au format texte, avec \\n entre les lignes"}`;
+    const r = await askJSON(p, signal);
+    const l = lireTexte(String(r.chemin||"").startsWith("###") ? r.chemin : `### ${av.monde} | x | x | x\n` + (r.chemin||""));
+    if (!l[0] || !l[0].secs.length) throw {message:"le chemin reçu est vide"};
+    S.undo[av.id] = clone(av); av.secs = l[0].secs; save(av,0); S.tab="chemin";
+    toast(`Chemin créé : ${av.secs.length} paragraphes, à relire`);
+  });
+}
+function versScenario(){
+  const av=cur(); lancerAI(async signal => {
+    const p = `Tu es l'auteur des aventures de « La Table du Conteur ». À partir de ce chemin à embranchements (format texte de la Table), écris le scénario de Maître du Jeu correspondant, pour que le MJ Claude puisse mener la même aventure librement.
+${contexteMonde(av)}
+CHEMIN :
+${versTexte(av)}
+
+${CONSIGNE_SC}
+
+Réponds UNIQUEMENT avec un objet JSON : {${SCHEMA_SC}}`;
+    const r = await askJSON(p, signal);
+    const tmp = nettoyerAv({scenario:r.scenario||r});
+    if (!aScenario(tmp)) throw {message:"le scénario reçu est vide"};
+    S.undo[av.id] = clone(av); av.scenario = tmp.scenario; if(!av.scenario.titre) av.scenario.titre=av.titre; save(av,0); S.tab="scenario";
+    toast("Scénario créé, à relire");
+  });
+}
+function relire(){
+  const av=cur(); lancerAI(async signal => {
+    const p = `Tu relis une aventure de « La Table du Conteur » (jeu de rôle familial, en français). Relève : fautes d'orthographe et de grammaire ; équilibre (épreuves trop dures ou trop faciles — difficulté 10 à 14 conseillée —, combats trop lourds pour 2 ou 3 héros débutants, gains disproportionnés) ; cohérence (indices, PNJ, objets, enchaînements illogiques, branches sans intérêt). 15 remarques au plus, les plus utiles d'abord. Ne relève pas ce qui va bien.
+${contexteMonde(av)}
+TITRE : ${av.titre}
+RÉSUMÉ : ${av.resume}
+${aScenario(av)?"SCÉNARIO (JSON) :\n"+JSON.stringify(av.scenario)+"\n":""}${aChemin(av)?"CHEMIN (format texte, chaque paragraphe commence par §N) :\n"+versTexte(av):""}
+
+Pour une correction de texte, donne dans "cible" l'endroit exact : "§N" pour le texte à lire du paragraphe N, ou "scenario.CLE" pour un champ général du scénario (CLE parmi accroche, enjeu, antagoniste, fils, denouements, secours), et dans "correction" le texte complet corrigé de ce champ. Sinon "cible" et "correction" valent null.
+Réponds UNIQUEMENT avec un objet JSON : {"remarques":[{"type":"orthographe|équilibre|cohérence","ou":"§4 ou Scénario, scène 2…","remarque":"explication courte et concrète","cible":null,"correction":null}]}`;
+    const r = await askJSON(p, signal);
+    S.relecture[av.id] = (Array.isArray(r.remarques)?r.remarques:[]).slice(0,20).map(x=>({type:String(x.type||""),ou:String(x.ou||""),remarque:String(x.remarque||""),cible:x.cible?String(x.cible):null,correction:x.correction!=null?String(x.correction):null}));
+    S.tab="verif"; toast("Relecture terminée");
+  });
+}
+function appliquer(i){
+  const av=cur(), r=(S.relecture[av.id]||[])[i]; if(!r||!r.cible) return;
+  let m; S.undo[av.id]=clone(av);
+  if ((m=r.cible.match(/^§\s*(\d+)$/))){ const s=av.secs.find(x=>x.n===+m[1]); if(!s){ toast("Paragraphe introuvable."); return; } s.txt=r.correction; }
+  else if ((m=r.cible.match(/^scenario\.(\w+)$/)) && SC_GEN.some(([k])=>k===m[1])) av.scenario[m[1]]=r.correction;
+  else { toast("Endroit introuvable : corrigez à la main."); return; }
+  r.fait=true; save(av,0); rerenderKeepScroll(); toast("Correction appliquée");
+}
+
+/* ================= Événements ================= */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,[data-goto],[data-open]"); if (!b) return;
+  const av = cur(), d = b.dataset;
+  if (b.id==="home") return go("catalogue");
+  if (d.open){ S.tab="pres"; S.raw=false; S.test=null; return go("fiche", d.open); }
+  if (d.tab){ S.tab=d.tab; S.raw=false; S.armed=null; render(); if(d.tab!=="tester") window.scrollTo(0, Math.min(window.scrollY, 200)); return; }
+  if (d.goto){ if(av && av.builtin){ S.tab="chemin"; render(); flash(+d.goto); return; } S.tab="chemin"; S.raw=false; render(); flash(+d.goto); return; }
+  if (d.tgo){ S.test.trace.push(S.test.n); S.test.n=+d.tgo; render(); return; }
+  if (d.apply!=null) return appliquer(+d.apply);
+  if (d.add && av){ const def=SC[d.add], it={_open:true}; def.fields.forEach(([k,,t,x])=>it[k]=t==="select"?x[0]:""); av.scenario[d.add].push(it); save(av); return rerenderKeepScroll(); }
+  if (d.delit && av){ const [col,i]=d.delit.split(":"); if(S.armed!==col+i){ S.armed=col+i; return rerenderKeepScroll(); } av.scenario[col].splice(+i,1); S.armed=null; save(av); return rerenderKeepScroll(); }
+  if (d.s!=null && av && !av.builtin){
+    const s = av.secs[+d.s];
+    if (d.addch){ s.choix.push({l:"",to:0}); save(av); return rerenderKeepScroll(); }
+    if (d.delch!=null){ s.choix.splice(+d.delch,1); save(av); return rerenderKeepScroll(); }
+    if (d.delp){ if(S.armed!=="p"+s.n){ S.armed="p"+s.n; return rerenderKeepScroll(); } av.secs.splice(+d.s,1); S.armed=null; save(av); return rerenderKeepScroll(); }
+  }
+  if (d.try && av){ const s=av.secs[+d.s]; S.test={id:av.id,n:s.n,trace:[]}; S.tab="tester"; render(); window.scrollTo(0,0); return; }
+  switch (d.act){
+    case "catalogue": return go("catalogue");
+    case "nouvelle": return go("nouvelle");
+    case "aide": return go(S.view==="aide"?"catalogue":"aide");
+    case "creerVide": { const n=S.nouv, av2=nouvelleAv({monde:n.monde,duree:n.duree,titre:n.titre||"Nouvelle aventure"}); av2.scenario.titre=av2.titre; ajouter(av2); S.nouv.titre=""; S.tab="pres"; return go("fiche", av2.id); }
+    case "brouillon": return brouillon();
+    case "stopAI": if (S.ai.ctl) S.ai.ctl.abort(); return;
+    case "versChemin": return versChemin();
+    case "versScenario": return versScenario();
+    case "relire": return relire();
+    case "undo": { const old=S.undo[av.id]; if(old){ S.mine[av.id]=old; delete S.undo[av.id]; save(old,0); rerenderKeepScroll(); toast("Aide de Claude annulée"); } return; }
+    case "copie": return copie(av);
+    case "del": if (S.armed!=="del"){ S.armed="del"; return rerenderKeepScroll(); } { const t=av.titre; supprimer(av.id); S.armed=null; go("catalogue"); toast(`« ${t} » supprimée`); } return;
+    case "exportOne": return telecharger("Aventure - " + nomFichier(av.titre) + ".json", paquet([av]));
+    case "exportAll": { const d2=new Date(), p=n=>String(n).padStart(2,"0"); return telecharger(`Bibliotheque d'aventures - ${d2.getFullYear()}-${p(d2.getMonth()+1)}-${p(d2.getDate())}.json`, paquet(Object.values(S.mine))); }
+    case "addPara": { const s=nouvelleSec(av); save(av); rerenderKeepScroll(); return flash(s.n); }
+    case "rawOpen": S.raw=true; S.rawTxt=versTexte(av); return rerenderKeepScroll();
+    case "rawClose": S.raw=false; return rerenderKeepScroll();
+    case "rawApply": { const l=lireTexte($("#raw").value); if(!l[0]){ toast("Le texte doit commencer par une ligne « ### monde | titre | durée | résumé »."); return; } S.undo[av.id]=clone(av); const x=l[0]; av.secs=x.secs; if(x.titre&&x.titre!=="Sans titre") av.titre=x.titre; av.monde=x.monde; av.duree=x.duree; av.resume=x.resume||av.resume; save(av,0); S.raw=false; render(); toast(`Texte appliqué : ${av.secs.length} paragraphes`); return; }
+    case "copyTxt": { const t=$("#raw")?$("#raw").value:versTexte(av); navigator.clipboard.writeText(t).then(()=>toast("Texte copié"),()=>{ const r=$("#raw"); if(r){ r.select(); } toast("Sélectionnez le texte et copiez-le (Ctrl+C)."); }); return; }
+    case "tBack": S.test.n=S.test.trace.pop(); return render();
+    case "tRestart": S.test=null; return render();
+    case "setPrete": av.etat="prete"; save(av); return rerenderKeepScroll();
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target, d = t.dataset, av = cur();
+  if (t.id==="fq"){ S.filtre.q=t.value; const pos=t.selectionStart; render(); const q=$("#fq"); q.focus(); q.setSelectionRange(pos,pos); return; }
+  if (d.n){ S.nouv[d.n] = t.type==="checkbox" ? t.checked : t.value; return; }
+  if (!av || av.builtin) return;
+  if (d.f){ av[d.f]=t.value; if(d.f==="titre"){ const h=document.querySelector(".fichehead h2"); if(h) h.textContent=t.value||"Sans titre"; } save(av); return; }
+  if (d.sc){ av.scenario[d.sc]=t.value; save(av); return; }
+  if (d.it){ const [col,i]=d.it.split(":"); av.scenario[col][+i][d.k]=t.value; save(av); return; }
+  if (d.s!=null && d.k && t.tagName!=="SELECT"){ const s=av.secs[+d.s]; setPath(s, d.k, t.type==="number" ? +t.value : t.value); save(av); return; }
+});
+document.addEventListener("change", e => {
+  const t = e.target, d = t.dataset, av = cur();
+  if (t.id==="imp"){ const f=t.files&&t.files[0]; t.value=""; if(f) importer(f); return; }
+  if (t.id==="fm"){ S.filtre.monde=t.value; return render(); }
+  if (t.id==="fe"){ S.filtre.etat=t.value; return render(); }
+  if (t.id==="fs"){ S.filtre.sorte=t.value; return render(); }
+  if (t.id==="jump" && t.value) return flash(+t.value);
+  if (d.n && t.tagName==="SELECT"){ S.nouv[d.n]=t.value; return; }
+  if (!av || av.builtin) return;
+  if (t.id==="etat"){ av.etat=t.value; save(av); return; }
+  if (d.f && t.tagName==="SELECT"){ av[d.f]=t.value; save(av); return; }
+  if (d.it && t.tagName==="SELECT"){ const [col,i]=d.it.split(":"); av.scenario[col][+i][d.k]=t.value; save(av); return; }
+  if (d.s!=null && d.k && t.tagName==="SELECT"){
+    const s = av.secs[+d.s]; let v = t.value;
+    if (v==="new"){ const ns=nouvelleSec(av); v=ns.n; }
+    else if (/\.(to|ok|ko)$/.test(d.k) || d.k==="test.ok") v = +v;
+    setPath(s, d.k, v); save(av);
+    if (d.k==="suite" && v==="choix" && !s.choix.length) s.choix.push({l:"",to:0});
+    rerenderKeepScroll(); if (t.value==="new") flash(v);
+  }
+});
+document.addEventListener("toggle", e => { const t=e.target; if(t.dataset && t.dataset.det){ const av=cur(); const [col,i]=t.dataset.det.split(":"); const it=av&&av.scenario[col][+i]; if(it) it._open=t.open; } }, true);
+
+/* ================= Démarrage ================= */
+function startLocal(){ S.local=true; S.mine=localLoad(); S.ready=true; render(); }
+async function boot(){
+  render();
+  if (SITE || !window.claude || typeof window.claude.use!=="function"){ startLocal(); return; }
+  let db=null, user=null;
+  try{ [db,user] = await Promise.all([claude.use("db"), claude.use("user")]); }catch(e){}
+  try{ S.dl = await claude.use("downloads"); }catch(e){}
+  try{ S.sample = await claude.use("sample"); }catch(e){}
+  const id = user ? await user.id().catch(()=>null) : null;
+  if (!db || !id){ startLocal(); return; }
+  S.db=db; S.uid=id;
+  const slow = setTimeout(()=>{ S.slow=true; if(!S.ready){ S.ready=true; render(); } else status(); }, 10000);
+  db.collection("data/users/"+id).onSnapshot(snap => {
+    if (!snap.metadata.fromCache){ clearTimeout(slow); S.slow=false; }
+    let structure=false, courant=false;
+    snap.docChanges().forEach(ch => {
+      const k=ch.doc.id; if (S.dirty.has(k)) return;
+      if (ch.type==="removed"){ if(S.mine[k]){ delete S.mine[k]; structure=true; } return; }
+      const r=ch.doc.data(), l=S.mine[k];
+      if (!l || (r.updatedAt||0) > (l.updatedAt||0)){ S.mine[k]=clone(r); if(!l) structure=true; if(k===S.id) courant=true; }
+    });
+    const first = !S.ready; S.ready = true;
+    const typing = document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    if (first || (S.view==="catalogue" && !typing) || (courant && !typing)) rerenderKeepScroll();
+    else status();
+  }, () => { clearTimeout(slow); S.ready=true; toast("Les aventures ne peuvent pas être chargées pour l'instant."); render(); });
+}
+boot();
+}
+</script>
+</body>
+</html>
