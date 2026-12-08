@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Mondes d'Uncaslemohican</title>
+<meta name="description" content="Jeux de rôle, cartes et aventures : La Table du Conteur, la Cartographie et la Bibliothèque d'aventures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nuit:#14110f;
+    --nuit-2:#1f1a16;
+    --parchemin:#efe3c8;
+    --parchemin-2:#e2d2ad;
+    --encre:#2b211a;
+    --or:#c9a24a;
+    --or-clair:#e6c675;
+    --rouge:#8e2f25;
+    --gris:#7a6c5a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"EB Garamond", Georgia, serif;
+    font-size:19px;
+    line-height:1.55;
+    color:var(--parchemin);
+    background:
+      radial-gradient(ellipse at 50% -10%, #3a2c1d 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 120%, #26150f 0%, transparent 55%),
+      var(--nuit);
+    min-height:100vh;
+  }
+  a{color:var(--or-clair)}
+  .page{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* En-tête */
+  header{text-align:center;padding:64px 0 36px}
+  .ornement{color:var(--or);letter-spacing:.6em;font-size:14px;opacity:.8}
+  h1{
+    font-family:"Cinzel", serif;font-weight:700;
+    font-size:clamp(34px, 6vw, 62px);
+    line-height:1.1;margin:14px 0 10px;
+    color:var(--or-clair);
+    text-shadow:0 2px 0 #000, 0 0 30px rgba(201,162,74,.25);
+  }
+  .sous-titre{font-style:italic;font-size:22px;color:var(--parchemin-2);margin:0}
+  nav{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  nav a{
+    font-family:"Cinzel", serif;font-size:14px;letter-spacing:.08em;
+    text-decoration:none;color:var(--parchemin);
+    border:1px solid rgba(201,162,74,.45);border-radius:999px;padding:7px 16px;
+  }
+  nav a:hover{background:rgba(201,162,74,.15)}
+
+  /* Cartes des trois espaces */
+  .intro{text-align:center;max-width:760px;margin:10px auto 0}
+  .intro h2{font-family:"Cinzel", serif;color:var(--or-clair);font-size:26px;margin:0 0 8px}
+  .intro p{margin:0;color:var(--parchemin-2)}
+  .mondes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;padding:20px 0 50px}
+  .carte{
+    background:linear-gradient(180deg, var(--parchemin) 0%, var(--parchemin-2) 100%);
+    color:var(--encre);
+    border-radius:6px;
+    padding:26px 24px 24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,90,40,.35), inset 0 0 40px rgba(120,90,40,.18);
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .carte::before{
+    content:"";position:absolute;inset:8px;border:1px solid rgba(120,90,40,.35);border-radius:3px;pointer-events:none;
+  }
+  .symbole{font-size:38px;line-height:1;margin-bottom:8px}
+  .carte h2{font-family:"Cinzel", serif;font-size:23px;margin:0 0 8px;color:var(--rouge)}
+  .carte p{margin:0 0 14px}
+  .carte ul{margin:0 0 18px;padding-left:20px}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .bouton{
+    display:block;text-align:center;text-decoration:none;
+    font-family:"Cinzel", serif;font-size:15px;font-weight:700;letter-spacing:.04em;
+    padding:12px 14px;border-radius:4px;
+    background:var(--rouge);color:#fff5e0;
+    box-shadow:0 2px 0 #4d1912;
+  }
+  .bouton:hover{filter:brightness(1.12)}
+  .bouton.secondaire{background:transparent;color:var(--encre);border:1px solid rgba(43,33,26,.45);box-shadow:none}
+  .bouton.bientot{background:transparent;color:var(--gris);border:1px dashed rgba(43,33,26,.35);box-shadow:none;cursor:default;font-weight:500}
+  .note{font-size:15px;color:#5b4a38;font-style:italic;margin:4px 0 0}
+
+  /* Sections de texte */
+  section.texte{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(201,162,74,.25);
+    border-radius:6px;padding:30px 30px 18px;margin:0 0 40px;
+  }
+  section.texte h2{font-family:"Cinzel", serif;color:var(--or-clair);font-size:26px;margin:0 0 14px}
+  section.texte h3{font-family:"Cinzel", serif;color:var(--or);font-size:18px;margin:22px 0 6px}
+  section.texte p, section.texte li{color:var(--parchemin)}
+  section.texte ol, section.texte ul{padding-left:22px}
+
+  footer{
+    text-align:center;padding:30px 0 40px;color:var(--gris);font-size:16px;
+    border-top:1px solid rgba(201,162,74,.2);
+  }
+  footer .copyright{color:var(--parchemin-2)}
+
+  @media (max-width:520px){
+    body{font-size:18px}
+    header{padding-top:44px}
+    section.texte{padding:22px 18px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="ornement">✦ ✦ ✦</div>
+    <h1>Les Mondes d'Uncaslemohican</h1>
+    <p class="sous-titre">Jeux de rôle, cartes et aventures à vivre ensemble</p>
+    <nav>
+      <a href="#espaces">Les trois espaces</a>
+      <a href="#mode-emploi">Mode d'emploi</a>
+      <a href="#nouveautes">Nouveautés</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro" id="espaces">
+      <h2>Les trois espaces du site</h2>
+      <p>Le site réunit trois outils qui travaillent ensemble : la <strong>Bibliothèque</strong> pour choisir une aventure, la <strong>Table du Conteur</strong> pour la jouer et la <strong>Cartographie</strong> pour voir les lieux. Les « mondes » sont les univers où se passent les aventures : Fantasy classique, Portails et Chasseurs, L'Autre Monde…</p>
+    </div>
+
+    <div class="mondes">
+
+      <!-- La Table du Conteur -->
+      <article class="carte">
+        <div class="symbole">🎲</div>
+        <h2>La Table du Conteur</h2>
+        <p>La table de jeu de rôle : on crée ses personnages, on choisit un monde et on vit une aventure.</p>
+        <ul>
+          <li><strong>Avec le MJ Claude</strong> : l'intelligence artificielle raconte l'histoire et réagit à tout ce que vous faites.</li>
+          <li><strong>Sans IA</strong> : des aventures toutes prêtes à embranchements, à jouer sans compte Claude.</li>
+        </ul>
+        <div class="actions">
+          <a class="bouton" href="https://claude.ai/artifact/6bpzipj6Hiu9q4Nu9wnWL7" target="_blank" rel="noopener">Jouer avec le MJ Claude</a>
+          <span class="bouton bientot">Jouer sans IA : bientôt sur le site</span>
+          <p class="note">Le MJ Claude demande un compte Claude (même gratuit) et une invitation.</p>
+        </div>
+      </article>
+
+      <!-- La Cartographie -->
+      <article class="carte">
+        <div class="symbole">🗺️</div>
+        <h2>La Cartographie</h2>
+        <p>Les cartes des aventures : plans de donjons, cartes de régions et plateaux de combat.</p>
+        <ul>
+          <li>Une vue complète pour le maître du jeu.</li>
+          <li>Une vue pour les joueurs, où le brouillard se lève au fil de l'exploration.</li>
+        </ul>
+        <div class="actions">
+          <span class="bouton bientot">Bientôt sur le site</span>
+        </div>
+      </article>
+
+      <!-- La Bibliothèque d'aventures -->
+      <article class="carte">
+        <div class="symbole">📜</div>
+        <h2>La Bibliothèque d'aventures</h2>
+        <p>Toutes les aventures rangées au même endroit, prêtes à être jouées.</p>
+        <ul>
+          <li>Chaque aventure a sa fiche : le scénario pour le MJ Claude et le chemin à embranchements pour jouer sans IA.</li>
+          <li>On choisit une aventure, puis on l'envoie à la Table du Conteur.</li>
+        </ul>
+        <div class="actions">
+          <span class="bouton bientot">Bientôt sur le site</span>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="texte" id="mode-emploi">
+      <h2>Mode d'emploi</h2>
+      <p>Bienvenue ! Ce site réunit tout ce qu'il faut pour jouer aux aventures des Mondes d'Uncaslemohican, sur ordinateur, tablette ou téléphone.</p>
+
+      <h3>1. Choisir sa façon de jouer</h3>
+      <ul>
+        <li><strong>Avec le MJ Claude</strong> : cliquez sur « Jouer avec le MJ Claude » dans la carte de la Table du Conteur. La Table s'ouvre dans Claude. Il faut être connecté à un compte Claude et avoir reçu une invitation de l'auteur du site.</li>
+        <li><strong>Sans IA</strong> : bientôt, les aventures toutes prêtes se joueront directement ici, sans compte et sans rien installer.</li>
+      </ul>
+
+      <h3>2. Les trois espaces</h3>
+      <ul>
+        <li><strong>La Bibliothèque d'aventures</strong> : on y choisit l'aventure à jouer.</li>
+        <li><strong>La Table du Conteur</strong> : on y joue l'aventure, avec ou sans le MJ Claude.</li>
+        <li><strong>La Cartographie</strong> : on y suit les lieux de l'aventure sur une carte.</li>
+      </ul>
+
+      <h3>3. Les boutons « Bientôt sur le site »</h3>
+      <p>Ils indiquent les parties du site qui sont en cours de construction. Ils deviendront des boutons rouges cliquables dès qu'elles seront prêtes.</p>
+
+      <h3>4. Retrouver le site</h3>
+      <p>Ajoutez cette page à vos favoris, ou sur l'écran d'accueil de votre téléphone (menu du navigateur, puis « Ajouter à l'écran d'accueil »).</p>
+    </section>
+
+    <section class="texte" id="nouveautes">
+      <h2>Nouveautés</h2>
+      <ul>
+        <li><strong>8 décembre 2026</strong> : ouverture du site et de sa page d'accueil. Le bouton « Jouer avec le MJ Claude » ouvre la Table du Conteur.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="copyright">© 2026 Uncaslemohican. Tous droits réservés.</p>
+    <p>Les Mondes d'Uncaslemohican : La Table du Conteur, la Cartographie et la Bibliothèque d'aventures.</p>
+  </footer>
+
+</div>
+</body>
+</html>
