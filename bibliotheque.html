@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bibliothèque d'aventures · Les Mondes d'Uncaslemohican</title><script>window.__BIB_SITE = true;</script>
-<meta name="claude:search" content="Atelier d'écriture et catalogue d'aventures de jeu de rôle, en français. On range ses aventures par monde et par durée, on écrit pour chacune un scénario pour un Maître du Jeu IA et un chemin à embranchements jouable sans IA, on voit le plan des branches, on vérifie et on teste l'aventure, puis on l'exporte vers La Table du Conteur. Une sorte de livre dont vous êtes le héros à fabriquer soi-même.">
+<meta name="claude:search" content="Atelier d'écriture et catalogue d'aventures de jeu de rôle, en français. On range ses aventures par monde et par durée, on écrit pour chacune un scénario pour un Maître du Jeu IA et un chemin à embranchements jouable sans IA, on voit le plan des branches, on y joint une carte dont le brouillard se lève au fil des paragraphes, on vérifie et on teste l'aventure, puis on l'exporte vers La Table du Conteur. Une sorte de livre dont vous êtes le héros à fabriquer soi-même.">
 <meta name="author" content="Thierry JACQUEMET (Uncaslemohican)">
 <meta name="copyright" content="© 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,24 @@ label.f>span.h{font-size:13px;color:var(--muted);font-style:italic}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:30;max-width:90vw}
 .cr{text-align:center;font-size:13px;color:var(--muted);padding-top:8px}
 .cr a{color:inherit}
+.carto{--accent:var(--acc);--c-surface:#F7F8F4;--c-line:#C3CABF;--c-ink:#1E282B;--c-ink-soft:#56635F;--secret:#9A3B2A;--fog:#2E363B;--fog-soft:rgba(46,54,59,.42);--z-room:#E4D9C3;--z-cave:#CFC6B5;--z-out:#C9D8BC;--z-stroke:#4A4238;--forest:#7E9C6A;--forest-dark:#4F6B42;--water:#8DB3C7;--water-dark:#4D7C96;--rock:#A39B90;--snow:#F4F2EC;--village:#B5683F;--tok-hero:#2C5D63;--d-rock:#45403B;--d-rock-2:#57514A;--d-wall-pierre:#26221F;--d-wall-bois:#2E2117;--d-wall-organique:#4A1D25;--d-wall-terre:#2C251E;--d-stone:#D8D1C2;--d-stone-line:#B5AB98;--d-wood:#C9A574;--d-wood-line:#9E7A4C;--d-flesh:#E3B7AE;--d-vein:#B9776E;--d-earth:#C8B391;--d-earth-dot:#A08B69;--d-door:#9A6B3C;--d-ink:#1E1A17;--d-plate:#F3EEE4;--d-out-edge:#6F8A5B;--d-on-rock:#E6E0D6;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--c-surface)}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .carto{--c-surface:#1E2528;--c-line:#38433F;--c-ink:#E2E6DE;--c-ink-soft:#9BA8A2;--secret:#D98670;--fog:#0A0D0E;--fog-soft:rgba(5,7,8,.55);--z-room:#5A5244;--z-cave:#4C4740;--z-out:#46543E;--z-stroke:#D8CDB8;--forest:#4E6A41;--forest-dark:#88A877;--water:#3D6377;--water-dark:#8CB6CC;--rock:#6E675F;--snow:#D9D5CC;--village:#D08A5E;--tok-hero:#4E9A9F;--d-rock:#1A1816;--d-rock-2:#2A2622;--d-wall-pierre:#0E0C0B;--d-wall-bois:#120C08;--d-wall-organique:#2A0C12;--d-wall-terre:#100D0A;--d-stone:#6E675C;--d-stone-line:#585248;--d-wood:#6E5537;--d-wood-line:#574129;--d-flesh:#7A4A45;--d-vein:#A0625A;--d-earth:#6B5C45;--d-earth-dot:#574A36;--d-door:#B07A44;--d-ink:#F1ECE2;--d-plate:#1E1A17;--d-out-edge:#4F6B42;--d-on-rock:#CFC8BC}}
+:root[data-theme=dark] .carto{--c-surface:#1E2528;--c-line:#38433F;--c-ink:#E2E6DE;--c-ink-soft:#9BA8A2;--secret:#D98670;--fog:#0A0D0E;--fog-soft:rgba(5,7,8,.55);--z-room:#5A5244;--z-cave:#4C4740;--z-out:#46543E;--z-stroke:#D8CDB8;--forest:#4E6A41;--forest-dark:#88A877;--water:#3D6377;--water-dark:#8CB6CC;--rock:#6E675F;--snow:#D9D5CC;--village:#D08A5E;--tok-hero:#4E9A9F;--d-rock:#1A1816;--d-rock-2:#2A2622;--d-wall-pierre:#0E0C0B;--d-wall-bois:#120C08;--d-wall-organique:#2A0C12;--d-wall-terre:#100D0A;--d-stone:#6E675C;--d-stone-line:#585248;--d-wood:#6E5537;--d-wood-line:#574129;--d-flesh:#7A4A45;--d-vein:#A0625A;--d-earth:#6B5C45;--d-earth-dot:#574A36;--d-door:#B07A44;--d-ink:#F1ECE2;--d-plate:#1E1A17;--d-out-edge:#4F6B42;--d-on-rock:#CFC8BC}
+.cgmap{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cgmap text{font-family:var(--fu);fill:var(--c-ink)}
+.cgmap .lbl{font-weight:700;paint-order:stroke;stroke:var(--c-surface);stroke-width:4px;stroke-linejoin:round}
+.cgmap .dlbl{font-weight:700;fill:var(--d-ink);paint-order:stroke;stroke:var(--d-plate);stroke-width:4px;stroke-linejoin:round}
+.cgmap .dlbl-s{fill:var(--d-ink);font-style:italic;paint-order:stroke;stroke:var(--d-plate);stroke-width:3px}
+.cgmap .dlbl-rock{fill:var(--d-on-rock)}
+.cgmap .coord{font-size:13px;fill:var(--c-ink-soft)}
+.cgmap [data-cgz]{cursor:pointer}
+.lieux{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lieux li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.lieux li.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}
+.lieux li b{font-family:var(--fd);font-size:18px}
+.lieux li .nt{flex-basis:100%;font-size:14px;color:var(--muted)}
+.lieuline{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+.testmap{display:flex;flex-direction:column;gap:6px}
 </style>
 <div class="app" id="app">
   <div class="sitebar" id="sitebar"><span><b>Version du site</b> : sans IA et sans compte Claude. Vos aventures restent dans ce navigateur.</span><a class="btn primary" href="index.html">← Retour au site</a></div>
@@ -70,7 +88,7 @@ label.f>span.h{font-size:13px;color:var(--muted);font-style:italic}
     <div class="row" id="topbar"></div>
   </header>
   <main id="main"><div class="card"><h2>Ouverture de la bibliothèque…</h2><p class="muted">Les aventures arrivent.</p></div></main>
-  <footer class="cr" id="footer">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 1 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+  <footer class="cr" id="footer">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 2.1 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
 </div>
 <div class="toast" id="toast" hidden></div>
 
@@ -844,6 +862,17 @@ function verifier(av){
     if (stats.court) add(I,null,`Le chemin le plus court va du §1 à une fin en ${stats.court} paragraphes (c'est lui que suit le mode 20 min de la Table).`);
     if (av.duree==="30 à 45 min" && secs.length<12) add(I,null,`${secs.length} paragraphes : un peu court pour 30 à 45 min (les aventures de la Table en ont 17 à 20).`);
   }
+  if (av.carte && aChemin(av)){
+    const ids = new Set(av.carte.zones.map(z=>z.id)), lies = secs.filter(s=>s.lieu);
+    lies.forEach(s=>{ if(!ids.has(s.lieu)) add(A,s.n,"Ce paragraphe est relié à un lieu qui n'existe plus sur la carte. Choisissez un autre lieu."); });
+    const ok = lies.filter(s=>ids.has(s.lieu));
+    if (!ok.length) add(A,null,"Une carte est jointe, mais aucun paragraphe n'est relié à un lieu : le pion ne bougera pas (onglet Carte, ou « Lieu sur la carte » dans chaque paragraphe).");
+    else {
+      if (!ok.some(s=>s.n===1)) add(I,1,"Le §1 n'est relié à aucun lieu : le pion apparaîtra au premier paragraphe relié.");
+      const vus = new Set(ok.map(s=>s.lieu)), jamais = av.carte.zones.filter(z=>!vus.has(z.id)).map(z=>z.name||"sans nom");
+      if (jamais.length) add(I,null,`Lieux de la carte où le chemin ne mène jamais : ${jamais.join(", ")}. Ils resteront sous le brouillard.`);
+    }
+  }
   if (aScenario(av)){
     const s = av.scenario;
     if (!String(s.accroche).trim()) add(A,null,"Scénario : l'accroche est vide.");
@@ -860,10 +889,25 @@ const S = {
   mine:{}, table:[], dirty:new Set(), pending:0, slow:false,
   view:"catalogue", id:null, tab:"pres", raw:false, rawTxt:"",
   filtre:{q:"",monde:"",etat:"",sorte:""},
-  test:null, armed:null, ai:{busy:false,ctl:null,err:"",msg:""}, undo:{}, relecture:{}, nouv:{monde:"classique",duree:"30 à 45 min",idee:"",titre:"",sc:true,ch:true}
+  test:null, testMJ:false, carteChoix:null, carteSel:null, armed:null, ai:{busy:false,ctl:null,err:"",msg:""}, undo:{}, relecture:{}, nouv:{monde:"classique",duree:"30 à 45 min",idee:"",titre:"",sc:true,ch:true}
 };
 S.table = lireTexte(TABLE_TXT).map(a => Object.assign(a, {id:"table-"+norm(a.titre).replace(/[^a-z0-9]+/g,"-"), builtin:true, etat:"prete"}));
-const cur = () => S.mine[S.id] || S.table.find(a=>a.id===S.id) || null;
+S.site = []; S.siteEtat = "";
+const cur = () => S.mine[S.id] || S.table.find(a=>a.id===S.id) || S.site.find(a=>a.id===S.id) || null;
+// Version 2.1 : sur le site, les aventures du dossier « aventures » (liste dans aventures/liste.json) arrivent toutes seules.
+async function chargerSite(){
+  if (!SITE || location.protocol==="file:") return;
+  S.siteEtat = "charge"; render();
+  try{
+    const r = await fetch("aventures/liste.json", {cache:"no-cache"}); if (!r.ok) throw 0;
+    const l = await r.json(), fichiers = Array.isArray(l) ? l : (l.fichiers||[]);
+    const textes = await Promise.all(fichiers.map(f=>fetch("aventures/"+encodeURIComponent(f),{cache:"no-cache"}).then(x=>x.ok?x.text():"").catch(()=>"")));
+    const vus = {};
+    textes.forEach(tx=>{ if(!tx) return; try{ const o=JSON.parse(tx); (Array.isArray(o)?o:(o.aventures||[])).forEach(a=>{ const av=nettoyerAv(a); av.id="site-"+norm(av.monde+"-"+av.titre).replace(/[^a-z0-9]+/g,"-"); av.builtin=true; av.siteAv=true; av.etat="prete"; if(!vus[av.id]){ vus[av.id]=1; S.site.push(av); } }); }catch(e){} });
+    S.site.sort((a,b)=>norm(a.titre).localeCompare(norm(b.titre)));
+  }catch(e){}
+  S.siteEtat = "ok"; render();
+}
 
 /* ================= Enregistrement ================= */
 function localSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.mine)); }catch(e){ toast("Enregistrement impossible dans ce navigateur."); } }
@@ -927,6 +971,7 @@ function bookHTML(av){
       <span class="tag e-${av.etat}">${ETATS[av.etat]||""}</span>
       ${aScenario(av)?'<span class="tag">Scénario MJ Claude</span>':""}
       ${aChemin(av)?`<span class="tag">Chemin sans IA · ${av.secs.length} §</span>`:""}
+      ${av.carte?'<span class="tag">🗺 Carte</span>':""}
       ${av.builtin?"":badgeVerif(av)}
     </span></button>`;
 }
@@ -942,9 +987,10 @@ function passe(av){
 function catalogueHTML(){
   const mine = Object.values(S.mine).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).filter(passe);
   const tab = S.table.filter(passe), f=S.filtre, total=Object.keys(S.mine).length;
-  const mondesPresents = [...new Set([...Object.values(S.mine),...S.table].map(a=>a.monde))];
+  const mondesPresents = [...new Set([...Object.values(S.mine),...S.table,...S.site].map(a=>a.monde))];
+  const siteL = S.site.filter(passe);
   return `<div class="stack">
-    <div class="shelfhead"><div><h2>Le catalogue</h2><p class="muted" style="margin:4px 0 0">${total} aventure${total>1?"s":""} à vous · ${S.table.length} aventures de la Table</p></div>
+    <div class="shelfhead"><div><h2>Le catalogue</h2><p class="muted" style="margin:4px 0 0">${total} aventure${total>1?"s":""} à vous${SITE&&S.site.length?` · ${S.site.length} aventures du site`:""} · ${S.table.length} aventures de la Table</p></div>
       <div class="row"><label class="btn" for="imp">Importer</label><input type="file" id="imp" accept=".json,.txt,.md,application/json,text/plain" hidden>
       <button class="btn" data-act="exportAll" ${total?"":"disabled"}>Exporter toute la bibliothèque</button>
       <button class="btn wax" data-act="nouvelle">Nouvelle aventure</button></div></div>
@@ -957,6 +1003,8 @@ function catalogueHTML(){
     <div class="sec-title"><h3>Mes aventures</h3><span class="muted">${mine.length}</span></div>
     ${mine.length ? `<div class="shelf">${mine.map(bookHTML).join("")}</div>` : total ? `<p class="muted">Aucune de vos aventures ne correspond à ces filtres.</p>` :
       `<div class="emptyshelf"><p>Votre rayon est vide. Écrivez une première aventure${SITE ? "" : ", demandez un brouillon à Claude,"} ou partez d'une aventure de la Table : ouvrez-la puis touchez « Faire une copie pour la modifier ».</p><button class="btn wax" data-act="nouvelle">Nouvelle aventure</button></div>`}
+    ${SITE ? `<div class="sec-title"><h3>Aventures du site</h3><span class="muted">lecture seule · ${siteL.length}</span></div>
+    ${siteL.length ? `<div class="shelf">${siteL.map(bookHTML).join("")}</div>` : `<p class="muted">${S.siteEtat==="charge" ? "Chargement des aventures du site…" : S.site.length ? "Aucune aventure du site ne correspond à ces filtres." : "Aucune aventure du site pour l'instant."}</p>`}` : ""}
     <div class="sec-title"><h3>Aventures de la Table</h3><span class="muted">lecture seule · ${tab.length}</span></div>
     ${tab.length ? `<div class="shelf">${tab.map(bookHTML).join("")}</div>` : `<p class="muted">Aucune aventure de la Table ne correspond à ces filtres.</p>`}
   </div>`;
@@ -989,10 +1037,10 @@ function nouvelleHTML(){
 }
 
 /* ================= Fiche ================= */
-const TABS = [["pres","Présentation"],["scenario","Scénario MJ Claude"],["chemin","Chemin sans IA"],["plan","Plan"],["tester","Tester"],["verif","Vérifier"]];
+const TABS = [["pres","Présentation"],["scenario","Scénario MJ Claude"],["chemin","Chemin sans IA"],["plan","Plan"],["carte","Carte"],["tester","Tester"],["verif","Vérifier"]];
 function ficheHTML(av){
   const v = verifier(av), ro = !!av.builtin, dis = ro ? " disabled" : "";
-  const body = {pres:presHTML, scenario:scenarioHTML, chemin:cheminHTML, plan:planHTML, tester:testerHTML, verif:verifHTML}[S.tab] || presHTML;
+  const body = {pres:presHTML, scenario:scenarioHTML, chemin:cheminHTML, plan:planHTML, carte:carteHTML, tester:testerHTML, verif:verifHTML}[S.tab] || presHTML;
   return `<div class="stack">
     <div class="fichehead">
       <h2>${esc(av.titre||"Sans titre")}</h2>
@@ -1005,7 +1053,7 @@ function ficheHTML(av){
     </div>
     ${ro ? `<p class="note ro">Aventure livrée avec La Table du Conteur : on peut la lire, voir son plan, la tester et l'exporter. Pour la modifier, faites-en une copie dans vos aventures.</p>` : ""}
     ${S.undo[av.id] ? `<p class="note">Claude vient de modifier cette aventure. <button class="btn small" data-act="undo">Annuler la dernière aide de Claude</button></p>` : ""}
-    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==="verif"&&!ro&&v.E.length?`<span class="n err">${v.E.length}</span>`:k==="chemin"?`<span class="n">${av.secs.length}</span>`:""}</button>`).join("")}</div>
+    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==="verif"&&!ro&&v.E.length?`<span class="n err">${v.E.length}</span>`:k==="chemin"?`<span class="n">${av.secs.length}</span>`:k==="carte"&&av.carte?`<span class="n">🗺</span>`:""}</button>`).join("")}</div>
     <fieldset style="border:0;padding:0;margin:0;min-width:0"${S.tab==="pres"||S.tab==="scenario"?dis:""}>${body(av, v)}</fieldset>
   </div>`;
 }
@@ -1024,6 +1072,7 @@ function presHTML(av){
       <div class="card stack"><h3>Scénario pour le MJ Claude</h3><p class="muted" style="margin:0">${aScenario(av) ? `${(av.scenario.scenes||[]).length} scène(s), ${(av.scenario.pnjs||[]).length} PNJ, ${(av.scenario.lieux||[]).length} lieu(x).` : "Pas encore écrit."} Il s'envoie dans l'Atelier du MJ de la Table.</p><div class="row"><button class="btn" data-tab="scenario">Ouvrir le scénario</button></div></div>
       <div class="card stack"><h3>Chemin sans IA</h3><p class="muted" style="margin:0">${aChemin(av) ? `${av.secs.length} paragraphes.` : "Pas encore écrit."} Il se joue dans l'onglet Sans IA de la Table, comme les aventures toutes prêtes.</p><div class="row"><button class="btn" data-tab="chemin">Ouvrir le chemin</button>${aChemin(av)?`<button class="btn" data-tab="tester">Tester</button>`:""}</div></div>
     </div>
+    <div class="card stack"><h3>🗺 Carte</h3><p class="muted" style="margin:0">${av.carte ? `« ${esc(av.carte.name)} » : ${av.carte.zones.length} lieux, ${av.secs.filter(s=>lieuDe(av,s)).length} paragraphe(s) reliés.` : "Pas de carte. Joignez une carte de la Cartographie : dans la Table, le pion des héros avancera tout seul et le brouillard se lèvera au fil du chemin."}</p><div class="row"><button class="btn" data-tab="carte">${av.carte?"Ouvrir la carte":"Joindre une carte"}</button></div></div>
     ${av.builtin ? "" : `<p class="muted">Créée le ${new Date(av.createdAt).toLocaleDateString("fr-FR")} · modifiée le ${new Date(av.updatedAt).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})}</p>`}
   </div>`;
 }
@@ -1075,6 +1124,7 @@ function paraHTML(av, s, idx, v){
     ${p.length ? `<ul class="probs">${p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     <label class="f">Texte à lire aux joueurs<textarea ${c} data-k="txt">${esc(s.txt)}</textarea></label>
     <label class="f">Gains et pertes (facultatif)<span class="h">Ex. : objet Corde, or 10, xp 20, pv -2</span><input type="text" ${c} data-k="gains" value="${esc(s.gains)}"></label>
+    ${av.carte ? `<label class="f">🗺 Lieu sur la carte<span class="h">Là où sont les héros quand on lit ce paragraphe : le pion y va et le lieu se dévoile.</span><select ${c} data-k="lieu">${optsLieux(av, s.lieu)}</select></label>` : ""}
     <div class="suite k-${k}">${suite}</div>
   </article>`;
 }
@@ -1141,6 +1191,7 @@ function testerHTML(av){
   return `<div class="reader">
     <div class="row" style="justify-content:space-between"><span class="trace">Chemin suivi : ${[...S.test.trace,S.test.n].map(n=>"§"+n).join(" → ")}</span>
       <span class="row">${S.test.trace.length?`<button class="btn small" data-act="tBack">← Revenir</button>`:""}<button class="btn small" data-act="tRestart">Recommencer</button>${av.builtin?"":`<button class="btn small" data-goto="${s.n}">Modifier ce §</button>`}</span></div>
+    ${av.carte ? testCarteHTML(av, [...S.test.trace, S.test.n]) : ""}
     <div class="page"><div class="no">§${s.n}</div>${String(s.txt).split("\n").filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join("")||'<p class="muted">(paragraphe sans texte)</p>'}
       ${String(s.gains).trim()?`<p class="muted" style="font-family:var(--fu);font-size:15px">Gains et pertes : ${esc(s.gains)}</p>`:""}</div>
     <div class="opts">${opts}</div>
@@ -1161,10 +1212,227 @@ function verifHTML(av, v){
   </div>`;
 }
 
+
+/* ================= Carte jointe (Cartographie) ================= */
+/* Étape A : une carte de la Cartographie est importée dans la fiche et part avec « Exporter pour la Table ».
+   Étape B : chaque paragraphe du chemin peut être relié à un lieu ; le pion y va et le lieu se dévoile. */
+const CG_VB = {w:1200, h:800};
+const CG_KINDS = {lieux:{salle:["rect","--z-room"],grotte:["ellipse","--z-cave"],exterieur:["rect","--z-out"]}, region:{village:["village"],ville:["village"],foret:["forest"],montagne:["mountain"],lac:["lake"],lieu:["pin"]}};
+const CG_MATS = ["pierre","bois","organique","terre"];
+const CG_DEFS = '<defs><pattern id="cgTrees" width="34" height="30" patternUnits="userSpaceOnUse"><rect width="34" height="30" fill="var(--forest)"/><circle cx="9" cy="10" r="7" fill="var(--forest-dark)" opacity=".55"/><circle cx="25" cy="22" r="6" fill="var(--forest-dark)" opacity=".55"/></pattern><pattern id="cgWater" width="40" height="16" patternUnits="userSpaceOnUse"><rect width="40" height="16" fill="var(--water)"/><path d="M2 9 q8 -6 16 0 t16 0" fill="none" stroke="var(--water-dark)" stroke-width="1.5" opacity=".6"/></pattern><pattern id="cgHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--fog-soft)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--fog)" stroke-width="3" opacity=".35"/></pattern><pattern id="cgRock" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="var(--d-rock)"/><circle cx="12" cy="14" r="2" fill="var(--d-rock-2)"/><circle cx="41" cy="33" r="3" fill="var(--d-rock-2)"/><path d="M48 8l6 4M6 38l5-3" stroke="var(--d-rock-2)" stroke-width="1.5"/></pattern><pattern id="cgFl-pierre" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="var(--d-stone)"/><path d="M25 0V25H0" fill="none" stroke="var(--d-stone-line)" stroke-width="1.2"/></pattern><pattern id="cgFl-bois" width="60" height="16" patternUnits="userSpaceOnUse"><rect width="60" height="16" fill="var(--d-wood)"/><path d="M0 15.5H60M38 0V16" fill="none" stroke="var(--d-wood-line)" stroke-width="1.2"/></pattern><pattern id="cgFl-organique" width="70" height="60" patternUnits="userSpaceOnUse"><rect width="70" height="60" fill="var(--d-flesh)"/><path d="M-5 20C15 5 30 35 50 18S75 25 80 15M5 50C20 40 35 58 55 46" fill="none" stroke="var(--d-vein)" stroke-width="2" stroke-linecap="round"/></pattern><pattern id="cgFl-terre" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="var(--d-earth)"/><circle cx="8" cy="9" r="1.6" fill="var(--d-earth-dot)"/><circle cx="27" cy="22" r="2.2" fill="var(--d-earth-dot)"/></pattern><pattern id="cgFl-ext" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="var(--z-out)"/><circle cx="7" cy="8" r="1.5" fill="var(--forest-dark)" opacity=".5"/></pattern><pattern id="cgPaper" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="var(--c-surface)"/><path d="M50 0V50H0" fill="none" stroke="var(--c-line)" stroke-width="1" opacity=".55"/></pattern></defs>';
+const num = (v, d) => Number.isFinite(+v) ? +v : d;
+// Ne garde d'une carte de la Cartographie que ce qui sert : plan de lieux ou carte de région.
+function nettoyerCarte(m){
+  if (!m || typeof m!=="object" || !["lieux","region"].includes(m.type) || !Array.isArray(m.zones) || !m.zones.length) return null;
+  const zones = m.zones.filter(z=>z&&z.id!=null).slice(0,80).map(z=>({id:String(z.id), kind:String(z.kind||""), x:num(z.x,600), y:num(z.y,400), w:Math.max(20,num(z.w,150)), h:Math.max(20,num(z.h,100)), name:String(z.name||""), notes:String(z.notes||""), revealed:!!z.revealed}));
+  const ids = new Set(zones.map(z=>z.id));
+  const links = (Array.isArray(m.links)?m.links:[]).filter(l=>l&&ids.has(String(l.from))&&ids.has(String(l.to))).slice(0,200).map(l=>({id:String(l.id||Math.random().toString(36).slice(2,9)), from:String(l.from), to:String(l.to), kind:String(l.kind||"passage"), revealed:!!l.revealed}));
+  return {id:String(m.id||uid()), name:String(m.name||"Carte"), type:m.type, mat:CG_MATS.includes(m.mat)?m.mat:"", style:m.style==="schema"?"schema":"", scale:String(m.scale||""), notes:String(m.notes||""), zones, links, garder:!!m.garder};
+}
+const lieuDe = (av, s) => av.carte && s && s.lieu ? av.carte.zones.find(z=>z.id===s.lieu) || null : null;
+function optsLieux(av, val){
+  const zs = [...av.carte.zones].sort((a,b)=>norm(a.name).localeCompare(norm(b.name)));
+  return `<option value=""${!val?" selected":""}>— les héros restent où ils sont —</option>` + zs.map(z=>`<option value="${esc(z.id)}"${z.id===val?" selected":""}>${esc(z.name||"(lieu sans nom)")}</option>`).join("") + (val && !zs.some(z=>z.id===val) ? `<option value="${esc(val)}" selected>(lieu disparu de la carte)</option>` : "");
+}
+// Ce qui est dévoilé après avoir lu ces paragraphes, dans l'ordre (même règle que la Table).
+function etatCarte(av, chemin){
+  const m = av.carte, by = {}; av.secs.forEach(s=>by[s.n]=s);
+  const rev = new Set(m.garder ? m.zones.filter(z=>z.revealed).map(z=>z.id) : []), lrev = new Set(m.garder ? m.links.filter(l=>l.revealed).map(l=>l.id) : []);
+  let pos = null;
+  chemin.forEach(n=>{ const z = lieuDe(av, by[n]); if (!z) return;
+    if (pos && pos!==z.id) m.links.forEach(l=>{ if((l.from===pos&&l.to===z.id)||(l.to===pos&&l.from===z.id)) lrev.add(l.id); });
+    rev.add(z.id); pos = z.id; });
+  return {rev, lrev, pos};
+}
+function cgVue(m, mj){
+  if (mj) return m;
+  const vis = new Set(m.zones.filter(z=>z.revealed).map(z=>z.id));
+  return Object.assign({}, m, {zones:m.zones.filter(z=>vis.has(z.id)), links:m.links.filter(l=>vis.has(l.from)&&vis.has(l.to)&&(l.kind!=="secret"||l.revealed))});
+}
+function cgPion(z, decal){
+  if (!z) return "";
+  const x = z.x, y = z.y - z.h/2 - (decal||24);
+  return `<g pointer-events="none"><circle cx="${x}" cy="${y+2}" r="19" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="19" fill="var(--tok-hero)" stroke="var(--c-surface)" stroke-width="3"/><circle cx="${x}" cy="${y-6}" r="5" fill="#fff"/><path d="M${x-8} ${y+10} Q${x} ${y-6} ${x+8} ${y+10} Z" fill="#fff"/></g>`;
+}
+function cgZone(z, set, mj, ici, sel){
+  const k = (CG_KINDS[set]||{})[z.kind] || ["rect","--z-room"], {x,y,w,h} = z, cache = mj && !z.revealed;
+  const st = ici||sel ? "var(--accent)" : cache ? "var(--c-ink-soft)" : "var(--z-stroke)", sw = ici||sel ? 5 : 2, da = cache ? ' stroke-dasharray="8 6"' : "";
+  let g = "";
+  if (k[0]==="rect") g = `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6" fill="var(${k[1]})" stroke="${st}" stroke-width="${sw}"${da}/>`;
+  else if (k[0]==="ellipse") g = `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="var(${k[1]})" stroke="${st}" stroke-width="${sw}"${da}/>`;
+  else if (k[0]==="forest"||k[0]==="lake") g = `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${h/2}" fill="url(#${k[0]==="forest"?"cgTrees":"cgWater"})" stroke="${ici||sel?st:k[0]==="forest"?"var(--forest-dark)":"var(--water-dark)"}" stroke-width="${sw}"${da}/>`;
+  else if (k[0]==="mountain") g = `<polygon points="${x-w/2},${y+h/2} ${x-w*.1},${y-h/2} ${x+w*.12},${y-h*.05} ${x+w*.25},${y-h*.3} ${x+w/2},${y+h/2}" fill="var(--rock)" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"${da}/><polygon points="${x-w*.1},${y-h/2} ${x-w*.2},${y-h*.22} ${x-w*.03},${y-h*.28} ${x+w*.05},${y-h*.2}" fill="var(--snow)"/>`;
+  else if (k[0]==="village"){ const r=w/2; g = `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--c-surface)" stroke="${ici||sel?st:"var(--village)"}" stroke-width="${sw+1}"${da}/><path d="M${x-r*.45} ${y+r*.35} V${y-r*.05} L${x} ${y-r*.5} L${x+r*.45} ${y-r*.05} V${y+r*.35} Z" fill="var(--village)"/>`; }
+  else g = `<path d="M${x} ${y+h/2} C${x-h*.6} ${y-h*.05} ${x-h*.35} ${y-h/2} ${x} ${y-h/2} C${x+h*.35} ${y-h/2} ${x+h*.6} ${y-h*.05} ${x} ${y+h/2} Z" fill="var(--secret)" stroke="${st}" stroke-width="${ici||sel?3:1.5}"${da}/>`;
+  const dedans = k[0]==="rect"||k[0]==="ellipse", ly = dedans ? y+6 : y+h/2+20;
+  return `<g data-cgz="${esc(z.id)}"${cache?' opacity=".6"':""}>${g}${z.name?`<text class="lbl" x="${x}" y="${ly}" text-anchor="middle" font-size="${dedans?19:18}">${esc(z.name)}</text>`:""}</g>`;
+}
+function cgLien(l, zs, set, mj){
+  const a = zs.find(z=>z.id===l.from), b = zs.find(z=>z.id===l.to); if (!a||!b) return "";
+  let st="var(--z-stroke)", w=4, da="";
+  if (set==="lieux"){ if(l.kind==="secret"){ st="var(--secret)"; da=' stroke-dasharray="4 8"'; } if(l.kind==="porte") w=5; }
+  else { if(l.kind==="route"){ st="var(--village)"; w=5; } if(l.kind==="sentier"){ st="var(--village)"; w=3; da=' stroke-dasharray="10 8"'; } if(l.kind==="riviere"){ st="var(--water-dark)"; w=7; } }
+  const flou = mj && (!a.revealed||!b.revealed||(l.kind==="secret"&&!l.revealed));
+  const p = l.kind==="riviere" ? `<path d="M${a.x} ${a.y} Q${(a.x+b.x)/2+(b.y-a.y)*.15} ${(a.y+b.y)/2-(b.x-a.x)*.15} ${b.x} ${b.y}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round"${da}/>` : `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${st}" stroke-width="${w}" stroke-linecap="round"${da}/>`;
+  return `<g${flou?' opacity=".45"':""}>${p}</g>`;
+}
+function cgCorridor(a, b){
+  const dx=b.x-a.x, dy=b.y-a.y, f=v=>+v.toFixed(1); let pts;
+  if (Math.abs(dy)<24){ const yy=(a.y+b.y)/2; pts=[[a.x,yy],[b.x,yy]]; }
+  else if (Math.abs(dx)<24){ const xx=(a.x+b.x)/2; pts=[[xx,a.y],[xx,b.y]]; }
+  else if (Math.abs(dx)>=Math.abs(dy)){ const mx=(a.x+b.x)/2; pts=[[a.x,a.y],[mx,a.y],[mx,b.y],[b.x,b.y]]; }
+  else { const my=(a.y+b.y)/2; pts=[[a.x,a.y],[a.x,my],[b.x,my],[b.x,b.y]]; }
+  return "M" + pts.map(p=>f(p[0])+" "+f(p[1])).join(" L");
+}
+function cgCave(z){
+  let h=2166136261; for (const ch of String(z.id)){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  const rnd=()=>{ h^=h<<13; h^=h>>>17; h^=h<<5; return ((h>>>0)%10000)/10000; };
+  const n=16, pts=[]; for (let i=0;i<n;i++){ const a=i/n*Math.PI*2, k=0.84+rnd()*0.22; pts.push([z.x+Math.cos(a)*z.w/2*k, z.y+Math.sin(a)*z.h/2*k]); }
+  const f=v=>v.toFixed(1); let d=`M${f((pts[n-1][0]+pts[0][0])/2)} ${f((pts[n-1][1]+pts[0][1])/2)} `;
+  for (let i=0;i<n;i++){ const p=pts[i], q=pts[(i+1)%n]; d+=`Q${f(p[0])} ${f(p[1])} ${f((p[0]+q[0])/2)} ${f((p[1]+q[1])/2)} `; }
+  return d+"Z";
+}
+function cgRoom(z, at){ return z.kind==="grotte" ? `<path d="${cgCave(z)}" ${at}/>` : `<rect x="${z.x-z.w/2}" y="${z.y-z.h/2}" width="${z.w}" height="${z.h}" rx="${z.kind==="exterieur"?18:3}" ${at}/>`; }
+function cgDonjon(m, mj, posId, selId){
+  const mat = CG_MATS.includes(m.mat)?m.mat:"pierre", zs=m.zones, by=Object.fromEntries(zs.map(z=>[z.id,z]));
+  const W=`var(--d-wall-${mat})`, FL=`url(#cgFl-${mat})`;
+  let ombre="", murs="", sols="", brume="", salles="";
+  m.links.filter(l=>by[l.from]&&by[l.to]).forEach(l=>{
+    const d=cgCorridor(by[l.from],by[l.to]), fw=l.kind==="secret"?18:30, cache=mj&&(!by[l.from].revealed||!by[l.to].revealed||(l.kind==="secret"&&!l.revealed)), op=cache?' opacity=".45"':"";
+    ombre+=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="${fw+22}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    murs+=`<path d="${d}" fill="none" stroke="${W}" stroke-width="${fw+11}" stroke-linejoin="round" stroke-linecap="round"${op}/>`;
+    sols+=`<path d="${d}" fill="none" stroke="${FL}" stroke-width="${fw}" stroke-linejoin="round" stroke-linecap="round"${l.kind==="secret"?' stroke-dasharray="16 9"':""}${op}/>`;
+    if (cache) brume+=`<path d="${d}" fill="none" stroke="url(#cgHatch)" stroke-width="${fw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  zs.forEach(z=>{
+    const cache=mj&&!z.revealed, op=cache?' opacity=".45"':"", ext=z.kind==="exterieur", ici=z.id===posId||z.id===selId;
+    if (!ext) ombre+=cgRoom(z,'fill="#000" fill-opacity=".28" stroke="#000" stroke-opacity=".28" stroke-width="22" stroke-linejoin="round"');
+    murs+=cgRoom(z,`fill="${ext?"var(--d-out-edge)":W}" stroke="${ext?"var(--d-out-edge)":W}" stroke-width="${ext?4:11}" stroke-linejoin="round"${op}`);
+    sols+=cgRoom(z,`fill="${ext?"url(#cgFl-ext)":FL}"${op}`);
+    if (cache) brume+=cgRoom(z,'fill="url(#cgHatch)"');
+    const mots=String(z.name||"").split(/\s+/).filter(Boolean), lignes=[]; let c="";
+    mots.forEach(w=>{ if(!c) c=w; else if((c+" "+w).length<=Math.max(8,Math.floor(z.w/10.5))) c+=" "+w; else { lignes.push(c); c=w; } }); if(c) lignes.push(c);
+    const y0=z.y-(lignes.length-1)*10+6;
+    salles+=`<g data-cgz="${esc(z.id)}">${cgRoom(z,'fill="transparent"')}${ici?cgRoom(z,'fill="none" stroke="var(--accent)" stroke-width="6"'):""}<text class="dlbl" text-anchor="middle" font-size="18">${lignes.slice(0,3).map((t,i)=>`<tspan x="${z.x}" y="${y0+i*20}">${esc(t)}</tspan>`).join("")}</text>${cache?`<text class="dlbl-s" x="${z.x}" y="${y0+Math.min(3,lignes.length)*20}" text-anchor="middle" font-size="13">sous le brouillard</text>`:""}</g>`;
+  });
+  const vide = !zs.length ? '<text x="600" y="400" text-anchor="middle" font-size="26" class="dlbl-rock">Rien n\'est encore dévoilé.</text>' : "";
+  return `<rect x="0" y="0" width="${CG_VB.w}" height="${CG_VB.h}" fill="url(#cgRock)"/><g pointer-events="none">${ombre}</g><g>${murs}</g><g>${sols}</g><g pointer-events="none">${brume}</g>${salles}${vide}${cgPion(by[posId],30)}`;
+}
+// o : {mj (tout voir, hachuré là où c'est caché), pos (lieu du pion), sel (lieu choisi), recadrer (vue joueurs serrée)}
+function carteSVG(m0, o){
+  o = o || {};
+  const m = cgVue(m0, o.mj); let corps;
+  if (m.type==="lieux" && m.style!=="schema") corps = cgDonjon(m, o.mj, o.pos, o.sel);
+  else {
+    const zs = m.zones;
+    corps = `<rect x="0" y="0" width="${CG_VB.w}" height="${CG_VB.h}" fill="url(#cgPaper)"/>` + m.links.map(l=>cgLien(l,zs,m.type,o.mj)).join("") + zs.map(z=>cgZone(z,m.type,o.mj,z.id===o.pos,z.id===o.sel)).join("");
+    if (m.type==="region" && m.scale) corps += `<text x="1180" y="780" text-anchor="end" class="coord">${esc(m.scale)}</text>`;
+    if (!zs.length) corps += `<text x="600" y="400" text-anchor="middle" font-size="26" style="fill:var(--c-ink-soft)">Rien n'est encore dévoilé.</text>`;
+    corps += cgPion(zs.find(z=>z.id===o.pos), m.type==="region"?26:22);
+  }
+  let vb = `0 0 ${CG_VB.w} ${CG_VB.h}`;
+  const vz = m.zones;
+  if (o.recadrer && !o.mj && vz.length){
+    const x0=Math.min(...vz.map(z=>z.x-z.w/2))-60, x1=Math.max(...vz.map(z=>z.x+z.w/2))+60, y0=Math.min(...vz.map(z=>z.y-z.h/2))-70, y1=Math.max(...vz.map(z=>z.y+z.h/2))+50;
+    const w=Math.min(CG_VB.w,Math.max(x1-x0,560)), hh=Math.min(CG_VB.h,Math.max(y1-y0,w*.6)), cl=(v,mx)=>Math.max(0,Math.min(mx,v));
+    vb = `${Math.round(cl((x0+x1)/2-w/2,CG_VB.w-w))} ${Math.round(cl((y0+y1)/2-hh/2,CG_VB.h-hh))} ${Math.round(w)} ${Math.round(hh)}`;
+  }
+  return `<svg class="cgmap" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(m0.name||"Carte")}">${CG_DEFS}${corps}</svg>`;
+}
+const TYPES_CARTE = {lieux:"Plan de lieux", region:"Carte de région"};
+function carteHTML(av){
+  const ro = av.builtin, m = av.carte;
+  const choix = S.carteChoix && S.carteChoix.id===av.id ? S.carteChoix.list : null;
+  const imp = (lab, cls) => `<label class="btn ${cls||""}" for="carteFile" style="cursor:pointer">${lab}</label><input type="file" id="carteFile" accept=".json,application/json" hidden>`;
+  if (ro) return `<div class="card stack"><h3>Carte</h3>${m ? `<p class="muted" style="margin:0">🗺 « ${esc(m.name)} » · ${m.zones.length} lieux.</p><div class="carto">${carteSVG(m, {mj:true})}</div>` : ""}<p style="margin:0">Pour ${m ? "modifier cette carte ou ses liens" : "joindre une carte de la Cartographie à cette aventure"}, faites-en d'abord une copie dans vos aventures (bouton « Faire une copie pour la modifier »).</p></div>`;
+  let h = `<div class="stack">`;
+  if (choix) h += `<div class="card stack"><h3>Quelle carte joindre ?</h3><p class="muted" style="margin:0">Ce fichier contient ${choix.length} cartes. Touchez celle qui va avec cette aventure.</p><div class="row">${choix.map((c,i)=>`<button class="btn" data-cchoix="${i}">${esc(c.name)} <span class="muted">· ${TYPES_CARTE[c.type]} · ${c.zones.length} lieux</span></button>`).join("")}<button class="btn small" data-act="carteChoixNon">Annuler</button></div></div>`;
+  if (!m){
+    h += `<div class="card stack"><h3>Joindre une carte de la Cartographie</h3>
+      <p style="margin:0">Une carte jointe part avec l'aventure dans la Table. Pendant la partie sans IA, la carte s'affiche sous le brouillard, le pion des héros avance tout seul de lieu en lieu et chaque lieu se dévoile quand les héros y entrent.</p>
+      <ol style="margin:0;padding-left:1.2em;display:grid;gap:4px"><li>Dans la <b>Cartographie</b>, dessinez la carte (ou faites-la préparer par Claude), puis touchez <b>« Exporter toutes les cartes »</b>.</li><li>Ici, touchez <b>« Importer une carte de la Cartographie »</b> et choisissez ce fichier. S'il contient plusieurs cartes, vous choisissez la bonne.</li><li>Reliez chaque paragraphe du chemin à un lieu (ci-dessous, ou dans l'onglet Chemin sans IA).</li></ol>
+      <p class="muted" style="margin:0">Plans de lieux (donjon, crypte, auberge…) et cartes de région. Les plateaux de combat ne peuvent pas être joints : ils n'ont pas de lieux.</p>
+      <div class="row">${imp("Importer une carte de la Cartographie","primary")}</div></div></div>`;
+    return h;
+  }
+  const lies = av.secs.filter(s=>lieuDe(av,s)), parZone = {};
+  lies.forEach(s=>(parZone[s.lieu]=parZone[s.lieu]||[]).push(s.n));
+  const sel = m.zones.some(z=>z.id===S.carteSel) ? S.carteSel : null;
+  h += `<div class="card stack">
+    <div class="row" style="justify-content:space-between"><div><h3>🗺 ${esc(m.name)}</h3><span class="muted">${TYPES_CARTE[m.type]} · ${m.zones.length} lieux · ${lies.length} paragraphe(s) sur ${av.secs.length} reliés à un lieu</span></div>
+      <div class="row">${imp("Remplacer la carte")}<button class="btn danger ${S.armed==="carte"?"armed":""}" data-act="carteRetirer">${S.armed==="carte"?"Confirmer : retirer la carte":"Retirer la carte"}</button></div></div>
+    <div class="carto">${carteSVG(m, {mj:true, sel})}</div>
+    <p class="muted" style="margin:0;font-size:14px">Vue de l'auteur : tout est visible ; les lieux hachurés seront cachés aux joueurs au départ. Touchez un lieu pour voir les paragraphes qui y mènent.</p>
+    <label class="row" style="gap:8px"><input type="checkbox" data-cf="garder" ${m.garder?"checked":""}> Au départ, montrer aux joueurs les lieux déjà dévoilés dans la Cartographie (sinon, tout commence sous le brouillard).</label>
+  </div>
+  <div class="card stack"><h3>Relier les paragraphes aux lieux</h3>
+    <p style="margin:0">Pour chaque paragraphe, choisissez où sont les héros (« 🗺 Lieu sur la carte », dans l'onglet <b>Chemin sans IA</b>). Un paragraphe sans lieu ne déplace pas le pion : les héros restent où ils sont.</p>
+    <div class="row"><button class="btn" data-tab="chemin">Ouvrir le chemin</button>${aChemin(av)?`<button class="btn" data-tab="tester">Tester avec la carte</button>`:""}</div>
+  </div>
+  ${aChemin(av) ? aiBox("Claude relie les paragraphes aux lieux", "Claude lit le chemin et la carte, et choisit le lieu de chaque paragraphe. Les liens actuels seront remplacés (vous pourrez annuler).", "carteClaude", "Relier avec Claude") : ""}
+  <div class="stack"><h3 style="font-size:24px">Les lieux</h3><ul class="lieux">${[...m.zones].sort((a,b)=>(parZone[b.id]?1:0)-(parZone[a.id]?1:0)||norm(a.name).localeCompare(norm(b.name))).map(z=>`<li class="${z.id===sel?"on":""}"><b>${esc(z.name||"(sans nom)")}</b>${z.revealed&&m.garder?'<span class="tag">visible au départ</span>':""}<span class="row" style="gap:4px">${(parZone[z.id]||[]).sort((a,b)=>a-b).map(n=>`<button class="btn small" data-goto="${n}">§${n}</button>`).join("") || '<span class="muted">aucun paragraphe</span>'}</span>${z.notes?`<span class="nt">Note du MJ : ${esc(z.notes)}</span>`:""}</li>`).join("")}</ul></div>`;
+  return h + `</div>`;
+}
+function testCarteHTML(av, chemin){
+  const e = etatCarte(av, chemin), m = clone(av.carte);
+  m.zones.forEach(z=>z.revealed=e.rev.has(z.id)); m.links.forEach(l=>l.revealed=e.lrev.has(l.id));
+  const ici = m.zones.find(z=>z.id===e.pos);
+  return `<div class="testmap"><div class="carto">${carteSVG(m, {mj:!!S.testMJ, pos:e.pos, recadrer:true})}</div>
+    <div class="lieuline"><span>${ici?`Les héros sont à : <b style="color:var(--ink)">${esc(ici.name)}</b>`:"Le pion n'est pas encore placé (aucun lieu pour l'instant)."}</span><span style="flex:1"></span><button class="btn small" data-act="tMJ">${S.testMJ?"Vue des joueurs":"Vue MJ (tout voir)"}</button></div></div>`;
+}
+function joindreCarte(av, c){
+  const ancien = av.carte, parNom = {};
+  if (ancien) ancien.zones.forEach(z=>parNom[z.id]=norm(z.name));
+  let gardes = 0;
+  av.secs.forEach(s=>{ if(!s.lieu) return; const nom = parNom[s.lieu]; const z = c.zones.find(x=>x.id===s.lieu) || (nom ? c.zones.find(x=>norm(x.name)===nom) : null); s.lieu = z ? z.id : ""; if (z) gardes++; });
+  if (ancien) c.garder = ancien.garder;
+  S.undo[av.id] = clone(av); av.carte = c; S.carteChoix = null; S.carteSel = null; save(av,0);
+  toast(ancien ? `Carte remplacée${gardes?` : ${gardes} paragraphe(s) gardent leur lieu`:""}` : `Carte « ${c.name} » jointe`);
+  render();
+}
+function importerCarte(av, file){
+  const rd = new FileReader();
+  rd.onload = () => {
+    let o; try{ o = JSON.parse(String(rd.result||"")); }catch(e){ toast("Ce fichier n'est pas une sauvegarde de la Cartographie."); return; }
+    if (o && o.config && Array.isArray(o.log)){ toast("C'est une partie de la Table : ouvrez-la d'abord dans la Cartographie, puis exportez les cartes."); return; }
+    const brut = Array.isArray(o) ? o : (o && Array.isArray(o.maps) ? o.maps : (o && o.type ? [o] : []));
+    const list = brut.map(nettoyerCarte).filter(Boolean);
+    if (!list.length){ toast(brut.some(m=>m&&m.type==="combat") ? "Ce fichier ne contient que des plateaux de combat : ils ne peuvent pas être joints." : "Aucune carte trouvée dans ce fichier."); return; }
+    if (list.length===1) return joindreCarte(av, list[0]);
+    S.carteChoix = {id:av.id, list}; render();
+  };
+  rd.readAsText(file);
+}
+function relierClaude(){
+  const av = cur(); lancerAI(async signal => {
+    const zs = av.carte.zones;
+    const p = `Tu aides l'auteur d'une aventure de « La Table du Conteur » (jeu de rôle familial, en français). Une carte est jointe à l'aventure ; pendant la partie, le pion des héros se place sur le lieu relié à chaque paragraphe lu, et ce lieu se dévoile.
+Pour CHAQUE paragraphe du chemin, indique le lieu de la carte où se trouvent les héros quand on lit ce paragraphe. Mets null si le paragraphe ne se passe dans aucun lieu de la carte, ou si les héros n'ont pas bougé depuis le paragraphe précédent (le pion reste alors où il est). Ne dévoile pas trop tôt un lieu : relie un paragraphe à un lieu seulement quand les héros y sont vraiment.
+LIEUX DE LA CARTE « ${av.carte.name} » (${TYPES_CARTE[av.carte.type]}) :
+${zs.map(z=>"- "+z.name+(z.notes?" (note : "+z.notes.slice(0,140)+")":"")).join("\n")}
+PASSAGES : ${av.carte.links.map(l=>{ const a=zs.find(z=>z.id===l.from), b=zs.find(z=>z.id===l.to); return a&&b ? a.name+" – "+b.name : ""; }).filter(Boolean).join(" ; ") || "aucun"}
+CHEMIN (chaque paragraphe commence par §N) :
+${versTexte(av)}
+
+Réponds UNIQUEMENT avec un objet JSON : {"lieux":{"1":"nom exact d'un lieu de la carte, ou null", "2": null, ...}}`;
+    const r = await askJSON(p, signal), L = (r && r.lieux) || r || {};
+    const parNom = {}; zs.forEach(z=>parNom[norm(z.name)] = z.id);
+    S.undo[av.id] = clone(av); let n = 0;
+    av.secs.forEach(s=>{ const v = L[String(s.n)] ?? L["§"+s.n]; const id = v ? parNom[norm(v)] : ""; s.lieu = id || ""; if (id) n++; });
+    if (!n){ av.secs = S.undo[av.id].secs; delete S.undo[av.id]; throw {message:"aucun lieu reconnu dans la réponse"}; }
+    save(av,0); toast(`Claude a relié ${n} paragraphe(s) à un lieu`);
+  });
+}
+
 /* ================= Mode d'emploi ================= */
 function aideHTML(){
   return `<div class="stack"><div class="row" style="justify-content:space-between"><h2 style="font-size:clamp(28px,4vw,40px)">Mode d'emploi</h2><button class="btn primary" data-act="catalogue">Revenir au catalogue</button></div>
   <p class="muted" style="margin:0;max-width:70ch">La Bibliothèque d'aventures range vos aventures et vous aide à les écrire. Chaque aventure peut avoir deux faces : un <b>scénario pour le MJ Claude</b> et un <b>chemin à embranchements</b> qui se joue sans IA dans la Table.</p>
+  <details class="card" open style="border:2px solid var(--gold)"><summary><b>Nouveau (version 2.1) : envoyer une aventure à la Table, plus simplement</b></summary>
+    <p>Dans La Table du Conteur (version 102 et suivantes), il n'y a plus qu'<b>un seul bouton</b> : <b>« 📥 Importer une aventure »</b>, en haut de la Table, visible depuis tous les onglets. La Table vous emmène ensuite toute seule au bon endroit (Sans IA pour jouer le chemin, Atelier du MJ pour le scénario).</p>
+    <p><b>Sur le site</b>, plus rien à importer : les aventures du dossier « aventures » du site apparaissent toutes seules dans la Table et dans cette Bibliothèque (rayon « Aventures du site »). Pour mettre une de vos aventures sur le site : « Exporter pour la Table », puis demandez à Claude de la mettre en ligne. Tout est dans la partie 8.</p></details>
+  <details class="card" style="border:1px solid var(--line)"><summary><b>Version 2 : joindre une carte de la Cartographie</b></summary>
+    <p>Onglet <b>Carte</b> d'une aventure : importez une carte faite dans la Cartographie, puis reliez chaque paragraphe du chemin à un lieu. Dans <b>Tester</b>, la carte s'affiche sous le brouillard et le pion avance avec vous. Dans La Table du Conteur (version 101 et suivantes), la carte part avec l'aventure : pendant la partie sans IA, le pion des héros avance tout seul et chaque lieu se dévoile quand les héros y entrent. Tout est expliqué dans la partie 6.</p></details>
   ${SITE ? `<div class="siteintro">
     <b>La Bibliothèque sans IA, sans compte</b>
     <ol><li>Dans le <b>Catalogue</b>, ouvrez une des aventures de la Table, puis l'onglet <b>Tester</b> pour la parcourir comme un livre dont vous êtes le héros.</li>
@@ -1174,14 +1442,15 @@ function aideHTML(){
     <p class="muted" style="margin:0"><b>Les aides de Claude</b> (écrire un brouillon, transformer un scénario, relire) ne fonctionnent pas ici : elles sont dans la Bibliothèque ouverte dans Claude.</p>
   </div>` : ""}
   <div class="help">
-    <section><h3>1. Le catalogue</h3><p>En haut, <b>Catalogue</b> montre vos aventures puis celles livrées avec la Table (8 pour la première vague). Chaque livre indique le monde, la durée, l'état (<b>Brouillon</b>, <b>À tester</b>, <b>Prête</b>) et ce qu'il contient. Les filtres trient par monde, état ou sorte ; la recherche porte sur le titre et le résumé.</p><p>Les aventures de la Table sont en lecture seule : ouvrez-en une et touchez <b>Faire une copie pour la modifier</b>.</p></section>
+    <section><h3>1. Le catalogue</h3><p>En haut, <b>Catalogue</b> montre vos aventures${SITE ? ", puis les <b>aventures du site</b> (elles arrivent toutes seules)," : ""} puis celles livrées avec la Table (8 pour la première vague). Chaque livre indique le monde, la durée, l'état (<b>Brouillon</b>, <b>À tester</b>, <b>Prête</b>) et ce qu'il contient. Les filtres trient par monde, état ou sorte ; la recherche porte sur le titre et le résumé.</p><p>Les aventures de la Table${SITE ? " et du site" : ""} sont en lecture seule : ouvrez-en une et touchez <b>Faire une copie pour la modifier</b>.</p></section>
     <section><h3>2. Créer une aventure</h3><p>Touchez <b>Nouvelle aventure</b>, choisissez le monde et la durée, puis :</p><ul><li><b>Créer une fiche vide</b> pour tout écrire vous-même ;</li>${SITE ? "" : `<li>ou <b>Claude écrit un brouillon</b> : décrivez votre idée en quelques phrases, cochez scénario et/ou chemin, puis touchez « Écrire le brouillon » (1 à 3 minutes). Le brouillon arrive en état « Brouillon », à relire.</li>`}</ul>${SITE ? `<p>Sur le site, il n'y a pas d'IA : vous écrivez tout vous-même.</p>` : ""}</section>
     <section><h3>3. Le scénario pour le MJ Claude</h3><p>Onglet <b>Scénario MJ Claude</b> : les mêmes cases que l'Atelier du MJ (accroche, enjeu, antagoniste, indices, dénouements, imprévus), puis les scènes, PNJ, lieux et trésors, à ajouter avec les boutons « + ».</p>${SITE ? `<p>Ce scénario sert au MJ Claude, dans la Table ouverte dans Claude.</p>` : `<p>S'il y a déjà un chemin, <b>Claude crée le scénario à partir du chemin</b>.</p>`}</section>
     <section><h3>4. Le chemin sans IA</h3><p>Onglet <b>Chemin sans IA</b> : une suite de paragraphes numérotés. On commence toujours au <b>§1</b>. Pour chacun : le texte à lire, les gains (<code>objet Corde, or 10, xp 20, pv -2</code>), puis <b>une seule suite</b> :</p><ul><li><b>Des choix</b> : chaque choix mène à un paragraphe (« ➕ Nouveau paragraphe » le crée tout de suite) ;</li><li><b>Une épreuve</b> : Corps, Agilité ou Esprit, une difficulté de 10 à 14, un paragraphe si réussite et un si échec ;</li><li><b>Un combat</b> : les adversaires (<code>Gobelin x2, Troll de pont pv 9</code>), un paragraphe si victoire et, si vous voulez, un si défaite ;</li><li><b>Une fin</b> : victoire, mitigée ou défaite.</li></ul><p><b>Voir le texte</b> montre le chemin au format de la Table : on peut le copier, ou y coller une aventure puis « Appliquer le texte ». S'il y a un scénario, <b>Claude crée le chemin à partir du scénario</b>.</p></section>
     <section><h3>5. Le plan et le test</h3><p><b>Plan</b> dessine les branches, de gauche à droite à partir du §1 ; couleurs : choix (vert), épreuve (or), combat (vermillon), fins. Touchez un paragraphe pour l'ouvrir.</p><p><b>Tester</b> joue le chemin comme un livre : vous décidez vous-même des réussites et des victoires pour essayer chaque branche. « Tester d'ici », sur un paragraphe, démarre le test à cet endroit.</p></section>
-    <section><h3>6. Vérifier et faire relire</h3><p><b>Vérifier</b> repère les choix qui mènent nulle part, les paragraphes jamais atteints, les impasses, les gains mal écrits, l'absence de fin… Les problèmes sont aussi signalés en rouge sur chaque paragraphe. Touchez « §n » pour y aller.</p>${SITE ? "" : `<p><b>Claude relit l'aventure</b> : orthographe, équilibre, cohérence ; chaque correction proposée s'applique d'un clic. Après chaque aide de Claude, <b>Annuler la dernière aide de Claude</b> remet l'aventure comme avant.</p>`}</section>
-    <section><h3>7. Envoyer à la Table</h3><p><b>Exporter pour la Table</b> crée un fichier .json qui contient le scénario et le chemin. Dans La Table du Conteur (version 100 et suivantes), onglet <b>Sans IA</b> ou <b>Atelier du MJ</b>, carte « Bibliothèque d'aventures » : touchez <b>Importer une aventure</b> et choisissez ce fichier.</p><ul><li>le chemin se joue avec <b>« Jouer cette aventure »</b>, comme les aventures toutes prêtes ;</li><li>le scénario remplit l'Atelier du MJ avec <b>« Mettre le scénario dans l'Atelier »</b>.</li></ul><p>Vous avez modifié l'aventure ? Exportez-la et importez-la de nouveau : elle est mise à jour dans la Table.</p></section>
-    <section><h3>8. Enregistrer et sauvegarder</h3><p>${SITE ? "Vos aventures s'enregistrent dans ce navigateur, sur cet appareil." : "Vos aventures s'enregistrent toutes seules et se retrouvent sur le téléphone comme sur le PC (en haut : « Enregistré »)."}</p><p>Dans le catalogue : <b>Exporter toute la bibliothèque</b> crée un fichier .json ${SITE ? "dans votre dossier Téléchargements" : "à ranger dans le dossier « Bibliotheque d'aventures »"} ; <b>Importer</b> recharge une sauvegarde, une aventure exportée, ou un texte au format de la Table (.txt).</p></section>
+    <section><h3>6. La carte (Cartographie)</h3><p>Onglet <b>Carte</b> : on joint à l'aventure une carte de la Cartographie (plan de lieux ou carte de région).</p><ol><li>Dans la Cartographie, dessinez la carte (ou faites-la préparer par Claude), puis touchez <b>« Exporter toutes les cartes »</b>.</li><li>Ici, <b>« Importer une carte de la Cartographie »</b> : choisissez ce fichier ; s'il contient plusieurs cartes, touchez la bonne.</li><li>Reliez les paragraphes aux lieux : dans chaque paragraphe du <b>Chemin sans IA</b>, la case <b>« 🗺 Lieu sur la carte »</b> dit où sont les héros quand on le lit. Un paragraphe sans lieu ne déplace pas le pion.</li></ol>${SITE ? "" : `<p>Pour aller plus vite : <b>« Relier avec Claude »</b> (onglet Carte) laisse Claude choisir le lieu de chaque paragraphe ; vérifiez ensuite avec Tester, et « Annuler la dernière aide de Claude » si besoin.</p>`}<p>La carte montre tout à l'auteur ; les lieux hachurés seront cachés aux joueurs au départ. Touchez un lieu pour voir les paragraphes qui y mènent. La case <b>« montrer les lieux déjà dévoilés »</b> garde visibles, dès le début, les lieux dévoilés dans la Cartographie ; sinon tout commence sous le brouillard.</p><p>Dans <b>Tester</b>, la carte s'affiche comme la verront les joueurs : le pion va au lieu du paragraphe, le lieu et le passage emprunté se dévoilent. « Vue MJ » montre tout. <b>Remplacer la carte</b> garde les liens des lieux qui portent le même nom ; <b>Retirer la carte</b> enlève aussi les liens. <b>Vérifier</b> signale les paragraphes reliés à un lieu disparu et les lieux où le chemin ne mène jamais.</p></section>
+    <section><h3>7. Vérifier et faire relire</h3><p><b>Vérifier</b> repère les choix qui mènent nulle part, les paragraphes jamais atteints, les impasses, les gains mal écrits, l'absence de fin… Les problèmes sont aussi signalés en rouge sur chaque paragraphe. Touchez « §n » pour y aller.</p>${SITE ? "" : `<p><b>Claude relit l'aventure</b> : orthographe, équilibre, cohérence ; chaque correction proposée s'applique d'un clic. Après chaque aide de Claude, <b>Annuler la dernière aide de Claude</b> remet l'aventure comme avant.</p>`}</section>
+    <section><h3>8. Envoyer à la Table</h3><p><b>Exporter pour la Table</b> crée un fichier .json qui contient le scénario, le chemin et la carte. Puis, dans La Table du Conteur (version 102 et suivantes), touchez <b>« 📥 Importer une aventure »</b>, <b>en haut de la Table</b> (à côté de « Parties »), et choisissez ce fichier. La Table vous emmène au bon onglet :</p><ul><li>le chemin se joue avec <b>« Jouer cette aventure »</b> (onglet Sans IA), comme les aventures toutes prêtes ;</li><li>le scénario remplit l'Atelier du MJ avec <b>« Mettre le scénario dans l'Atelier »</b>.</li></ul><p><b>Mettre l'aventure sur le site</b> « Les Mondes d'Uncaslemohican » : exportez-la, puis demandez à Claude de la mettre en ligne. Elle rejoint le dossier « aventures » du site et apparaît toute seule, sans import, dans la Table et dans la Bibliothèque du site.</p><p>La <b>carte jointe</b> part dans le même fichier : dans la Table (version 101 et suivantes), quand on joue le chemin sans IA, elle s'affiche au-dessus du texte, sous le brouillard ; le pion des héros avance tout seul et chaque lieu se dévoile quand les héros y entrent.</p><p>Vous avez modifié l'aventure ? Exportez-la et importez-la de nouveau : elle est mise à jour dans la Table.</p></section>
+    <section><h3>9. Enregistrer et sauvegarder</h3><p>${SITE ? "Vos aventures s'enregistrent dans ce navigateur, sur cet appareil." : "Vos aventures s'enregistrent toutes seules et se retrouvent sur le téléphone comme sur le PC (en haut : « Enregistré »)."}</p><p>Dans le catalogue : <b>Exporter toute la bibliothèque</b> crée un fichier .json ${SITE ? "dans votre dossier Téléchargements" : "à ranger dans le dossier « Bibliotheque d'aventures »"} ; <b>Importer</b> recharge une sauvegarde, une aventure exportée, ou un texte au format de la Table (.txt).</p></section>
   </div></div>`;
 }
 
@@ -1203,7 +1472,8 @@ function nettoyerAv(o){
   av.etat = ETATS[o.etat] ? o.etat : "brouillon";
   const sc = o.scenario||{}; SC_GEN.forEach(([k])=>{ if(sc[k]!=null) av.scenario[k]=String(sc[k]); });
   Object.entries(SC).forEach(([col,def])=>{ av.scenario[col] = (Array.isArray(sc[col])?sc[col]:[]).map(it=>{ const r={}; def.fields.forEach(([k,,t,x])=>r[k]= it&&it[k]!=null ? String(it[k]) : (t==="select"?x[0]:"")); return r; }); });
-  if (Array.isArray(o.secs)) av.secs = o.secs.filter(s=>s&&Number.isFinite(+s.n)).map(s=>Object.assign(blankSec(+s.n), {txt:String(s.txt||""), suite:SUITES[s.suite]?s.suite:"choix", choix:Array.isArray(s.choix)?s.choix.map(c=>({l:String(c.l||""),to:+c.to||0})):[], test:Object.assign(blankSec(0).test, s.test||{}), combat:Object.assign(blankSec(0).combat, s.combat||{}), gains:String(s.gains||""), fin:FINS[s.fin]?s.fin:"victoire"}));
+  av.carte = nettoyerCarte(o.carte);
+  if (Array.isArray(o.secs)) av.secs = o.secs.filter(s=>s&&Number.isFinite(+s.n)).map(s=>Object.assign(blankSec(+s.n), {lieu:av.carte&&s.lieu?String(s.lieu):"", txt:String(s.txt||""), suite:SUITES[s.suite]?s.suite:"choix", choix:Array.isArray(s.choix)?s.choix.map(c=>({l:String(c.l||""),to:+c.to||0})):[], test:Object.assign(blankSec(0).test, s.test||{}), combat:Object.assign(blankSec(0).combat, s.combat||{}), gains:String(s.gains||""), fin:FINS[s.fin]?s.fin:"victoire"}));
   return av;
 }
 function importer(file){
@@ -1337,8 +1607,11 @@ function appliquer(i){
 
 /* ================= Événements ================= */
 document.addEventListener("click", e => {
+  const zc = e.target.closest("[data-cgz]");
+  if (zc && S.view==="fiche" && S.tab==="carte"){ S.carteSel = S.carteSel===zc.dataset.cgz ? null : zc.dataset.cgz; return rerenderKeepScroll(); }
   const b = e.target.closest("button,[data-goto],[data-open]"); if (!b) return;
   const av = cur(), d = b.dataset;
+  if (d.cchoix!=null && av && S.carteChoix) return joindreCarte(av, S.carteChoix.list[+d.cchoix]);
   if (b.id==="home") return go("catalogue");
   if (d.open){ S.tab="pres"; S.raw=false; S.test=null; return go("fiche", d.open); }
   if (d.tab){ S.tab=d.tab; S.raw=false; S.armed=null; render(); if(d.tab!=="tester") window.scrollTo(0, Math.min(window.scrollY, 200)); return; }
@@ -1377,6 +1650,10 @@ document.addEventListener("click", e => {
     case "tBack": S.test.n=S.test.trace.pop(); return render();
     case "tRestart": S.test=null; return render();
     case "setPrete": av.etat="prete"; save(av); return rerenderKeepScroll();
+    case "carteChoixNon": S.carteChoix=null; return rerenderKeepScroll();
+    case "carteRetirer": if (S.armed!=="carte"){ S.armed="carte"; return rerenderKeepScroll(); } S.undo[av.id]=clone(av); av.carte=null; av.secs.forEach(s=>s.lieu=""); S.armed=null; save(av,0); rerenderKeepScroll(); toast("Carte retirée de l'aventure"); return;
+    case "carteClaude": return relierClaude();
+    case "tMJ": S.testMJ=!S.testMJ; return rerenderKeepScroll();
   }
 });
 document.addEventListener("input", e => {
@@ -1399,6 +1676,8 @@ document.addEventListener("change", e => {
   if (d.n && t.tagName==="SELECT"){ S.nouv[d.n]=t.value; return; }
   if (!av || av.builtin) return;
   if (t.id==="etat"){ av.etat=t.value; save(av); return; }
+  if (t.id==="carteFile"){ const f=t.files&&t.files[0]; t.value=""; if(f) importerCarte(av, f); return; }
+  if (d.cf==="garder" && av.carte){ av.carte.garder=t.checked; save(av); return rerenderKeepScroll(); }
   if (d.f && t.tagName==="SELECT"){ av[d.f]=t.value; save(av); return; }
   if (d.it && t.tagName==="SELECT"){ const [col,i]=d.it.split(":"); av.scenario[col][+i][d.k]=t.value; save(av); return; }
   if (d.s!=null && d.k && t.tagName==="SELECT"){
@@ -1413,7 +1692,7 @@ document.addEventListener("change", e => {
 document.addEventListener("toggle", e => { const t=e.target; if(t.dataset && t.dataset.det){ const av=cur(); const [col,i]=t.dataset.det.split(":"); const it=av&&av.scenario[col][+i]; if(it) it._open=t.open; } }, true);
 
 /* ================= Démarrage ================= */
-function startLocal(){ S.local=true; S.mine=localLoad(); S.ready=true; render(); }
+function startLocal(){ S.local=true; S.mine=localLoad(); S.ready=true; render(); chargerSite(); }
 async function boot(){
   render();
   if (SITE || !window.claude || typeof window.claude.use!=="function"){ startLocal(); return; }

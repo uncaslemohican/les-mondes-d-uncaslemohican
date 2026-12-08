@@ -1,0 +1,536 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.250Z",
+ "aventures": [
+  {
+   "id": "av-vague2-3",
+   "titre": "Le tertre du jarl Ulfgar",
+   "monde": "nordique",
+   "duree": "30 à 45 min",
+   "resume": "Depuis que des pillards ont ouvert le tertre du vieux jarl Ulfgar, les morts marchent dans les neiges de Skelfjord. Le village vous demande de refermer la tombe.",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Skelfjord, un village de pêcheurs coincé entre la glace et la mer. La jarle Sigrun vous accueille dans la longue maison, une hache posée sur les genoux. « Des pillards ont fouillé le tertre de mon arrière-grand-père, le jarl Ulfgar. Depuis, des draugr rôdent la nuit. Rapportez son épée dans la tombe et refermez-la. » Elle vous donne des torches et une flasque d'hydromel.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Partir tout de suite vers le tertre",
+       "to": 2
+      },
+      {
+       "l": "Interroger d'abord la skalde du village",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Torches, objet Hydromel de Sigrun",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "La neige crisse sous vos bottes. Le chemin du tertre traverse une forêt de sapins noirs. Des empreintes de pas, très lourdes, s'enfoncent dans la neige et disparaissent entre les arbres.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre les empreintes",
+       "to": 4
+      },
+      {
+       "l": "Rester sur le chemin et avancer vite",
+       "to": 5
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "La vieille skalde Hilde caresse sa harpe. « Ulfgar fut enterré avec son épée, Mordgivre. Tant qu'elle est hors de la tombe, il ne peut pas dormir. Les pillards l'ont vendue à un chef de clan, Bjorn le Rouge, qui campe près du lac gelé. » Elle grave une rune de paix sur votre bouclier.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Aller au camp de Bjorn le Rouge, près du lac gelé",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Rune de paix, xp 10",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "Les empreintes mènent à une clairière. Une nuée de corbeaux s'envole d'un arbre mort en croassant, puis plonge sur vous, toutes griffes dehors.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Nuée de corbeaux pv 10",
+      "ok": 7,
+      "ko": 8
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Le chemin longe un ravin. La neige, sous vos pieds, se fissure.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 11,
+      "l": "Sauter avant que la corniche ne s'effondre",
+      "ok": 9,
+      "ko": 8
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Le camp de Bjorn le Rouge fume au bord du lac gelé. Des guerriers boivent autour d'un feu. Bjorn, un géant à la barbe rousse, tient une épée à la lame bleutée posée sur ses genoux : Mordgivre.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Défier Bjorn en duel pour l'épée",
+       "to": 10
+      },
+      {
+       "l": "Lui proposer de racheter l'épée",
+       "to": 11
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "Les corbeaux s'enfuient. Au pied de l'arbre mort, un pillard gît, la main crispée sur un sac. Dedans : des bijoux anciens… et un message griffonné. « L'épée vendue à Bjorn le Rouge, au lac gelé. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Aller au lac gelé",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 12, xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Vous roulez dans la neige et vous relevez glacés jusqu'aux os. Il vous faut de longues minutes pour retrouver votre chemin.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Reprendre la route vers le tertre",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Le tertre d'Ulfgar se dresse devant vous : une colline de terre couronnée de pierres levées. L'entrée est ouverte, et un vent glacé en sort. Sur une pierre, une inscription runique est à moitié effacée.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Déchiffrer les runes",
+      "ok": 12,
+      "ko": 13
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Bjorn éclate de rire, se lève et fait tournoyer Mordgivre. « Celui qui me bat aura l'épée ! » Ses guerriers forment un cercle en tapant sur leurs boucliers.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Berserker du clan rival pv 16",
+      "ok": 14,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Bjorn plisse les yeux. « Cette épée porte malheur, je l'entends pleurer la nuit. Rapportez-moi plutôt la tête du loup blanc qui dévore mes chèvres, et elle est à vous. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Accepter et chasser le loup blanc",
+       "to": 16
+      },
+      {
+       "l": "Refuser et le défier en duel",
+       "to": 10
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Vous lisez : « Ici dort Ulfgar. Qui lui rend son épée sera son ami. Qui entre les mains vides réveillera sa garde. » L'épée n'est pas dans le tertre : il faut la trouver avant d'entrer.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Chercher l'épée au lac gelé",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Vous entrez sans comprendre l'avertissement. Dans le noir, des silhouettes se lèvent de leurs couches de pierre : la garde du jarl, réveillée.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Draugr pv 14, Draugr pv 10",
+      "ok": 17,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Bjorn tombe à genoux dans la neige, essoufflé, et vous tend Mordgivre en riant. « Bien combattu ! Ulfgar serait fier de vous. » Ses guerriers vous offrent un bouclier.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter l'épée au tertre",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Mordgivre, objet Bouclier de Bjorn, xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Les coups pleuvent et vous tombez dans la neige. Quand vous rouvrez les yeux, vous êtes dans la longue maison de Skelfjord. Sigrun secoue la tête : les morts rôderont encore cet hiver.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 16,
+     "txt": "Le loup blanc vous attend sur la glace du lac, énorme, les crocs découverts.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Loup des neiges pv 12",
+      "ok": 19,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Les draugr retombent en poussière. Mais dans la tombe vide, une voix gronde : « Mon épée… » Vous fuyez le tertre, vivants, sans avoir pu apaiser le jarl. Il faut maintenant trouver Mordgivre.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Chercher l'épée au lac gelé",
+       "to": 6
+      },
+      {
+       "l": "Sceller l'entrée du tertre avec de grosses pierres et rentrer au village",
+       "to": 21
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Au fond du tertre, le jarl Ulfgar est assis sur son trône de pierre, la peau couverte de givre, les yeux brillants de bleu. Vous posez Mordgivre sur ses genoux. Ses mains se referment sur la poignée… et il sourit.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Lui souhaiter un bon repos, à la manière du Nord",
+       "to": 20
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 19,
+     "txt": "Le loup s'effondre. Bjorn tient parole et vous tend Mordgivre. « Qu'Ulfgar dorme en paix, et mes chèvres aussi. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter l'épée au tertre",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Mordgivre, xp 25",
+     "fin": "victoire"
+    },
+    {
+     "n": 20,
+     "txt": "« Que les Valkyries vous gardent », murmure le jarl. Il ferme les yeux, et le givre fond sur son visage. Les draugr ne rôderont plus. À Skelfjord, Sigrun fait chanter votre histoire par Hilde, et chaque guerrier lève sa corne à votre nom. Dans le tertre, sur l'autel, Ulfgar a laissé pour vous un bracelet d'argent gravé de runes.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 40, xp 60, objet Bracelet runique d'Ulfgar",
+     "fin": "victoire"
+    },
+    {
+     "n": 21,
+     "txt": "Vous roulez des pierres devant l'entrée jusqu'à la nuit. Les draugr ne sortiront plus… pour cet hiver. Sigrun vous remercie, mais elle sait que le jarl, privé de son épée, finira par briser les pierres. « Il faudra y retourner un jour », dit-elle en regardant les montagnes.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 15, xp 30",
+     "fin": "mitigee"
+    }
+   ],
+   "createdAt": 1796758818244,
+   "updatedAt": 1796758818244
+  }
+ ],
+ "textes": [
+  "### nordique | Le tertre du jarl Ulfgar | 30 à 45 min | Depuis que des pillards ont ouvert le tertre du vieux jarl Ulfgar, les morts marchent dans les neiges de Skelfjord. Le village vous demande de refermer la tombe.\n§1\nSkelfjord, un village de pêcheurs coincé entre la glace et la mer. La jarle Sigrun vous accueille dans la longue maison, une hache posée sur les genoux. « Des pillards ont fouillé le tertre de mon arrière-grand-père, le jarl Ulfgar. Depuis, des draugr rôdent la nuit. Rapportez son épée dans la tombe et refermez-la. » Elle vous donne des torches et une flasque d'hydromel.\n+ objet Torches, objet Hydromel de Sigrun\n> Partir tout de suite vers le tertre => 2\n> Interroger d'abord la skalde du village => 3\n§2\nLa neige crisse sous vos bottes. Le chemin du tertre traverse une forêt de sapins noirs. Des empreintes de pas, très lourdes, s'enfoncent dans la neige et disparaissent entre les arbres.\n> Suivre les empreintes => 4\n> Rester sur le chemin et avancer vite => 5\n§3\nLa vieille skalde Hilde caresse sa harpe. « Ulfgar fut enterré avec son épée, Mordgivre. Tant qu'elle est hors de la tombe, il ne peut pas dormir. Les pillards l'ont vendue à un chef de clan, Bjorn le Rouge, qui campe près du lac gelé. » Elle grave une rune de paix sur votre bouclier.\n+ objet Rune de paix, xp 10\n> Aller au camp de Bjorn le Rouge, près du lac gelé => 6\n§4\nLes empreintes mènent à une clairière. Une nuée de corbeaux s'envole d'un arbre mort en croassant, puis plonge sur vous, toutes griffes dehors.\n! Nuée de corbeaux pv 10 => 7 / 8\n§5\nLe chemin longe un ravin. La neige, sous vos pieds, se fissure.\n? agilite 11 | Sauter avant que la corniche ne s'effondre => 9 / 8\n§6\nLe camp de Bjorn le Rouge fume au bord du lac gelé. Des guerriers boivent autour d'un feu. Bjorn, un géant à la barbe rousse, tient une épée à la lame bleutée posée sur ses genoux : Mordgivre.\n> Défier Bjorn en duel pour l'épée => 10\n> Lui proposer de racheter l'épée => 11\n§7\nLes corbeaux s'enfuient. Au pied de l'arbre mort, un pillard gît, la main crispée sur un sac. Dedans : des bijoux anciens… et un message griffonné. « L'épée vendue à Bjorn le Rouge, au lac gelé. »\n+ or 12, xp 15\n> Aller au lac gelé => 6\n§8\nVous roulez dans la neige et vous relevez glacés jusqu'aux os. Il vous faut de longues minutes pour retrouver votre chemin.\n+ pv -2\n> Reprendre la route vers le tertre => 9\n§9\nLe tertre d'Ulfgar se dresse devant vous : une colline de terre couronnée de pierres levées. L'entrée est ouverte, et un vent glacé en sort. Sur une pierre, une inscription runique est à moitié effacée.\n? esprit 12 | Déchiffrer les runes => 12 / 13\n§10\nBjorn éclate de rire, se lève et fait tournoyer Mordgivre. « Celui qui me bat aura l'épée ! » Ses guerriers forment un cercle en tapant sur leurs boucliers.\n! Berserker du clan rival pv 16 => 14 / 15\n§11\nBjorn plisse les yeux. « Cette épée porte malheur, je l'entends pleurer la nuit. Rapportez-moi plutôt la tête du loup blanc qui dévore mes chèvres, et elle est à vous. »\n> Accepter et chasser le loup blanc => 16\n> Refuser et le défier en duel => 10\n§12\nVous lisez : « Ici dort Ulfgar. Qui lui rend son épée sera son ami. Qui entre les mains vides réveillera sa garde. » L'épée n'est pas dans le tertre : il faut la trouver avant d'entrer.\n+ xp 15\n> Chercher l'épée au lac gelé => 6\n§13\nVous entrez sans comprendre l'avertissement. Dans le noir, des silhouettes se lèvent de leurs couches de pierre : la garde du jarl, réveillée.\n! Draugr pv 14, Draugr pv 10 => 17 / 15\n§14\nBjorn tombe à genoux dans la neige, essoufflé, et vous tend Mordgivre en riant. « Bien combattu ! Ulfgar serait fier de vous. » Ses guerriers vous offrent un bouclier.\n+ objet Mordgivre, objet Bouclier de Bjorn, xp 30\n> Rapporter l'épée au tertre => 18\n§15\nLes coups pleuvent et vous tombez dans la neige. Quand vous rouvrez les yeux, vous êtes dans la longue maison de Skelfjord. Sigrun secoue la tête : les morts rôderont encore cet hiver.\n= defaite\n§16\nLe loup blanc vous attend sur la glace du lac, énorme, les crocs découverts.\n! Loup des neiges pv 12 => 19 / 15\n§17\nLes draugr retombent en poussière. Mais dans la tombe vide, une voix gronde : « Mon épée… » Vous fuyez le tertre, vivants, sans avoir pu apaiser le jarl. Il faut maintenant trouver Mordgivre.\n+ xp 20\n> Chercher l'épée au lac gelé => 6\n> Sceller l'entrée du tertre avec de grosses pierres et rentrer au village => 21\n§18\nAu fond du tertre, le jarl Ulfgar est assis sur son trône de pierre, la peau couverte de givre, les yeux brillants de bleu. Vous posez Mordgivre sur ses genoux. Ses mains se referment sur la poignée… et il sourit.\n> Lui souhaiter un bon repos, à la manière du Nord => 20\n§19\nLe loup s'effondre. Bjorn tient parole et vous tend Mordgivre. « Qu'Ulfgar dorme en paix, et mes chèvres aussi. »\n+ objet Mordgivre, xp 25\n> Rapporter l'épée au tertre => 18\n§20\n« Que les Valkyries vous gardent », murmure le jarl. Il ferme les yeux, et le givre fond sur son visage. Les draugr ne rôderont plus. À Skelfjord, Sigrun fait chanter votre histoire par Hilde, et chaque guerrier lève sa corne à votre nom. Dans le tertre, sur l'autel, Ulfgar a laissé pour vous un bracelet d'argent gravé de runes.\n+ or 40, xp 60, objet Bracelet runique d'Ulfgar\n= victoire\n§21\nVous roulez des pierres devant l'entrée jusqu'à la nuit. Les draugr ne sortiront plus… pour cet hiver. Sigrun vous remercie, mais elle sait que le jarl, privé de son épée, finira par briser les pierres. « Il faudra y retourner un jour », dit-elle en regardant les montagnes.\n+ or 15, xp 30\n= mitigee"
+ ]
+}

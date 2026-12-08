@@ -1,0 +1,498 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.252Z",
+ "aventures": [
+  {
+   "id": "av-vague2-6",
+   "titre": "L'auberge du Dragon ivre",
+   "monde": "murim",
+   "duree": "30 à 45 min",
+   "resume": "Une tempête bloque les voyageurs à l'auberge du Dragon ivre, au col des Mille Marches. Au matin, un marchand est retrouvé empoisonné. L'assassin est encore parmi vous.",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "La neige bloque le col des Mille Marches. À l'auberge du Dragon ivre, une dizaine de voyageurs se serrent près du feu : un marchand de soie, un moine silencieux, une joueuse de luth, un vieil homme qui boit trop, deux gardes de caravane… Au matin, un cri : le marchand de soie gît sur sa table, les lèvres bleues. L'aubergiste, Grand-mère Fang, vous supplie : « Trouvez le coupable avant qu'il ne recommence ! »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Examiner le corps du marchand",
+       "to": 2
+      },
+      {
+       "l": "Fouiller les chambres pendant que tout le monde est dans la salle",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "Sur la table, une tasse de thé à moitié vide. Le marchand serre dans sa main une pièce de jade brisée. Ses ongles sont noirs.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Reconnaître le poison",
+      "ok": 4,
+      "ko": 5
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "Vous montez à l'étage sans bruit. La chambre de la joueuse de luth est fermée à clé ; celle du moine est vide, à part un bol et un chapelet.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "Forcer la serrure de la joueuse de luth sans bruit",
+      "ok": 6,
+      "ko": 7
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "C'est du poison des Cent Fleurs, une spécialité du palais des poisons. Seule une personne formée là-bas sait le doser. Et la pièce de jade porte la moitié d'un symbole : une fleur.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Interroger la joueuse de luth",
+       "to": 8
+      },
+      {
+       "l": "Interroger le vieil ivrogne",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Vous ne reconnaissez pas le poison, mais vous gardez la pièce de jade. Grand-mère Fang vous murmure : « Le vieil ivrogne a parlé avec le marchand, hier soir. Ils se disputaient. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Interroger le vieil ivrogne",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "La serrure cède. Dans la chambre, cachés sous le lit, un luth vide de cordes, des fioles de verre et l'autre moitié de la pièce de jade : une fleur entière.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Redescendre confronter la joueuse de luth",
+       "to": 10
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Fioles de poison, xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "La serrure grince. Un garde de caravane, monté derrière vous, vous attrape par l'épaule. « Qu'est-ce que vous fouinez ? Vous êtes peut-être les assassins ! »",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Garde de caravane",
+      "ok": 11,
+      "ko": 12
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "La joueuse de luth, Mei Lan, sourit doucement. « Un poison ? Quelle horreur. » Mais ses doigts tremblent sur les cordes, et elle évite votre regard.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "L'accuser franchement",
+       "to": 10
+      },
+      {
+       "l": "Aller voir le vieil ivrogne d'abord",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Le vieil ivrogne cligne des yeux, puis se redresse. Son regard devient soudain très vif. « Je ne suis pas ivre. Je suis le capitaine Bai, des gardes impériaux. Je suivais le marchand : il transportait une lettre pour l'Empereur. Quelqu'un a voulu l'empêcher de la livrer. Cherchez une femme du palais des poisons. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Confronter la joueuse de luth avec le capitaine Bai",
+       "to": 13
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Vous posez les deux moitiés de jade sur la table. Mei Lan se lève lentement. Le luth tombe, et de sa manche glissent de fines aiguilles. « Dommage. Vous étiez si sympathiques. »",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Envoyé du palais des poisons pv 14",
+      "ok": 14,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Le garde recule en se tenant le bras. « Pardon, pardon ! Je croyais… » Il vous chuchote : « La joueuse de luth est descendue cette nuit, quand tout le monde dormait. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Confronter la joueuse de luth",
+       "to": 10
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 10",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Le garde vous traîne en bas, et tout le monde vous regarde de travers. Dans l'agitation, la joueuse de luth en profite pour s'enfuir dans la neige.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "La poursuivre dehors",
+       "to": 16
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -1",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Le capitaine Bai pose sa main sur votre épaule. Mei Lan vous voit approcher tous les deux et comprend qu'elle est démasquée. Elle souffle sur la lampe : la salle plonge dans le noir.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Deviner où elle va frapper",
+      "ok": 17,
+      "ko": 10
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Mei Lan tombe à genoux, désarmée. Elle avoue tout : elle devait voler la lettre impériale. Le capitaine Bai la fait ligoter. Dans la doublure de son manteau, vous retrouvez la lettre, intacte.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Remettre la lettre au capitaine Bai",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Lettre impériale, xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Les aiguilles empoisonnées vous engourdissent les bras. Quand le poison se dissipe, Mei Lan a disparu dans la tempête avec la lettre impériale. Grand-mère Fang vous soigne en soupirant.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 16,
+     "txt": "Dehors, la tempête hurle. Les traces de Mei Lan s'effacent déjà. Au bord du sentier, un précipice.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "Avancer dans la tourmente sans perdre sa trace",
+      "ok": 19,
+      "ko": 20
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Vous vous jetez devant le capitaine Bai : l'aiguille de Mei Lan se plante dans votre manche au lieu de son cou. La lampe se rallume. Le capitaine immobilise Mei Lan d'un geste. « Vous m'avez sauvé la vie. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Fouiller Mei Lan",
+       "to": 14
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Au matin, le col est dégagé. Le capitaine Bai repart vers la capitale avec la lettre et sa prisonnière. Avant de partir, il vous remet une plaque de bronze : « Montrez-la aux gardes impériaux, n'importe où. Vous serez nos amis. » Grand-mère Fang vous offre le repas, et la meilleure jarre de vin du Dragon ivre.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 40, xp 60, objet Plaque des gardes impériaux",
+     "fin": "victoire"
+    },
+    {
+     "n": 19,
+     "txt": "Vous rattrapez Mei Lan au bord du précipice. Acculée, elle lève ses aiguilles.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Envoyé du palais des poisons pv 12",
+      "ok": 14,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 20,
+     "txt": "La tempête vous aveugle. Vous retournez à l'auberge, gelés, sans Mei Lan. Le capitaine Bai, qui s'est révélé être un garde impérial, soupire : la lettre est perdue, mais au moins, l'assassin est loin et plus personne ne mourra au Dragon ivre.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "mitigee"
+    }
+   ],
+   "createdAt": 1796758818245,
+   "updatedAt": 1796758818245
+  }
+ ],
+ "textes": [
+  "### murim | L'auberge du Dragon ivre | 30 à 45 min | Une tempête bloque les voyageurs à l'auberge du Dragon ivre, au col des Mille Marches. Au matin, un marchand est retrouvé empoisonné. L'assassin est encore parmi vous.\n§1\nLa neige bloque le col des Mille Marches. À l'auberge du Dragon ivre, une dizaine de voyageurs se serrent près du feu : un marchand de soie, un moine silencieux, une joueuse de luth, un vieil homme qui boit trop, deux gardes de caravane… Au matin, un cri : le marchand de soie gît sur sa table, les lèvres bleues. L'aubergiste, Grand-mère Fang, vous supplie : « Trouvez le coupable avant qu'il ne recommence ! »\n> Examiner le corps du marchand => 2\n> Fouiller les chambres pendant que tout le monde est dans la salle => 3\n§2\nSur la table, une tasse de thé à moitié vide. Le marchand serre dans sa main une pièce de jade brisée. Ses ongles sont noirs.\n? esprit 12 | Reconnaître le poison => 4 / 5\n§3\nVous montez à l'étage sans bruit. La chambre de la joueuse de luth est fermée à clé ; celle du moine est vide, à part un bol et un chapelet.\n? agilite 12 | Forcer la serrure de la joueuse de luth sans bruit => 6 / 7\n§4\nC'est du poison des Cent Fleurs, une spécialité du palais des poisons. Seule une personne formée là-bas sait le doser. Et la pièce de jade porte la moitié d'un symbole : une fleur.\n+ xp 15\n> Interroger la joueuse de luth => 8\n> Interroger le vieil ivrogne => 9\n§5\nVous ne reconnaissez pas le poison, mais vous gardez la pièce de jade. Grand-mère Fang vous murmure : « Le vieil ivrogne a parlé avec le marchand, hier soir. Ils se disputaient. »\n> Interroger le vieil ivrogne => 9\n§6\nLa serrure cède. Dans la chambre, cachés sous le lit, un luth vide de cordes, des fioles de verre et l'autre moitié de la pièce de jade : une fleur entière.\n+ objet Fioles de poison, xp 20\n> Redescendre confronter la joueuse de luth => 10\n§7\nLa serrure grince. Un garde de caravane, monté derrière vous, vous attrape par l'épaule. « Qu'est-ce que vous fouinez ? Vous êtes peut-être les assassins ! »\n! Garde de caravane => 11 / 12\n§8\nLa joueuse de luth, Mei Lan, sourit doucement. « Un poison ? Quelle horreur. » Mais ses doigts tremblent sur les cordes, et elle évite votre regard.\n> L'accuser franchement => 10\n> Aller voir le vieil ivrogne d'abord => 9\n§9\nLe vieil ivrogne cligne des yeux, puis se redresse. Son regard devient soudain très vif. « Je ne suis pas ivre. Je suis le capitaine Bai, des gardes impériaux. Je suivais le marchand : il transportait une lettre pour l'Empereur. Quelqu'un a voulu l'empêcher de la livrer. Cherchez une femme du palais des poisons. »\n+ xp 20\n> Confronter la joueuse de luth avec le capitaine Bai => 13\n§10\nVous posez les deux moitiés de jade sur la table. Mei Lan se lève lentement. Le luth tombe, et de sa manche glissent de fines aiguilles. « Dommage. Vous étiez si sympathiques. »\n! Envoyé du palais des poisons pv 14 => 14 / 15\n§11\nLe garde recule en se tenant le bras. « Pardon, pardon ! Je croyais… » Il vous chuchote : « La joueuse de luth est descendue cette nuit, quand tout le monde dormait. »\n+ xp 10\n> Confronter la joueuse de luth => 10\n§12\nLe garde vous traîne en bas, et tout le monde vous regarde de travers. Dans l'agitation, la joueuse de luth en profite pour s'enfuir dans la neige.\n+ pv -1\n> La poursuivre dehors => 16\n§13\nLe capitaine Bai pose sa main sur votre épaule. Mei Lan vous voit approcher tous les deux et comprend qu'elle est démasquée. Elle souffle sur la lampe : la salle plonge dans le noir.\n? esprit 13 | Deviner où elle va frapper => 17 / 10\n§14\nMei Lan tombe à genoux, désarmée. Elle avoue tout : elle devait voler la lettre impériale. Le capitaine Bai la fait ligoter. Dans la doublure de son manteau, vous retrouvez la lettre, intacte.\n+ objet Lettre impériale, xp 30\n> Remettre la lettre au capitaine Bai => 18\n§15\nLes aiguilles empoisonnées vous engourdissent les bras. Quand le poison se dissipe, Mei Lan a disparu dans la tempête avec la lettre impériale. Grand-mère Fang vous soigne en soupirant.\n= defaite\n§16\nDehors, la tempête hurle. Les traces de Mei Lan s'effacent déjà. Au bord du sentier, un précipice.\n? corps 12 | Avancer dans la tourmente sans perdre sa trace => 19 / 20\n§17\nVous vous jetez devant le capitaine Bai : l'aiguille de Mei Lan se plante dans votre manche au lieu de son cou. La lampe se rallume. Le capitaine immobilise Mei Lan d'un geste. « Vous m'avez sauvé la vie. »\n+ xp 30\n> Fouiller Mei Lan => 14\n§18\nAu matin, le col est dégagé. Le capitaine Bai repart vers la capitale avec la lettre et sa prisonnière. Avant de partir, il vous remet une plaque de bronze : « Montrez-la aux gardes impériaux, n'importe où. Vous serez nos amis. » Grand-mère Fang vous offre le repas, et la meilleure jarre de vin du Dragon ivre.\n+ or 40, xp 60, objet Plaque des gardes impériaux\n= victoire\n§19\nVous rattrapez Mei Lan au bord du précipice. Acculée, elle lève ses aiguilles.\n! Envoyé du palais des poisons pv 12 => 14 / 15\n§20\nLa tempête vous aveugle. Vous retournez à l'auberge, gelés, sans Mei Lan. Le capitaine Bai, qui s'est révélé être un garde impérial, soupire : la lettre est perdue, mais au moins, l'assassin est loin et plus personne ne mourra au Dragon ivre.\n+ xp 20\n= mitigee"
+ ]
+}

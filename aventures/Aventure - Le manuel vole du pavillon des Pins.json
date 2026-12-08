@@ -1,0 +1,557 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.252Z",
+ "aventures": [
+  {
+   "id": "av-vague2-5",
+   "titre": "Le manuel volé du pavillon des Pins",
+   "monde": "murim",
+   "duree": "30 à 45 min",
+   "resume": "Le manuel secret de la secte des Pins Verts a été volé la nuit de la cérémonie des disciples. Le maître vous donne trois jours pour le retrouver.",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Au pavillon des Pins Verts, au flanc d'une montagne couverte de brume, le vieux maître Lu Song caresse sa barbe blanche. « Cette nuit, le Manuel des Neuf Souffles a disparu de la bibliothèque. Sans lui, notre secte perdra sa technique. Je soupçonne quelqu'un de l'intérieur. Vous êtes nouveaux ici : personne ne se méfiera de vous. » Il vous remet le jeton de jade des disciples.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Examiner la bibliothèque",
+       "to": 2
+      },
+      {
+       "l": "Interroger les disciples dans la cour d'entraînement",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Jeton de jade des Pins Verts",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "La bibliothèque sent l'encre et le bois de santal. La fenêtre du fond est entrouverte, et sur le rebord, vous trouvez une trace de pas et un éclat de tuile.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Comprendre par où est passé le voleur",
+      "ok": 4,
+      "ko": 5
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "Dans la cour, les disciples s'entraînent au sabre. L'un d'eux, Wei Feng, vous provoque avec un sourire fanfaron : « Les nouveaux veulent jouer aux enquêteurs ? Battez-moi d'abord ! »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Accepter le duel amical",
+       "to": 6
+      },
+      {
+       "l": "Ignorer Wei Feng et interroger la cuisinière",
+       "to": 7
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "Le voleur est passé par les toits : un vrai voleur de toits, léger comme un chat. L'éclat de tuile vient du pavillon voisin… celui de la secte rivale des Grues Noires, qui loge ici pour la cérémonie.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre la piste sur les toits",
+       "to": 8
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Vous cherchez longtemps sans rien comprendre. Une ombre passe derrière la fenêtre, et quand vous sortez, plus personne. Seule une odeur de pivoine flotte dans l'air.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre l'odeur de pivoine dans les jardins",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Wei Feng salue, sabre en bois à la main. Le duel commence sous les yeux des disciples.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Disciple fanfaron pv 8",
+      "ok": 10,
+      "ko": 11
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "La vieille cuisinière Mama Huo touille son bouillon. « Cette nuit, j'ai vu la disciple Lin Xue sortir avec un paquet. Elle sent toujours la pivoine. Mais c'est une gentille fille… Elle paye les dettes de jeu de son frère. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Chercher Lin Xue dans les jardins",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Vous sautez de toit en toit sous la lune. Devant vous, une silhouette en noir file, un paquet sous le bras.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "La rattraper sur les tuiles",
+      "ok": 12,
+      "ko": 13
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Dans le jardin des pivoines, une jeune disciple pleure près du bassin : Lin Xue. Elle sursaute en vous voyant. « Je n'ai pas eu le choix ! Le chef des Grues Noires tient mon frère. Il m'a ordonné de voler le manuel… Je l'ai remis à son homme de main, cette nuit. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "La consoler et lui promettre de sauver son frère",
+       "to": 14
+      },
+      {
+       "l": "La ramener tout de suite au maître Lu Song",
+       "to": 15
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Wei Feng tombe sur les fesses et éclate de rire. « D'accord, vous êtes forts ! Écoutez : cette nuit, j'ai vu Lin Xue courir vers le jardin des pivoines, toute pâle. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Aller au jardin des pivoines",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Wei Feng vous désarme d'un coup sec et parade devant les disciples hilares. Vexés, vous repartez sans indice, mais Mama Huo vous fait signe depuis la cuisine.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Parler à Mama Huo",
+       "to": 7
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -1",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Vous plaquez la silhouette sur le toit. Elle se débat, et le paquet tombe : c'est un faux, rempli de feuilles blanches ! Le vrai voleur vous a joué un tour. Le prisonnier, un voleur de toits payé par les Grues Noires, avoue tout.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Aller au pavillon des Grues Noires",
+       "to": 16
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Vous glissez sur une tuile et tombez dans un bosquet de bambous. Quand vous en sortez, la silhouette a disparu. Il ne reste qu'une odeur de pivoine.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre l'odeur de pivoine dans les jardins",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Lin Xue sèche ses larmes. « Son homme de main loge au pavillon des Grues Noires. Mon frère est enfermé dans la cave. » Elle vous accompagne, déterminée.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Aller au pavillon des Grues Noires",
+       "to": 16
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Le maître Lu Song écoute Lin Xue en silence, puis vous regarde sévèrement. « Vous avez trouvé la coupable, mais pas le manuel. » Il envoie ses disciples aux Grues Noires, qui partent la nuit même, sans laisser de traces. Le manuel est perdu, et Lin Xue est chassée de la secte.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "mitigee"
+    },
+    {
+     "n": 16,
+     "txt": "Le pavillon des Grues Noires est silencieux. Dans la salle principale, un homme maigre en robe noire, le chef Hei Ying, feuillette le Manuel des Neuf Souffles. Deux gardes se tiennent à ses côtés. « Les Pins Verts envoient des enfants ? » ricane-t-il.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "L'attaquer de front",
+       "to": 17
+      },
+      {
+       "l": "Libérer d'abord le frère de Lin Xue, dans la cave",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Hei Ying se lève et fait un geste. Ses deux gardes tirent leurs sabres.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Disciple de la Secte noire x2",
+      "ok": 19,
+      "ko": 20
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Vous vous glissez dans la cave. Un garçon y est enchaîné. Un ivrogne au bâton monte la garde, à moitié endormi sur un tonneau.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Ivrogne au bâton",
+      "ok": 21,
+      "ko": 20
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 19,
+     "txt": "Les gardes à terre, Hei Ying lâche le manuel et s'enfuit par la fenêtre en jurant vengeance. Vous récupérez le Manuel des Neuf Souffles et, dans la cave, vous libérez le frère de Lin Xue.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter le manuel au maître Lu Song",
+       "to": 22
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Manuel des Neuf Souffles, xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 20,
+     "txt": "Hei Ying vous frappe d'une technique de paume qui vous coupe le souffle. Quand vous vous réveillez, au matin, les Grues Noires sont parties avec le manuel. Le maître Lu Song baisse la tête : la secte des Pins Verts devra tout recommencer.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 21,
+     "txt": "Le garde s'écroule. Vous libérez le frère de Lin Xue, qui vous souffle : « Hei Ying cache le manuel dans sa manche gauche. » Libre de ses craintes, Lin Xue vous rejoint, prête à se battre.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Disciple de la Secte noire, Disciple de la Secte noire pv 8",
+      "ok": 19,
+      "ko": 20
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 22,
+     "txt": "Le maître Lu Song serre le manuel contre son cœur. Il pardonne à Lin Xue, qui a avoué et aidé, et vous fait asseoir devant lui. « Vous avez un cœur juste. » Il vous enseigne le premier des Neuf Souffles : une respiration qui rend la force après un combat. Toute la secte s'incline devant vous.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 30, xp 70, objet Technique du Premier Souffle",
+     "fin": "victoire"
+    }
+   ],
+   "createdAt": 1796758818245,
+   "updatedAt": 1796758818245
+  }
+ ],
+ "textes": [
+  "### murim | Le manuel volé du pavillon des Pins | 30 à 45 min | Le manuel secret de la secte des Pins Verts a été volé la nuit de la cérémonie des disciples. Le maître vous donne trois jours pour le retrouver.\n§1\nAu pavillon des Pins Verts, au flanc d'une montagne couverte de brume, le vieux maître Lu Song caresse sa barbe blanche. « Cette nuit, le Manuel des Neuf Souffles a disparu de la bibliothèque. Sans lui, notre secte perdra sa technique. Je soupçonne quelqu'un de l'intérieur. Vous êtes nouveaux ici : personne ne se méfiera de vous. » Il vous remet le jeton de jade des disciples.\n+ objet Jeton de jade des Pins Verts\n> Examiner la bibliothèque => 2\n> Interroger les disciples dans la cour d'entraînement => 3\n§2\nLa bibliothèque sent l'encre et le bois de santal. La fenêtre du fond est entrouverte, et sur le rebord, vous trouvez une trace de pas et un éclat de tuile.\n? esprit 12 | Comprendre par où est passé le voleur => 4 / 5\n§3\nDans la cour, les disciples s'entraînent au sabre. L'un d'eux, Wei Feng, vous provoque avec un sourire fanfaron : « Les nouveaux veulent jouer aux enquêteurs ? Battez-moi d'abord ! »\n> Accepter le duel amical => 6\n> Ignorer Wei Feng et interroger la cuisinière => 7\n§4\nLe voleur est passé par les toits : un vrai voleur de toits, léger comme un chat. L'éclat de tuile vient du pavillon voisin… celui de la secte rivale des Grues Noires, qui loge ici pour la cérémonie.\n+ xp 15\n> Suivre la piste sur les toits => 8\n§5\nVous cherchez longtemps sans rien comprendre. Une ombre passe derrière la fenêtre, et quand vous sortez, plus personne. Seule une odeur de pivoine flotte dans l'air.\n> Suivre l'odeur de pivoine dans les jardins => 9\n§6\nWei Feng salue, sabre en bois à la main. Le duel commence sous les yeux des disciples.\n! Disciple fanfaron pv 8 => 10 / 11\n§7\nLa vieille cuisinière Mama Huo touille son bouillon. « Cette nuit, j'ai vu la disciple Lin Xue sortir avec un paquet. Elle sent toujours la pivoine. Mais c'est une gentille fille… Elle paye les dettes de jeu de son frère. »\n+ xp 15\n> Chercher Lin Xue dans les jardins => 9\n§8\nVous sautez de toit en toit sous la lune. Devant vous, une silhouette en noir file, un paquet sous le bras.\n? agilite 12 | La rattraper sur les tuiles => 12 / 13\n§9\nDans le jardin des pivoines, une jeune disciple pleure près du bassin : Lin Xue. Elle sursaute en vous voyant. « Je n'ai pas eu le choix ! Le chef des Grues Noires tient mon frère. Il m'a ordonné de voler le manuel… Je l'ai remis à son homme de main, cette nuit. »\n> La consoler et lui promettre de sauver son frère => 14\n> La ramener tout de suite au maître Lu Song => 15\n§10\nWei Feng tombe sur les fesses et éclate de rire. « D'accord, vous êtes forts ! Écoutez : cette nuit, j'ai vu Lin Xue courir vers le jardin des pivoines, toute pâle. »\n+ xp 20\n> Aller au jardin des pivoines => 9\n§11\nWei Feng vous désarme d'un coup sec et parade devant les disciples hilares. Vexés, vous repartez sans indice, mais Mama Huo vous fait signe depuis la cuisine.\n+ pv -1\n> Parler à Mama Huo => 7\n§12\nVous plaquez la silhouette sur le toit. Elle se débat, et le paquet tombe : c'est un faux, rempli de feuilles blanches ! Le vrai voleur vous a joué un tour. Le prisonnier, un voleur de toits payé par les Grues Noires, avoue tout.\n+ xp 20\n> Aller au pavillon des Grues Noires => 16\n§13\nVous glissez sur une tuile et tombez dans un bosquet de bambous. Quand vous en sortez, la silhouette a disparu. Il ne reste qu'une odeur de pivoine.\n+ pv -2\n> Suivre l'odeur de pivoine dans les jardins => 9\n§14\nLin Xue sèche ses larmes. « Son homme de main loge au pavillon des Grues Noires. Mon frère est enfermé dans la cave. » Elle vous accompagne, déterminée.\n+ xp 15\n> Aller au pavillon des Grues Noires => 16\n§15\nLe maître Lu Song écoute Lin Xue en silence, puis vous regarde sévèrement. « Vous avez trouvé la coupable, mais pas le manuel. » Il envoie ses disciples aux Grues Noires, qui partent la nuit même, sans laisser de traces. Le manuel est perdu, et Lin Xue est chassée de la secte.\n+ xp 15\n= mitigee\n§16\nLe pavillon des Grues Noires est silencieux. Dans la salle principale, un homme maigre en robe noire, le chef Hei Ying, feuillette le Manuel des Neuf Souffles. Deux gardes se tiennent à ses côtés. « Les Pins Verts envoient des enfants ? » ricane-t-il.\n> L'attaquer de front => 17\n> Libérer d'abord le frère de Lin Xue, dans la cave => 18\n§17\nHei Ying se lève et fait un geste. Ses deux gardes tirent leurs sabres.\n! Disciple de la Secte noire x2 => 19 / 20\n§18\nVous vous glissez dans la cave. Un garçon y est enchaîné. Un ivrogne au bâton monte la garde, à moitié endormi sur un tonneau.\n! Ivrogne au bâton => 21 / 20\n§19\nLes gardes à terre, Hei Ying lâche le manuel et s'enfuit par la fenêtre en jurant vengeance. Vous récupérez le Manuel des Neuf Souffles et, dans la cave, vous libérez le frère de Lin Xue.\n+ objet Manuel des Neuf Souffles, xp 30\n> Rapporter le manuel au maître Lu Song => 22\n§20\nHei Ying vous frappe d'une technique de paume qui vous coupe le souffle. Quand vous vous réveillez, au matin, les Grues Noires sont parties avec le manuel. Le maître Lu Song baisse la tête : la secte des Pins Verts devra tout recommencer.\n= defaite\n§21\nLe garde s'écroule. Vous libérez le frère de Lin Xue, qui vous souffle : « Hei Ying cache le manuel dans sa manche gauche. » Libre de ses craintes, Lin Xue vous rejoint, prête à se battre.\n+ xp 20\n! Disciple de la Secte noire, Disciple de la Secte noire pv 8 => 19 / 20\n§22\nLe maître Lu Song serre le manuel contre son cœur. Il pardonne à Lin Xue, qui a avoué et aidé, et vous fait asseoir devant lui. « Vous avez un cœur juste. » Il vous enseigne le premier des Neuf Souffles : une respiration qui rend la force après un combat. Toute la secte s'incline devant vous.\n+ or 30, xp 70, objet Technique du Premier Souffle\n= victoire"
+ ]
+}

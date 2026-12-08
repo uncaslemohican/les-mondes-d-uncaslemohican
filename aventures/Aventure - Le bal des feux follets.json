@@ -1,0 +1,545 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.252Z",
+ "aventures": [
+  {
+   "id": "av-vague2-7",
+   "titre": "Le bal des feux follets",
+   "monde": "feerique",
+   "duree": "30 à 45 min",
+   "resume": "Chaque nuit, les enfants du hameau de Clairbois dansent en dormant jusqu'à la lisière de la forêt. Les feux follets les appellent à leur bal…",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Au hameau de Clairbois, les parents ne dorment plus. Chaque nuit, leurs enfants se lèvent les yeux fermés et marchent en dansant vers la forêt, où des lumières bleues tournoient. Au matin, ils reviennent épuisés, les pieds couverts de mousse. La meunière Rose vous supplie : « Cette nuit, ma petite Pervenche n'est pas revenue. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Entrer dans la forêt dès la tombée de la nuit",
+       "to": 2
+      },
+      {
+       "l": "Rendre d'abord visite à la vieille herboriste qui vit à l'orée",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "La forêt s'ouvre devant vous, et les arbres semblent se pencher pour vous regarder. Un renard roux, assis au milieu du sentier, vous parle avec une voix de vieillard : « Le bal est par là. Mais si vous voulez revenir, ne mangez rien et ne dansez jamais. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Remercier le renard et suivre les lumières",
+       "to": 4
+      },
+      {
+       "l": "Lui demander d'où viennent les feux follets",
+       "to": 5
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "L'herboriste Mélisse vous fait entrer dans sa maison couverte de lierre. « Les feux follets servent la reine Titania la Petite. Elle s'ennuie, alors elle vole des danseurs. Elle ne rendra les enfants que contre un cadeau plus beau qu'une danse. » Elle vous donne un sachet de sel et un brin de trèfle à quatre feuilles.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Entrer dans la forêt",
+       "to": 2
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Sachet de sel, objet Trèfle à quatre feuilles, xp 10",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "Les lumières bleues vous entraînent loin du sentier. Bientôt, des racines s'agitent sous vos pieds : une ronce rampante se déroule et s'enroule autour de vos chevilles.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Ronce rampante pv 10",
+      "ok": 6,
+      "ko": 7
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Le renard se gratte l'oreille. « Les feux follets sont les lanternes de la reine Titania la Petite. Elle donne son bal dans la clairière des Champignons. Elle adore les énigmes, les chansons et les cadeaux. Déteste les mensonges. » Puis il disparaît dans un tourbillon de feuilles.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre les lumières vers la clairière",
+       "to": 4
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Vous arrachez les dernières épines. Derrière la ronce, un farfadet ricanant s'enfuit avec une de vos bourses. Au loin, une musique de violons s'élève.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Poursuivre le farfadet",
+       "to": 8
+      },
+      {
+       "l": "Laisser tomber et suivre la musique",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "La ronce vous serre et vous griffe. Vous vous libérez enfin, en lambeaux, et la musique vous guide malgré vous.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre la musique",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Le farfadet saute de branche en branche en vous tirant la langue.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "L'attraper par le bonnet",
+      "ok": 10,
+      "ko": 9
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "La clairière des Champignons ! Des champignons géants brillent comme des lampes. Des dizaines de feux follets tournoient au-dessus des enfants du hameau, qui dansent, les yeux fermés. Pervenche est parmi eux. Sur un trône de pétales, une fée minuscule bâille : la reine Titania la Petite.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "S'avancer et saluer la reine",
+       "to": 11
+      },
+      {
+       "l": "Tenter de réveiller Pervenche discrètement",
+       "to": 12
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Vous attrapez le farfadet par le bonnet. Il gigote et rend votre bourse. « Pitié ! Je vous dirai un secret : la reine ne peut refuser un défi en énigmes. Si vous gagnez, elle doit exaucer un vœu. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre la musique vers la clairière",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 5, xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "La reine vous observe, amusée. « Des grands ! Comme c'est rare. Vous voulez danser, vous aussi ? » Les feux follets tourbillonnent autour de vous, et une douce envie de danser vous chatouille les pieds.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Proposer à la reine un défi d'énigmes",
+       "to": 13
+      },
+      {
+       "l": "Lui offrir un cadeau",
+       "to": 14
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Vous vous glissez entre les danseurs. Mais au moment où vous touchez l'épaule de Pervenche, les feux follets se mettent à briller rouge. La reine se dresse, furieuse : « Voleurs de danseurs ! Gardes ! » Deux dryades sortent des arbres.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Dryade courroucée pv 10, Dryade courroucée pv 8",
+      "ok": 15,
+      "ko": 16
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "La reine bat des mains. « J'adore les énigmes ! Écoutez : je n'ai pas de bouche, mais je chante ; pas d'ailes, mais je vole ; et sans moi, aucun bal. Qui suis-je ? »",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Trouver la réponse",
+      "ok": 17,
+      "ko": 18
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Vous fouillez vos sacs. Que pourriez-vous offrir à une reine des fées ?",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Lui offrir le trèfle à quatre feuilles (si vous l'avez)",
+       "to": 19
+      },
+      {
+       "l": "Lui chanter une chanson de chez vous",
+       "to": 20
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Les dryades se figent et redeviennent des arbres. La reine boude sur son trône. « Bon, bon… Vous êtes forts. Proposez-moi quelque chose d'amusant, et je verrai. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Proposer un défi d'énigmes",
+       "to": 13
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 16,
+     "txt": "Les dryades vous enlacent de leurs branches et vous jettent hors de la forêt. Au matin, vous vous réveillez au bord du hameau. Les enfants dansent toujours, chaque nuit.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 17,
+     "txt": "« Le vent ! » répondez-vous. La reine soupire, ravie. « Gagné… Je dois exaucer un vœu. » Vous demandez le retour des enfants. Elle claque des doigts : les feux follets s'éteignent un à un, et les enfants ouvrent les yeux.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Ramener les enfants au hameau",
+       "to": 21
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Vous hésitez trop longtemps. La reine rit aux éclats. « Perdu ! Mais vous m'avez amusée. Je vous rends une seule enfant. Choisissez. » Vous prenez la main de Pervenche et repartez, le cœur lourd, en laissant les autres danser.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "mitigee"
+    },
+    {
+     "n": 19,
+     "txt": "La reine prend le trèfle dans ses petites mains, émerveillée. « Un porte-bonheur… Personne ne m'a jamais rien offert ! » Elle rougit et libère les enfants. « Revenez me voir, parfois. Pour parler. Pas pour danser. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Ramener les enfants au hameau",
+       "to": 21
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 20,
+     "txt": "Vous chantez une vieille chanson de veillée. La reine ferme les yeux, et même les feux follets ralentissent pour écouter.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 11,
+      "l": "Chanter assez bien pour l'émouvoir",
+      "ok": 19,
+      "ko": 18
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 21,
+     "txt": "À l'aube, les enfants de Clairbois courent dans les bras de leurs parents. Rose serre Pervenche à l'étouffer. Plus personne ne dansera en dormant. Sur le seuil de l'auberge, un matin, vous trouvez une petite clochette de verre : un cadeau de la reine. Quand on la fait tinter, les fées viennent écouter.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 20, xp 60, objet Clochette de la reine des fées",
+     "fin": "victoire"
+    }
+   ],
+   "createdAt": 1796758818245,
+   "updatedAt": 1796758818245
+  }
+ ],
+ "textes": [
+  "### feerique | Le bal des feux follets | 30 à 45 min | Chaque nuit, les enfants du hameau de Clairbois dansent en dormant jusqu'à la lisière de la forêt. Les feux follets les appellent à leur bal…\n§1\nAu hameau de Clairbois, les parents ne dorment plus. Chaque nuit, leurs enfants se lèvent les yeux fermés et marchent en dansant vers la forêt, où des lumières bleues tournoient. Au matin, ils reviennent épuisés, les pieds couverts de mousse. La meunière Rose vous supplie : « Cette nuit, ma petite Pervenche n'est pas revenue. »\n> Entrer dans la forêt dès la tombée de la nuit => 2\n> Rendre d'abord visite à la vieille herboriste qui vit à l'orée => 3\n§2\nLa forêt s'ouvre devant vous, et les arbres semblent se pencher pour vous regarder. Un renard roux, assis au milieu du sentier, vous parle avec une voix de vieillard : « Le bal est par là. Mais si vous voulez revenir, ne mangez rien et ne dansez jamais. »\n> Remercier le renard et suivre les lumières => 4\n> Lui demander d'où viennent les feux follets => 5\n§3\nL'herboriste Mélisse vous fait entrer dans sa maison couverte de lierre. « Les feux follets servent la reine Titania la Petite. Elle s'ennuie, alors elle vole des danseurs. Elle ne rendra les enfants que contre un cadeau plus beau qu'une danse. » Elle vous donne un sachet de sel et un brin de trèfle à quatre feuilles.\n+ objet Sachet de sel, objet Trèfle à quatre feuilles, xp 10\n> Entrer dans la forêt => 2\n§4\nLes lumières bleues vous entraînent loin du sentier. Bientôt, des racines s'agitent sous vos pieds : une ronce rampante se déroule et s'enroule autour de vos chevilles.\n! Ronce rampante pv 10 => 6 / 7\n§5\nLe renard se gratte l'oreille. « Les feux follets sont les lanternes de la reine Titania la Petite. Elle donne son bal dans la clairière des Champignons. Elle adore les énigmes, les chansons et les cadeaux. Déteste les mensonges. » Puis il disparaît dans un tourbillon de feuilles.\n+ xp 15\n> Suivre les lumières vers la clairière => 4\n§6\nVous arrachez les dernières épines. Derrière la ronce, un farfadet ricanant s'enfuit avec une de vos bourses. Au loin, une musique de violons s'élève.\n> Poursuivre le farfadet => 8\n> Laisser tomber et suivre la musique => 9\n§7\nLa ronce vous serre et vous griffe. Vous vous libérez enfin, en lambeaux, et la musique vous guide malgré vous.\n+ pv -2\n> Suivre la musique => 9\n§8\nLe farfadet saute de branche en branche en vous tirant la langue.\n? agilite 12 | L'attraper par le bonnet => 10 / 9\n§9\nLa clairière des Champignons ! Des champignons géants brillent comme des lampes. Des dizaines de feux follets tournoient au-dessus des enfants du hameau, qui dansent, les yeux fermés. Pervenche est parmi eux. Sur un trône de pétales, une fée minuscule bâille : la reine Titania la Petite.\n> S'avancer et saluer la reine => 11\n> Tenter de réveiller Pervenche discrètement => 12\n§10\nVous attrapez le farfadet par le bonnet. Il gigote et rend votre bourse. « Pitié ! Je vous dirai un secret : la reine ne peut refuser un défi en énigmes. Si vous gagnez, elle doit exaucer un vœu. »\n+ or 5, xp 15\n> Suivre la musique vers la clairière => 9\n§11\nLa reine vous observe, amusée. « Des grands ! Comme c'est rare. Vous voulez danser, vous aussi ? » Les feux follets tourbillonnent autour de vous, et une douce envie de danser vous chatouille les pieds.\n> Proposer à la reine un défi d'énigmes => 13\n> Lui offrir un cadeau => 14\n§12\nVous vous glissez entre les danseurs. Mais au moment où vous touchez l'épaule de Pervenche, les feux follets se mettent à briller rouge. La reine se dresse, furieuse : « Voleurs de danseurs ! Gardes ! » Deux dryades sortent des arbres.\n! Dryade courroucée pv 10, Dryade courroucée pv 8 => 15 / 16\n§13\nLa reine bat des mains. « J'adore les énigmes ! Écoutez : je n'ai pas de bouche, mais je chante ; pas d'ailes, mais je vole ; et sans moi, aucun bal. Qui suis-je ? »\n? esprit 12 | Trouver la réponse => 17 / 18\n§14\nVous fouillez vos sacs. Que pourriez-vous offrir à une reine des fées ?\n> Lui offrir le trèfle à quatre feuilles (si vous l'avez) => 19\n> Lui chanter une chanson de chez vous => 20\n§15\nLes dryades se figent et redeviennent des arbres. La reine boude sur son trône. « Bon, bon… Vous êtes forts. Proposez-moi quelque chose d'amusant, et je verrai. »\n+ xp 20\n> Proposer un défi d'énigmes => 13\n§16\nLes dryades vous enlacent de leurs branches et vous jettent hors de la forêt. Au matin, vous vous réveillez au bord du hameau. Les enfants dansent toujours, chaque nuit.\n= defaite\n§17\n« Le vent ! » répondez-vous. La reine soupire, ravie. « Gagné… Je dois exaucer un vœu. » Vous demandez le retour des enfants. Elle claque des doigts : les feux follets s'éteignent un à un, et les enfants ouvrent les yeux.\n+ xp 30\n> Ramener les enfants au hameau => 21\n§18\nVous hésitez trop longtemps. La reine rit aux éclats. « Perdu ! Mais vous m'avez amusée. Je vous rends une seule enfant. Choisissez. » Vous prenez la main de Pervenche et repartez, le cœur lourd, en laissant les autres danser.\n+ xp 15\n= mitigee\n§19\nLa reine prend le trèfle dans ses petites mains, émerveillée. « Un porte-bonheur… Personne ne m'a jamais rien offert ! » Elle rougit et libère les enfants. « Revenez me voir, parfois. Pour parler. Pas pour danser. »\n+ xp 30\n> Ramener les enfants au hameau => 21\n§20\nVous chantez une vieille chanson de veillée. La reine ferme les yeux, et même les feux follets ralentissent pour écouter.\n? esprit 11 | Chanter assez bien pour l'émouvoir => 19 / 18\n§21\nÀ l'aube, les enfants de Clairbois courent dans les bras de leurs parents. Rose serre Pervenche à l'étouffer. Plus personne ne dansera en dormant. Sur le seuil de l'auberge, un matin, vous trouvez une petite clochette de verre : un cadeau de la reine. Quand on la fait tinter, les fées viennent écouter.\n+ or 20, xp 60, objet Clochette de la reine des fées\n= victoire"
+ ]
+}

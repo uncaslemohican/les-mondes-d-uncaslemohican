@@ -1,0 +1,461 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.249Z",
+ "aventures": [
+  {
+   "id": "av-vague2-2",
+   "titre": "La sirène de l'anse Noire",
+   "monde": "pirates",
+   "duree": "30 à 45 min",
+   "resume": "Un chant étrange attire les pêcheurs de l'île de Corail vers l'anse Noire, et aucun n'en revient. La fille du chef du village est partie hier soir…",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Sur l'île de Corail, le chef Tamaru vous reçoit sous un toit de palmes. « Chaque soir de pleine lune, un chant monte de l'anse Noire. Les hommes marchent vers la mer comme des somnambules. Ma fille Naïa les a suivis hier pour comprendre. Elle n'est pas revenue. » Il vous offre des colliers de coquillages qui, dit-il, protègent du chant.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Partir vers l'anse Noire avant la nuit",
+       "to": 2
+      },
+      {
+       "l": "Consulter d'abord la vieille guérisseuse du village",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Colliers de coquillages",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "Le sentier longe la côte entre les cocotiers. Il se divise : un chemin de crête, au-dessus des falaises, et la plage, où la marée monte vite.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre la crête",
+       "to": 4
+      },
+      {
+       "l": "Courir sur la plage avant la marée",
+       "to": 5
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "La guérisseuse Moana broie des herbes en marmonnant. « Ce n'est pas une sirène ordinaire. Quelqu'un lui a volé sa perle de chant, et sans elle, elle devient folle de chagrin. Celui qui garde la perle commande à son chant. » Elle vous donne de la cire pour vous boucher les oreilles.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Partir vers l'anse Noire",
+       "to": 2
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Cire à oreilles, xp 10",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "Sur la crête, le vent tombe. Dans le silence, le chant commence : doux, triste, irrésistible. Vos pieds avancent tout seuls vers le bord.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Résister au chant",
+      "ok": 6,
+      "ko": 7
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Sur la plage, les vagues viennent déjà lécher vos chevilles. Dans l'écume, des pinces énormes se lèvent du sable.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Crabe géant pv 10",
+      "ok": 6,
+      "ko": 7
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Vous atteignez l'anse Noire : une baie de sable sombre fermée par des rochers. Des pêcheurs se tiennent immobiles dans l'eau jusqu'à la taille, les yeux vides. Sur un rocher, au centre, une sirène aux cheveux d'algues chante en pleurant. Sur la falaise, un homme en manteau de capitaine tient une perle qui brille.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Réveiller les pêcheurs un par un",
+       "to": 8
+      },
+      {
+       "l": "Grimper vers l'homme à la perle",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "Vous reprenez vos esprits trempés et meurtris, accrochés à un rocher. Vous avez perdu du temps, mais l'anse est droit devant.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Avancer vers l'anse Noire",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Vous secouez le premier pêcheur, puis le deuxième. Le troisième, c'est Naïa ! Elle cligne des yeux et murmure : « Le capitaine Vasco… il a volé la perle de la sirène pour qu'elle attire les bateaux sur son île… »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Ramener les pêcheurs sur la plage",
+       "to": 10
+      },
+      {
+       "l": "Monter tous ensemble vers Vasco",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Le sentier de la falaise est taillé dans la roche noire. En haut, le capitaine Vasco vous voit venir. Il lève la perle, et le chant change : la sirène tourne vers vous des yeux furieux.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Courir pour arracher la perle à Vasco",
+       "to": 11
+      },
+      {
+       "l": "Parler à la sirène pour la calmer",
+       "to": 12
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Les pêcheurs s'écroulent sur le sable, sauvés. Mais le chant reprend de plus belle, et de l'eau surgissent deux marins noyés aux ordres de Vasco, qui vous coupent la retraite.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Marin noyé x2",
+      "ok": 9,
+      "ko": 13
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Vasco tire son sabre et siffle. Deux boucaniers bondissent de derrière les rochers.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Pirate boucanier, Pirate boucanier pv 12",
+      "ok": 14,
+      "ko": 13
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Vous levez les mains vers la sirène et lui criez que vous allez lui rendre sa perle. Ses yeux hésitent.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Trouver les mots qui la touchent",
+      "ok": 15,
+      "ko": 16
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Les marins de Vasco vous ligotent sur la plage. Vasco rit, s'embarque avec la perle et met les voiles. Naïa est sauve, mais la sirène continuera de chanter pour lui, ailleurs.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 14,
+     "txt": "Vasco recule jusqu'au bord de la falaise, la perle serrée dans son poing. « Elle est à moi ! » hurle-t-il… et il glisse. La perle roule sur la roche.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "Rattraper la perle avant qu'elle ne tombe",
+      "ok": 17,
+      "ko": 18
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "La sirène cesse de chanter. Elle plonge, et quand elle ressurgit, c'est sous la falaise de Vasco : une vague immense balaie le capitaine, qui lâche la perle. Elle roule à vos pieds.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rendre la perle à la sirène",
+       "to": 17
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 16,
+     "txt": "Le chant de la sirène vous frappe comme une gifle. Vous titubez, sonnés, pendant que Vasco ricane.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Vous jeter sur Vasco malgré tout",
+       "to": 11
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -3",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Vous tendez la perle à la sirène. Elle la serre contre son cœur, et son chant devient une berceuse joyeuse. Les pêcheurs se réveillent tous, Naïa la première. Avant de disparaître dans les vagues, la sirène dépose sur le sable un collier de nacre qui brille comme la lune.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 30, xp 60, objet Collier de nacre de la sirène",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "La perle tombe dans la mer et disparaît. Vasco est capturé et les pêcheurs se réveillent, mais la sirène, inconsolable, s'enfonce dans les profondeurs. Plus jamais personne n'entendra son chant à l'anse Noire, ni le beau, ni le terrible.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 30",
+     "fin": "mitigee"
+    }
+   ],
+   "createdAt": 1796758818244,
+   "updatedAt": 1796758818244
+  }
+ ],
+ "textes": [
+  "### pirates | La sirène de l'anse Noire | 30 à 45 min | Un chant étrange attire les pêcheurs de l'île de Corail vers l'anse Noire, et aucun n'en revient. La fille du chef du village est partie hier soir…\n§1\nSur l'île de Corail, le chef Tamaru vous reçoit sous un toit de palmes. « Chaque soir de pleine lune, un chant monte de l'anse Noire. Les hommes marchent vers la mer comme des somnambules. Ma fille Naïa les a suivis hier pour comprendre. Elle n'est pas revenue. » Il vous offre des colliers de coquillages qui, dit-il, protègent du chant.\n+ objet Colliers de coquillages\n> Partir vers l'anse Noire avant la nuit => 2\n> Consulter d'abord la vieille guérisseuse du village => 3\n§2\nLe sentier longe la côte entre les cocotiers. Il se divise : un chemin de crête, au-dessus des falaises, et la plage, où la marée monte vite.\n> Suivre la crête => 4\n> Courir sur la plage avant la marée => 5\n§3\nLa guérisseuse Moana broie des herbes en marmonnant. « Ce n'est pas une sirène ordinaire. Quelqu'un lui a volé sa perle de chant, et sans elle, elle devient folle de chagrin. Celui qui garde la perle commande à son chant. » Elle vous donne de la cire pour vous boucher les oreilles.\n+ objet Cire à oreilles, xp 10\n> Partir vers l'anse Noire => 2\n§4\nSur la crête, le vent tombe. Dans le silence, le chant commence : doux, triste, irrésistible. Vos pieds avancent tout seuls vers le bord.\n? esprit 12 | Résister au chant => 6 / 7\n§5\nSur la plage, les vagues viennent déjà lécher vos chevilles. Dans l'écume, des pinces énormes se lèvent du sable.\n! Crabe géant pv 10 => 6 / 7\n§6\nVous atteignez l'anse Noire : une baie de sable sombre fermée par des rochers. Des pêcheurs se tiennent immobiles dans l'eau jusqu'à la taille, les yeux vides. Sur un rocher, au centre, une sirène aux cheveux d'algues chante en pleurant. Sur la falaise, un homme en manteau de capitaine tient une perle qui brille.\n> Réveiller les pêcheurs un par un => 8\n> Grimper vers l'homme à la perle => 9\n§7\nVous reprenez vos esprits trempés et meurtris, accrochés à un rocher. Vous avez perdu du temps, mais l'anse est droit devant.\n+ pv -2\n> Avancer vers l'anse Noire => 6\n§8\nVous secouez le premier pêcheur, puis le deuxième. Le troisième, c'est Naïa ! Elle cligne des yeux et murmure : « Le capitaine Vasco… il a volé la perle de la sirène pour qu'elle attire les bateaux sur son île… »\n+ xp 15\n> Ramener les pêcheurs sur la plage => 10\n> Monter tous ensemble vers Vasco => 9\n§9\nLe sentier de la falaise est taillé dans la roche noire. En haut, le capitaine Vasco vous voit venir. Il lève la perle, et le chant change : la sirène tourne vers vous des yeux furieux.\n> Courir pour arracher la perle à Vasco => 11\n> Parler à la sirène pour la calmer => 12\n§10\nLes pêcheurs s'écroulent sur le sable, sauvés. Mais le chant reprend de plus belle, et de l'eau surgissent deux marins noyés aux ordres de Vasco, qui vous coupent la retraite.\n! Marin noyé x2 => 9 / 13\n§11\nVasco tire son sabre et siffle. Deux boucaniers bondissent de derrière les rochers.\n! Pirate boucanier, Pirate boucanier pv 12 => 14 / 13\n§12\nVous levez les mains vers la sirène et lui criez que vous allez lui rendre sa perle. Ses yeux hésitent.\n? esprit 13 | Trouver les mots qui la touchent => 15 / 16\n§13\nLes marins de Vasco vous ligotent sur la plage. Vasco rit, s'embarque avec la perle et met les voiles. Naïa est sauve, mais la sirène continuera de chanter pour lui, ailleurs.\n= defaite\n§14\nVasco recule jusqu'au bord de la falaise, la perle serrée dans son poing. « Elle est à moi ! » hurle-t-il… et il glisse. La perle roule sur la roche.\n? agilite 12 | Rattraper la perle avant qu'elle ne tombe => 17 / 18\n§15\nLa sirène cesse de chanter. Elle plonge, et quand elle ressurgit, c'est sous la falaise de Vasco : une vague immense balaie le capitaine, qui lâche la perle. Elle roule à vos pieds.\n+ xp 20\n> Rendre la perle à la sirène => 17\n§16\nLe chant de la sirène vous frappe comme une gifle. Vous titubez, sonnés, pendant que Vasco ricane.\n+ pv -3\n> Vous jeter sur Vasco malgré tout => 11\n§17\nVous tendez la perle à la sirène. Elle la serre contre son cœur, et son chant devient une berceuse joyeuse. Les pêcheurs se réveillent tous, Naïa la première. Avant de disparaître dans les vagues, la sirène dépose sur le sable un collier de nacre qui brille comme la lune.\n+ or 30, xp 60, objet Collier de nacre de la sirène\n= victoire\n§18\nLa perle tombe dans la mer et disparaît. Vasco est capturé et les pêcheurs se réveillent, mais la sirène, inconsolable, s'enfonce dans les profondeurs. Plus jamais personne n'entendra son chant à l'anse Noire, ni le beau, ni le terrible.\n+ xp 30\n= mitigee"
+ ]
+}

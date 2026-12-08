@@ -1,0 +1,511 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.253Z",
+ "aventures": [
+  {
+   "id": "av-vague2-8",
+   "titre": "La couronne de ronces",
+   "monde": "feerique",
+   "duree": "30 à 45 min",
+   "resume": "La forêt de Brumevert se meurt : ses arbres se changent en ronces et ses bêtes fuient. Le cerf-esprit blanc, gardien des bois, vous a choisis pour trouver la cause.",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Au cœur de la nuit, un grand cerf blanc entre dans votre campement. Ses bois brillent comme la lune. Il parle sans ouvrir la bouche, et sa voix résonne dans vos têtes : « La forêt de Brumevert se meurt. Quelqu'un a volé la Graine d'Aube, le cœur de la forêt. Sans elle, les ronces dévorent tout. Retrouvez-la. » Il laisse tomber à vos pieds une feuille d'argent.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre les traces des ronces vers l'est",
+       "to": 2
+      },
+      {
+       "l": "Demander de l'aide aux bêtes de la forêt",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Feuille d'argent du cerf",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "Plus vous avancez, plus les arbres sont gris et tordus. Des ronces noires couvrent les troncs. Au bord d'un ruisseau à sec, un loup aux yeux d'ambre vous barre le chemin, affamé et effrayé.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "L'attaquer",
+       "to": 4
+      },
+      {
+       "l": "Partager vos provisions avec lui",
+       "to": 5
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "Vous vous asseyez et appelez doucement. Un blaireau, une chouette et une famille de lapins s'approchent. La chouette parle la première : « Le seigneur des Ronces est revenu. Il veut faire de toute la forêt son royaume d'épines. Il garde la Graine dans son château de ronces, au cœur du bois mort. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre la chouette vers le bois mort",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "Le loup bondit, les crocs en avant.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Loup aux yeux d'ambre pv 9",
+      "ok": 6,
+      "ko": 7
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Le loup hésite, puis mange dans votre main. Il vous lèche les doigts et part devant vous, en se retournant pour voir si vous suivez.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 11,
+      "l": "Gagner sa confiance pour de bon",
+      "ok": 8,
+      "ko": 6
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Vous arrivez à l'orée du bois mort : un mur de ronces aussi haut qu'une maison, avec des épines longues comme des dagues. Au loin, derrière le mur, des tours d'épines forment un château.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Se frayer un chemin à travers les ronces",
+       "to": 9
+      },
+      {
+       "l": "Chercher un passage en longeant le mur",
+       "to": 10
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "Le loup vous mord et s'enfuit. Vous pansez vos blessures avant de reprendre la route.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Continuer vers l'est",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Le loup s'appelle Ambre. Il vous mène par un passage secret sous le mur de ronces, un tunnel de renard que lui seul connaît.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Suivre Ambre dans le tunnel",
+       "to": 11
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Les ronces se resserrent autour de vous à chaque pas, comme si elles étaient vivantes.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "Arracher les ronces et passer",
+      "ok": 11,
+      "ko": 12
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Vous longez le mur. Une dryade est prisonnière des ronces, à moitié changée en arbre gris. « Libérez-moi, et je vous ouvrirai le chemin. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "La libérer",
+       "to": 13
+      },
+      {
+       "l": "La laisser et continuer",
+       "to": 12
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Vous voilà dans la cour du château de ronces. Les tours d'épines grincent au vent. Au centre, sur un trône d'épines, le seigneur des Ronces vous attend : un géant d'écorce noire, une couronne de ronces sur la tête. Dans sa main, une graine brille d'une lumière dorée.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Le défier",
+       "to": 14
+      },
+      {
+       "l": "Lui demander pourquoi il fait cela",
+       "to": 15
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Les ronces vous écorchent et vous retiennent. Quand vous parvenez enfin à passer, vous êtes en sang, et une ronce rampante s'est accrochée à vous.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Ronce rampante pv 8",
+      "ok": 11,
+      "ko": 16
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Vous coupez les ronces une à une. La dryade se libère, retrouve ses couleurs et vous embrasse sur le front. Elle chante, et le mur de ronces s'ouvre comme un rideau.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Entrer dans le château de ronces",
+       "to": 11
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20, pv 2",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Le seigneur des Ronces se lève de son trône. Des épines poussent sur ses bras comme des lames.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Seigneur des Ronces pv 16",
+      "ok": 17,
+      "ko": 16
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Le géant d'écorce baisse les yeux. « Les hommes ont coupé ma forêt, la mienne, il y a cent ans. J'ai juré de prendre la leur. » Sa voix tremble de chagrin plus que de colère.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Le convaincre que la vengeance tue aussi sa forêt",
+      "ok": 18,
+      "ko": 14
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 16,
+     "txt": "Les ronces vous emportent et vous jettent hors du bois mort. Le cerf blanc vous retrouve à l'aube, couverts d'épines. « Ce n'était pas le moment », dit-il tristement. La forêt continue de mourir.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 17,
+     "txt": "Le seigneur des Ronces s'effondre et se change en un vieux chêne noueux. La Graine d'Aube roule dans l'herbe. Vous la ramassez : elle est chaude comme un petit soleil. Mais en partant, vous voyez que le chêne pleure de la sève.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter la graine au cerf blanc",
+       "to": 19
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Graine d'Aube, xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Le géant pleure. « Vous avez raison… Mes ronces ont étouffé mes propres enfants. » Il vous tend la Graine d'Aube et ôte sa couronne de ronces. Elle se change en couronne de fleurs.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter la graine au cerf blanc, avec le seigneur",
+       "to": 20
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Graine d'Aube, xp 40",
+     "fin": "victoire"
+    },
+    {
+     "n": 19,
+     "txt": "Le cerf blanc enfouit la graine dans la terre. Les ronces reculent, les arbres reverdissent. Mais une partie de la forêt reste grise, là où le vieux chêne pleure. « Il était le premier gardien, autrefois », murmure le cerf.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 20, xp 40",
+     "fin": "mitigee"
+    },
+    {
+     "n": 20,
+     "txt": "Le cerf blanc et le seigneur des Ronces enfouissent ensemble la Graine d'Aube. La forêt explose de vie : feuilles, fleurs, chants d'oiseaux. Le géant devient le second gardien de Brumevert. En remerciement, le cerf vous offre un arc taillé dans une branche de ses bois, qui ne rate jamais sa cible au clair de lune.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 25, xp 70, objet Arc de lune du cerf blanc",
+     "fin": "victoire"
+    }
+   ],
+   "createdAt": 1796758818245,
+   "updatedAt": 1796758818245
+  }
+ ],
+ "textes": [
+  "### feerique | La couronne de ronces | 30 à 45 min | La forêt de Brumevert se meurt : ses arbres se changent en ronces et ses bêtes fuient. Le cerf-esprit blanc, gardien des bois, vous a choisis pour trouver la cause.\n§1\nAu cœur de la nuit, un grand cerf blanc entre dans votre campement. Ses bois brillent comme la lune. Il parle sans ouvrir la bouche, et sa voix résonne dans vos têtes : « La forêt de Brumevert se meurt. Quelqu'un a volé la Graine d'Aube, le cœur de la forêt. Sans elle, les ronces dévorent tout. Retrouvez-la. » Il laisse tomber à vos pieds une feuille d'argent.\n+ objet Feuille d'argent du cerf\n> Suivre les traces des ronces vers l'est => 2\n> Demander de l'aide aux bêtes de la forêt => 3\n§2\nPlus vous avancez, plus les arbres sont gris et tordus. Des ronces noires couvrent les troncs. Au bord d'un ruisseau à sec, un loup aux yeux d'ambre vous barre le chemin, affamé et effrayé.\n> L'attaquer => 4\n> Partager vos provisions avec lui => 5\n§3\nVous vous asseyez et appelez doucement. Un blaireau, une chouette et une famille de lapins s'approchent. La chouette parle la première : « Le seigneur des Ronces est revenu. Il veut faire de toute la forêt son royaume d'épines. Il garde la Graine dans son château de ronces, au cœur du bois mort. »\n+ xp 15\n> Suivre la chouette vers le bois mort => 6\n§4\nLe loup bondit, les crocs en avant.\n! Loup aux yeux d'ambre pv 9 => 6 / 7\n§5\nLe loup hésite, puis mange dans votre main. Il vous lèche les doigts et part devant vous, en se retournant pour voir si vous suivez.\n? esprit 11 | Gagner sa confiance pour de bon => 8 / 6\n§6\nVous arrivez à l'orée du bois mort : un mur de ronces aussi haut qu'une maison, avec des épines longues comme des dagues. Au loin, derrière le mur, des tours d'épines forment un château.\n> Se frayer un chemin à travers les ronces => 9\n> Chercher un passage en longeant le mur => 10\n§7\nLe loup vous mord et s'enfuit. Vous pansez vos blessures avant de reprendre la route.\n+ pv -2\n> Continuer vers l'est => 6\n§8\nLe loup s'appelle Ambre. Il vous mène par un passage secret sous le mur de ronces, un tunnel de renard que lui seul connaît.\n+ xp 20\n> Suivre Ambre dans le tunnel => 11\n§9\nLes ronces se resserrent autour de vous à chaque pas, comme si elles étaient vivantes.\n? corps 12 | Arracher les ronces et passer => 11 / 12\n§10\nVous longez le mur. Une dryade est prisonnière des ronces, à moitié changée en arbre gris. « Libérez-moi, et je vous ouvrirai le chemin. »\n> La libérer => 13\n> La laisser et continuer => 12\n§11\nVous voilà dans la cour du château de ronces. Les tours d'épines grincent au vent. Au centre, sur un trône d'épines, le seigneur des Ronces vous attend : un géant d'écorce noire, une couronne de ronces sur la tête. Dans sa main, une graine brille d'une lumière dorée.\n> Le défier => 14\n> Lui demander pourquoi il fait cela => 15\n§12\nLes ronces vous écorchent et vous retiennent. Quand vous parvenez enfin à passer, vous êtes en sang, et une ronce rampante s'est accrochée à vous.\n+ pv -2\n! Ronce rampante pv 8 => 11 / 16\n§13\nVous coupez les ronces une à une. La dryade se libère, retrouve ses couleurs et vous embrasse sur le front. Elle chante, et le mur de ronces s'ouvre comme un rideau.\n+ xp 20, pv 2\n> Entrer dans le château de ronces => 11\n§14\nLe seigneur des Ronces se lève de son trône. Des épines poussent sur ses bras comme des lames.\n! Seigneur des Ronces pv 16 => 17 / 16\n§15\nLe géant d'écorce baisse les yeux. « Les hommes ont coupé ma forêt, la mienne, il y a cent ans. J'ai juré de prendre la leur. » Sa voix tremble de chagrin plus que de colère.\n? esprit 13 | Le convaincre que la vengeance tue aussi sa forêt => 18 / 14\n§16\nLes ronces vous emportent et vous jettent hors du bois mort. Le cerf blanc vous retrouve à l'aube, couverts d'épines. « Ce n'était pas le moment », dit-il tristement. La forêt continue de mourir.\n= defaite\n§17\nLe seigneur des Ronces s'effondre et se change en un vieux chêne noueux. La Graine d'Aube roule dans l'herbe. Vous la ramassez : elle est chaude comme un petit soleil. Mais en partant, vous voyez que le chêne pleure de la sève.\n+ objet Graine d'Aube, xp 30\n> Rapporter la graine au cerf blanc => 19\n§18\nLe géant pleure. « Vous avez raison… Mes ronces ont étouffé mes propres enfants. » Il vous tend la Graine d'Aube et ôte sa couronne de ronces. Elle se change en couronne de fleurs.\n+ objet Graine d'Aube, xp 40\n> Rapporter la graine au cerf blanc, avec le seigneur => 20\n§19\nLe cerf blanc enfouit la graine dans la terre. Les ronces reculent, les arbres reverdissent. Mais une partie de la forêt reste grise, là où le vieux chêne pleure. « Il était le premier gardien, autrefois », murmure le cerf.\n+ or 20, xp 40\n= mitigee\n§20\nLe cerf blanc et le seigneur des Ronces enfouissent ensemble la Graine d'Aube. La forêt explose de vie : feuilles, fleurs, chants d'oiseaux. Le géant devient le second gardien de Brumevert. En remerciement, le cerf vous offre un arc taillé dans une branche de ses bois, qui ne rate jamais sa cible au clair de lune.\n+ or 25, xp 70, objet Arc de lune du cerf blanc\n= victoire"
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.246Z",
+ "aventures": [
+  {
+   "id": "av-vague2-1",
+   "titre": "Le phare des naufrageurs",
+   "monde": "pirates",
+   "duree": "30 à 45 min",
+   "resume": "Depuis un mois, les navires se brisent sur les récifs de Port-Salé. Le vieux phare de l'île aux Mouettes s'allume pourtant chaque nuit… mais pas au bon endroit.",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "Port-Salé, sur le quai battu par le vent. La capitaine Margot Lestrade vous montre une épave encore fumante : « Troisième navire ce mois-ci. Mes marins jurent qu'ils suivaient le feu du phare. » Elle vous tend une longue-vue et vous propose cinquante pièces pour découvrir qui joue avec la lumière.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Emprunter une barque et filer vers l'île aux Mouettes",
+       "to": 2
+      },
+      {
+       "l": "Fouiller d'abord la taverne du port, à la recherche de témoins",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Longue-vue de Margot",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "La barque danse sur les vagues grises. Entre vous et l'île, une barrière de récifs laisse deux passages : une passe étroite où l'eau bouillonne, et un long détour par la pleine mer, où rôdent les ailerons.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Tenter la passe étroite",
+       "to": 4
+      },
+      {
+       "l": "Faire le grand détour par la pleine mer",
+       "to": 5
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "À la taverne du Hareng Rieur, un mousse borgne accepte de parler contre une chope : « Le vieux gardien du phare a disparu. Maintenant, c'est le capitaine Corbac qui monte là-haut, avec ses boucaniers. Ils déplacent la lanterne et pillent les épaves. » Il vous dessine la passe secrète des contrebandiers.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Prendre la mer par la passe secrète",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Plan de la passe",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "L'eau tourbillonne entre les rochers noirs. Il faut ramer juste, et vite.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "Franchir la passe sans briser la barque",
+      "ok": 6,
+      "ko": 7
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Au milieu du détour, un aileron fend l'eau, tourne… et fonce droit sur la barque.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Requin-tigre pv 12",
+      "ok": 6,
+      "ko": 7
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "Vous accostez dans une crique cachée de l'île aux Mouettes. Un sentier grimpe vers le phare. Sur la plage, des caisses marquées aux armes de navires naufragés sont empilées sous une bâche, gardées par deux boucaniers qui jouent aux dés.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Attaquer les deux gardes",
+       "to": 8
+      },
+      {
+       "l": "Se faufiler derrière les caisses",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "La barque se fracasse et vous regagnez la plage à la nage, épuisés et couverts d'écorchures. Vous voilà sur l'île, mais au pire endroit : sur la plage des pilleurs.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Ramper jusqu'aux caisses",
+       "to": 6
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Les boucaniers lâchent leurs dés et tirent leurs sabres en jurant.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Pirate boucanier x2",
+      "ok": 10,
+      "ko": 11
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 9,
+     "txt": "Vous vous glissez entre les caisses. L'une d'elles est mal fermée : elle contient des bouteilles d'huile de lampe et une grosse lentille de verre, enveloppée dans de la paille.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 11,
+      "l": "Comprendre à quoi servent ces objets",
+      "ok": 12,
+      "ko": 10
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "La plage est à vous. Dans la poche d'un pilleur, vous trouvez une clé rouillée gravée d'un phare. Là-haut, la lumière commence à tourner : la nuit tombe, et un navire approche au large.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Monter au phare par le sentier",
+       "to": 13
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Clé du phare, or 8",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "Les boucaniers vous repoussent jusqu'à l'eau et donnent l'alerte à coups de sifflet. Vous fuyez le long des rochers, blessés, pendant que le phare s'illumine.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Escalader la falaise pour atteindre le phare",
+       "to": 14
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -3",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Vous comprenez tout : les pilleurs ont démonté la vraie lentille du phare et installé une lanterne sur un chariot qu'ils déplacent sur la falaise. Les navires croient voir le phare et se jettent sur les récifs. Il faut remettre la vraie lentille en place.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Monter au phare avec la lentille",
+       "to": 13
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Lentille du phare, xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Le phare se dresse au-dessus de vous. La porte est fermée, et des voix rient au sommet. Par une fenêtre basse, vous apercevez le vieux gardien, ligoté dans la cave.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Libérer d'abord le gardien",
+       "to": 15
+      },
+      {
+       "l": "Grimper l'escalier jusqu'à la lanterne",
+       "to": 16
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "La falaise est glissante d'embruns. Au-dessus, la lanterne tourne.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "Escalader jusqu'au phare",
+      "ok": 13,
+      "ko": 17
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Le vieux Gaspard pleure de joie en sentant ses liens tomber. « Corbac a un marin noyé à son service, une chose sortie de l'eau qui lui obéit. Méfiez-vous de lui. » Il connaît un escalier de service qui mène droit à la lanterne.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Prendre l'escalier de service avec Gaspard",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 16,
+     "txt": "En haut des marches, une silhouette ruisselante vous barre la route : un marin noyé, les yeux blancs, une ancre rouillée à la main.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Marin noyé pv 12",
+      "ok": 18,
+      "ko": 17
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Vous glissez et dévalez la pente jusqu'aux rochers. Le temps de vous relever, il est trop tard : au large, le navire se brise sur les récifs. Vous sauvez quelques marins à la nage, mais Corbac s'enfuit avec le butin.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "mitigee"
+    },
+    {
+     "n": 18,
+     "txt": "La salle de la lanterne. Le capitaine Corbac, chapeau à plumes et sabre courbe, tient la manivelle du feu. Au large, un navire marchand vire déjà vers les récifs. « Encore un et je suis riche ! » ricane-t-il en dégainant.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Pirate boucanier pv 14, Pirate boucanier",
+      "ok": 19,
+      "ko": 20
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 19,
+     "txt": "Corbac s'effondre contre la rambarde. Vous faites pivoter le grand miroir : le vrai feu du phare brille de nouveau, et le navire marchand reprend sa route au large des récifs. Au matin, la capitaine Margot vous accueille au port en héros et Gaspard vous offre sa vieille boussole.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 50, xp 60, objet Boussole du gardien",
+     "fin": "victoire"
+    },
+    {
+     "n": 20,
+     "txt": "Les pirates vous submergent. Vous êtes jetés dans la cave, à côté de Gaspard, et vous entendez au loin le craquement d'un navire qui se brise. Quand la marine arrive enfin, trois jours plus tard, Corbac a disparu.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    }
+   ],
+   "createdAt": 1796758818243,
+   "updatedAt": 1796758818243
+  }
+ ],
+ "textes": [
+  "### pirates | Le phare des naufrageurs | 30 à 45 min | Depuis un mois, les navires se brisent sur les récifs de Port-Salé. Le vieux phare de l'île aux Mouettes s'allume pourtant chaque nuit… mais pas au bon endroit.\n§1\nPort-Salé, sur le quai battu par le vent. La capitaine Margot Lestrade vous montre une épave encore fumante : « Troisième navire ce mois-ci. Mes marins jurent qu'ils suivaient le feu du phare. » Elle vous tend une longue-vue et vous propose cinquante pièces pour découvrir qui joue avec la lumière.\n+ objet Longue-vue de Margot\n> Emprunter une barque et filer vers l'île aux Mouettes => 2\n> Fouiller d'abord la taverne du port, à la recherche de témoins => 3\n§2\nLa barque danse sur les vagues grises. Entre vous et l'île, une barrière de récifs laisse deux passages : une passe étroite où l'eau bouillonne, et un long détour par la pleine mer, où rôdent les ailerons.\n> Tenter la passe étroite => 4\n> Faire le grand détour par la pleine mer => 5\n§3\nÀ la taverne du Hareng Rieur, un mousse borgne accepte de parler contre une chope : « Le vieux gardien du phare a disparu. Maintenant, c'est le capitaine Corbac qui monte là-haut, avec ses boucaniers. Ils déplacent la lanterne et pillent les épaves. » Il vous dessine la passe secrète des contrebandiers.\n+ objet Plan de la passe\n> Prendre la mer par la passe secrète => 6\n§4\nL'eau tourbillonne entre les rochers noirs. Il faut ramer juste, et vite.\n? agilite 12 | Franchir la passe sans briser la barque => 6 / 7\n§5\nAu milieu du détour, un aileron fend l'eau, tourne… et fonce droit sur la barque.\n! Requin-tigre pv 12 => 6 / 7\n§6\nVous accostez dans une crique cachée de l'île aux Mouettes. Un sentier grimpe vers le phare. Sur la plage, des caisses marquées aux armes de navires naufragés sont empilées sous une bâche, gardées par deux boucaniers qui jouent aux dés.\n> Attaquer les deux gardes => 8\n> Se faufiler derrière les caisses => 9\n§7\nLa barque se fracasse et vous regagnez la plage à la nage, épuisés et couverts d'écorchures. Vous voilà sur l'île, mais au pire endroit : sur la plage des pilleurs.\n+ pv -2\n> Ramper jusqu'aux caisses => 6\n§8\nLes boucaniers lâchent leurs dés et tirent leurs sabres en jurant.\n! Pirate boucanier x2 => 10 / 11\n§9\nVous vous glissez entre les caisses. L'une d'elles est mal fermée : elle contient des bouteilles d'huile de lampe et une grosse lentille de verre, enveloppée dans de la paille.\n? esprit 11 | Comprendre à quoi servent ces objets => 12 / 10\n§10\nLa plage est à vous. Dans la poche d'un pilleur, vous trouvez une clé rouillée gravée d'un phare. Là-haut, la lumière commence à tourner : la nuit tombe, et un navire approche au large.\n+ objet Clé du phare, or 8\n> Monter au phare par le sentier => 13\n§11\nLes boucaniers vous repoussent jusqu'à l'eau et donnent l'alerte à coups de sifflet. Vous fuyez le long des rochers, blessés, pendant que le phare s'illumine.\n+ pv -3\n> Escalader la falaise pour atteindre le phare => 14\n§12\nVous comprenez tout : les pilleurs ont démonté la vraie lentille du phare et installé une lanterne sur un chariot qu'ils déplacent sur la falaise. Les navires croient voir le phare et se jettent sur les récifs. Il faut remettre la vraie lentille en place.\n+ objet Lentille du phare, xp 20\n> Monter au phare avec la lentille => 13\n§13\nLe phare se dresse au-dessus de vous. La porte est fermée, et des voix rient au sommet. Par une fenêtre basse, vous apercevez le vieux gardien, ligoté dans la cave.\n> Libérer d'abord le gardien => 15\n> Grimper l'escalier jusqu'à la lanterne => 16\n§14\nLa falaise est glissante d'embruns. Au-dessus, la lanterne tourne.\n? corps 12 | Escalader jusqu'au phare => 13 / 17\n§15\nLe vieux Gaspard pleure de joie en sentant ses liens tomber. « Corbac a un marin noyé à son service, une chose sortie de l'eau qui lui obéit. Méfiez-vous de lui. » Il connaît un escalier de service qui mène droit à la lanterne.\n+ xp 15\n> Prendre l'escalier de service avec Gaspard => 18\n§16\nEn haut des marches, une silhouette ruisselante vous barre la route : un marin noyé, les yeux blancs, une ancre rouillée à la main.\n! Marin noyé pv 12 => 18 / 17\n§17\nVous glissez et dévalez la pente jusqu'aux rochers. Le temps de vous relever, il est trop tard : au large, le navire se brise sur les récifs. Vous sauvez quelques marins à la nage, mais Corbac s'enfuit avec le butin.\n= mitigee\n§18\nLa salle de la lanterne. Le capitaine Corbac, chapeau à plumes et sabre courbe, tient la manivelle du feu. Au large, un navire marchand vire déjà vers les récifs. « Encore un et je suis riche ! » ricane-t-il en dégainant.\n! Pirate boucanier pv 14, Pirate boucanier => 19 / 20\n§19\nCorbac s'effondre contre la rambarde. Vous faites pivoter le grand miroir : le vrai feu du phare brille de nouveau, et le navire marchand reprend sa route au large des récifs. Au matin, la capitaine Margot vous accueille au port en héros et Gaspard vous offre sa vieille boussole.\n+ or 50, xp 60, objet Boussole du gardien\n= victoire\n§20\nLes pirates vous submergent. Vous êtes jetés dans la cave, à côté de Gaspard, et vous entendez au loin le craquement d'un navire qui se brise. Quand la marine arrive enfin, trois jours plus tard, Corbac a disparu.\n= defaite"
+ ]
+}

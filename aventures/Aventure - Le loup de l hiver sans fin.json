@@ -1,0 +1,490 @@
+{
+ "app": "bibliotheque-aventures",
+ "version": 1,
+ "exportedAt": "2026-12-08T19:40:18.250Z",
+ "aventures": [
+  {
+   "id": "av-vague2-4",
+   "titre": "Le loup de l'hiver sans fin",
+   "monde": "nordique",
+   "duree": "30 à 45 min",
+   "resume": "Au cœur de l'été, la neige tombe sans arrêt sur la vallée de Hrafnsdal. Les anciens parlent d'un loup géant qui aurait avalé le soleil…",
+   "notes": "Deuxième vague des aventures de la Table (8 décembre 2026).",
+   "etat": "prete",
+   "scenario": {
+    "titre": "",
+    "accroche": "",
+    "enjeu": "",
+    "antagoniste": "",
+    "fils": "",
+    "denouements": "",
+    "secours": "",
+    "scenes": [],
+    "pnjs": [],
+    "lieux": [],
+    "tresors": []
+   },
+   "secs": [
+    {
+     "n": 1,
+     "txt": "La vallée de Hrafnsdal devrait être verte, mais la neige recouvre les champs et les bêtes meurent de faim. Le vieux druide Einar vous retrouve à la croisée des chemins. « Le loup Skoll a avalé le soleil d'été. Il dort dans la grotte de la Dent Blanche. Il faut lui faire recracher le soleil avant que la vallée ne meure. » Il vous confie une corne de chasse sculptée.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Monter vers la grotte de la Dent Blanche",
+       "to": 2
+      },
+      {
+       "l": "Passer d'abord à la forge du village",
+       "to": 3
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Corne d'Einar",
+     "fin": "victoire"
+    },
+    {
+     "n": 2,
+     "txt": "Le sentier grimpe dans la montagne. Une tempête de neige se lève, si épaisse que vous ne voyez plus vos mains.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Garder le bon chemin dans la tempête",
+      "ok": 4,
+      "ko": 5
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 3,
+     "txt": "La forgeronne Ragna martèle une pointe de lance. « Skoll ? Ses crocs brisent l'acier. Mais il déteste le feu et le bruit. Prenez ça. » Elle vous donne des flèches enduites de poix.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Monter vers la grotte",
+       "to": 2
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Flèches de feu",
+     "fin": "victoire"
+    },
+    {
+     "n": 4,
+     "txt": "La tempête se calme d'un coup. Devant vous, un pont de glace enjambe un précipice. De l'autre côté, la montagne s'ouvre comme une gueule : la Dent Blanche.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Traverser le pont de glace",
+       "to": 6
+      },
+      {
+       "l": "Chercher un autre passage, plus bas",
+       "to": 7
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 5,
+     "txt": "Vous errez des heures dans la tempête. Quand elle s'arrête enfin, vous êtes gelés et loin du chemin. Des loups des neiges ont flairé votre trace.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Loup des neiges x2",
+      "ok": 4,
+      "ko": 8
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 6,
+     "txt": "La glace craque sous vos pas, de plus en plus fort.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "Traverser avant que le pont ne cède",
+      "ok": 9,
+      "ko": 10
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 7,
+     "txt": "Plus bas, une cabane de chasseur fume. Un vieil homme aveugle, assis devant, vous salue sans vous voir. « Vous cherchez Skoll. Je suis son ancien maître. Il n'est pas méchant : il a froid, et seul. On l'a chassé de sa meute. »",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Lui demander comment parler au loup",
+       "to": 11
+      },
+      {
+       "l": "Le remercier et monter à la grotte",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 15",
+     "fin": "victoire"
+    },
+    {
+     "n": 8,
+     "txt": "Les loups vous mordent et vous repoussent jusqu'au bas de la vallée. Le soir tombe, la neige redouble. Vous survivez, mais l'hiver, lui, continue.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 9,
+     "txt": "Vous entrez dans la grotte. Au fond, un loup gigantesque, blanc comme la neige, dort en boule. Entre ses pattes, une lueur dorée palpite : le soleil d'été, minuscule et chaud, comme une braise.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "L'attaquer pendant qu'il dort",
+       "to": 12
+      },
+      {
+       "l": "Souffler dans la corne d'Einar pour le réveiller",
+       "to": 13
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 10,
+     "txt": "Le pont s'effondre. Vous vous rattrapez de justesse au bord, mais votre sac tombe dans le vide.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Escalader jusqu'à la grotte",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "pv -2",
+     "fin": "victoire"
+    },
+    {
+     "n": 11,
+     "txt": "« Chante-lui le chant de la meute. Il se souviendra. » Le vieil homme vous apprend trois couplets, d'une voix rauque et douce à la fois.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Monter à la grotte",
+       "to": 9
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "objet Chant de la meute, xp 10",
+     "fin": "victoire"
+    },
+    {
+     "n": 12,
+     "txt": "Le loup ouvre un œil jaune. Il se lève, immense, et gronde si fort que la glace tombe du plafond.",
+     "suite": "combat",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "Loup des neiges pv 20, Loup des neiges",
+      "ok": 14,
+      "ko": 15
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 13,
+     "txt": "Le son de la corne résonne dans la grotte. Skoll se réveille d'un bond, les poils hérissés. Pendant un instant, il hésite entre fuir et attaquer.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Lui chanter le chant de la meute (si vous l'avez appris)",
+       "to": 16
+      },
+      {
+       "l": "Lui tirer des flèches de feu pour l'effrayer (si vous en avez)",
+       "to": 17
+      },
+      {
+       "l": "Le combattre",
+       "to": 12
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 14,
+     "txt": "Skoll recule en gémissant, blessé. Le soleil roule hors de sa gueule et brille sur la neige. Le loup s'enfuit dans les montagnes, et vous sentez la chaleur revenir.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Rapporter le soleil dans la vallée",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 30",
+     "fin": "victoire"
+    },
+    {
+     "n": 15,
+     "txt": "Le loup vous balaie d'un coup de patte. Il serre le soleil contre lui et s'enfonce dans la montagne. Vous redescendez blessés. Dans la vallée, il neige toujours.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "defaite"
+    },
+    {
+     "n": 16,
+     "txt": "Vous chantez. Au premier couplet, Skoll couche les oreilles. Au troisième, il s'allonge et pose sa tête sur ses pattes. Puis il ouvre la gueule, très doucement, et le soleil roule à vos pieds.",
+     "suite": "test",
+     "choix": [],
+     "test": {
+      "stat": "esprit",
+      "dd": 11,
+      "l": "Chanter juste jusqu'au bout",
+      "ok": 19,
+      "ko": 12
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "",
+     "fin": "victoire"
+    },
+    {
+     "n": 17,
+     "txt": "Les flèches enflammées sifflent dans la grotte. Skoll hurle de peur et recule, laissant tomber le soleil. Mais il s'enfuit en vous lançant un regard blessé.",
+     "suite": "choix",
+     "choix": [
+      {
+       "l": "Ramasser le soleil et redescendre",
+       "to": 18
+      }
+     ],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "xp 20",
+     "fin": "victoire"
+    },
+    {
+     "n": 18,
+     "txt": "Le soleil remonte dans le ciel. La neige fond, les ruisseaux chantent, les champs reverdissent. La vallée est sauvée… mais, la nuit, on entend parfois un loup hurler de solitude dans la montagne. Einar soupire : « Il reviendra, l'hiver prochain. »",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 25, xp 40",
+     "fin": "mitigee"
+    },
+    {
+     "n": 19,
+     "txt": "Skoll vous suit jusqu'à la vallée, comme un grand chien, et rejoint la meute du vieil aveugle. Le soleil remonte dans le ciel, la neige fond, et tout Hrafnsdal fête l'été retrouvé. Einar vous offre une cape tissée de poils de loup, chaude comme un feu de cheminée.",
+     "suite": "fin",
+     "choix": [],
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "combat": {
+      "ennemis": "",
+      "ok": 0,
+      "ko": 0
+     },
+     "gains": "or 30, xp 70, objet Cape de Skoll",
+     "fin": "victoire"
+    }
+   ],
+   "createdAt": 1796758818244,
+   "updatedAt": 1796758818244
+  }
+ ],
+ "textes": [
+  "### nordique | Le loup de l'hiver sans fin | 30 à 45 min | Au cœur de l'été, la neige tombe sans arrêt sur la vallée de Hrafnsdal. Les anciens parlent d'un loup géant qui aurait avalé le soleil…\n§1\nLa vallée de Hrafnsdal devrait être verte, mais la neige recouvre les champs et les bêtes meurent de faim. Le vieux druide Einar vous retrouve à la croisée des chemins. « Le loup Skoll a avalé le soleil d'été. Il dort dans la grotte de la Dent Blanche. Il faut lui faire recracher le soleil avant que la vallée ne meure. » Il vous confie une corne de chasse sculptée.\n+ objet Corne d'Einar\n> Monter vers la grotte de la Dent Blanche => 2\n> Passer d'abord à la forge du village => 3\n§2\nLe sentier grimpe dans la montagne. Une tempête de neige se lève, si épaisse que vous ne voyez plus vos mains.\n? esprit 12 | Garder le bon chemin dans la tempête => 4 / 5\n§3\nLa forgeronne Ragna martèle une pointe de lance. « Skoll ? Ses crocs brisent l'acier. Mais il déteste le feu et le bruit. Prenez ça. » Elle vous donne des flèches enduites de poix.\n+ objet Flèches de feu\n> Monter vers la grotte => 2\n§4\nLa tempête se calme d'un coup. Devant vous, un pont de glace enjambe un précipice. De l'autre côté, la montagne s'ouvre comme une gueule : la Dent Blanche.\n> Traverser le pont de glace => 6\n> Chercher un autre passage, plus bas => 7\n§5\nVous errez des heures dans la tempête. Quand elle s'arrête enfin, vous êtes gelés et loin du chemin. Des loups des neiges ont flairé votre trace.\n+ pv -2\n! Loup des neiges x2 => 4 / 8\n§6\nLa glace craque sous vos pas, de plus en plus fort.\n? agilite 12 | Traverser avant que le pont ne cède => 9 / 10\n§7\nPlus bas, une cabane de chasseur fume. Un vieil homme aveugle, assis devant, vous salue sans vous voir. « Vous cherchez Skoll. Je suis son ancien maître. Il n'est pas méchant : il a froid, et seul. On l'a chassé de sa meute. »\n+ xp 15\n> Lui demander comment parler au loup => 11\n> Le remercier et monter à la grotte => 9\n§8\nLes loups vous mordent et vous repoussent jusqu'au bas de la vallée. Le soir tombe, la neige redouble. Vous survivez, mais l'hiver, lui, continue.\n= defaite\n§9\nVous entrez dans la grotte. Au fond, un loup gigantesque, blanc comme la neige, dort en boule. Entre ses pattes, une lueur dorée palpite : le soleil d'été, minuscule et chaud, comme une braise.\n> L'attaquer pendant qu'il dort => 12\n> Souffler dans la corne d'Einar pour le réveiller => 13\n§10\nLe pont s'effondre. Vous vous rattrapez de justesse au bord, mais votre sac tombe dans le vide.\n+ pv -2\n> Escalader jusqu'à la grotte => 9\n§11\n« Chante-lui le chant de la meute. Il se souviendra. » Le vieil homme vous apprend trois couplets, d'une voix rauque et douce à la fois.\n+ objet Chant de la meute, xp 10\n> Monter à la grotte => 9\n§12\nLe loup ouvre un œil jaune. Il se lève, immense, et gronde si fort que la glace tombe du plafond.\n! Loup des neiges pv 20, Loup des neiges => 14 / 15\n§13\nLe son de la corne résonne dans la grotte. Skoll se réveille d'un bond, les poils hérissés. Pendant un instant, il hésite entre fuir et attaquer.\n> Lui chanter le chant de la meute (si vous l'avez appris) => 16\n> Lui tirer des flèches de feu pour l'effrayer (si vous en avez) => 17\n> Le combattre => 12\n§14\nSkoll recule en gémissant, blessé. Le soleil roule hors de sa gueule et brille sur la neige. Le loup s'enfuit dans les montagnes, et vous sentez la chaleur revenir.\n+ xp 30\n> Rapporter le soleil dans la vallée => 18\n§15\nLe loup vous balaie d'un coup de patte. Il serre le soleil contre lui et s'enfonce dans la montagne. Vous redescendez blessés. Dans la vallée, il neige toujours.\n= defaite\n§16\nVous chantez. Au premier couplet, Skoll couche les oreilles. Au troisième, il s'allonge et pose sa tête sur ses pattes. Puis il ouvre la gueule, très doucement, et le soleil roule à vos pieds.\n? esprit 11 | Chanter juste jusqu'au bout => 19 / 12\n§17\nLes flèches enflammées sifflent dans la grotte. Skoll hurle de peur et recule, laissant tomber le soleil. Mais il s'enfuit en vous lançant un regard blessé.\n+ xp 20\n> Ramasser le soleil et redescendre => 18\n§18\nLe soleil remonte dans le ciel. La neige fond, les ruisseaux chantent, les champs reverdissent. La vallée est sauvée… mais, la nuit, on entend parfois un loup hurler de solitude dans la montagne. Einar soupire : « Il reviendra, l'hiver prochain. »\n+ or 25, xp 40\n= mitigee\n§19\nSkoll vous suit jusqu'à la vallée, comme un grand chien, et rejoint la meute du vieil aveugle. Le soleil remonte dans le ciel, la neige fond, et tout Hrafnsdal fête l'été retrouvé. Einar vous offre une cape tissée de poils de loup, chaude comme un feu de cheminée.\n+ or 30, xp 70, objet Cape de Skoll\n= victoire"
+ ]
+}
