@@ -408,7 +408,19 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
       <h3>Comment utiliser La Table du Conteur</h3>
       <p class="muted">Trois onglets, dans l'ordre : <b>Préparer</b> (le monde, le ton, le point de départ), <b>Héros</b> (chaque joueur choisit ou crée son héros), <b>Jouer</b> (le MJ raconte, vous dites ce que vous faites). Les nouveautés sont expliquées ci-dessous ; cliquez sur un titre pour l'ouvrir.</p>
 
-      <details open><summary><b>Nouveau (version 99) : le donjon automatique, les parties de 2 h et les campagnes de 4 h et 8 h</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+      <details open><summary><b>Nouveau (version 100) : jouer les aventures de la Bibliothèque d'aventures</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p>La <b>Bibliothèque d'aventures</b> est l'application à part où tu écris tes aventures : un <b>chemin à embranchements</b> qui se joue sans IA, et un <b>scénario pour le MJ Claude</b>. La Table sait maintenant les importer.</p>
+        <ol>
+          <li>Dans la Bibliothèque d'aventures, ouvre ton aventure et touche <b>« Exporter pour la Table »</b> : un fichier .json est créé (dans Téléchargements).</li>
+          <li>Dans la Table, onglet <b>Sans IA</b> (ou <b>Atelier du MJ</b>), carte « Bibliothèque d'aventures » : touche <b>« Importer une aventure »</b> et choisis ce fichier. Un fichier qui contient plusieurs aventures (« Exporter toute la bibliothèque ») les importe toutes ; un texte d'aventure (.txt) fonctionne aussi.</li>
+          <li><b>Le chemin sans IA</b> : touche <b>« Jouer cette aventure »</b>. Il se joue exactement comme les aventures toutes prêtes : la durée de la partie (20 min, 1 h, 2 h, campagnes) s'applique, les dés tranchent, les adversaires jouent tout seuls. L'aventure apparaît aussi dans la liste de son monde, avec la marque <b>📚 Bibliothèque</b>.</li>
+          <li><b>Le scénario</b> : touche <b>« Mettre le scénario dans l'Atelier »</b>. La préparation de l'Atelier du MJ est remplie (trame, scènes, PNJ, lieux, trésors) et le monde de la partie devient celui de l'aventure. Si l'Atelier contenait déjà une préparation, la Table demande avant de la remplacer.</li>
+        </ol>
+        <p>Tu as corrigé l'aventure dans la Bibliothèque ? Exporte-la et importe-la de nouveau : elle est <b>mise à jour</b> (même titre, même monde). <b>« Retirer »</b> l'enlève de la Table seulement : elle reste dans la Bibliothèque d'aventures.</p>
+        <p>Avec Claude, les aventures importées te suivent sur le téléphone et le PC. Une partie commencée garde son aventure avec elle : elle se reprend même sur un appareil où l'aventure n'a pas été importée.</p>
+      </div></details>
+
+      <details><summary><b>Version 99 : le donjon automatique, les parties de 2 h et les campagnes de 4 h et 8 h</b></summary><div class="stack" style="gap:6px;margin-top:6px">
         <p>Toujours sans IA, sans MJ et sans quota : de quoi jouer longtemps avec des amis qui ont un compte gratuit.</p>
         <p><b>1. 🗝 Le donjon automatique.</b> Onglet <b>Sans IA</b>, carte « Donjon automatique » : choisis le monde, la taille (6 salles, environ 30 min ; 10 salles, environ 1 h ; 14 salles, environ 1 h 30) et la difficulté (facile, normal, difficile, héroïque), puis <b>« Explorer un donjon »</b> (il faut au moins un héros). L'onglet <b>Jouer</b> s'ouvre :</p>
         <ul>
@@ -633,7 +645,7 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
   <section class="tab" id="tab-biblio" hidden></section>
   <section class="tab" id="tab-sansia" hidden></section>
 </main>
-<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 99 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 100 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
 
 <dialog id="dlgSaves">
   <div class="stack">
@@ -2595,7 +2607,7 @@ function genAventure(o) {
 function renderSansIA() {
   const sec = $('#tab-sansia'), c = S.config, o = ui.sa = ui.sa || { type: 'donjon', taille: 'standard', danger: 'moyen', km: 40 }, ps = persos(), sc = S.scenario;
   let h = '<div class="stack"><span class="eyebrow">Aventure sans IA</span><h2>Créer et lancer une aventure, sans IA</h2><p class="lead">Tout est tiré dans les tables de l\'application : accroche, antagoniste, indices, PNJ, voyage, lieu ou donjon, créatures et trésors. <b>Aucun appel à Claude</b> : ton quota n\'est pas utilisé' + (OFFLINE ? ', et tu es sur la version du site : pas besoin de compte Claude.' : '. Pour jouer un jour sans Internet : ouvre le fichier « La Table du Conteur » du sous-dossier hors-ligne de ton dossier JDR.') + '</p></div>';
-  h += campagneCard() + livreCatalogue() + donjonCatalogue();
+  h += campagneCard() + livreCatalogue() + bibCard('sansia') + donjonCatalogue();
   h += '<div class="card stack"><span class="eyebrow">Étape 1</span><h3>Le monde et les règles</h3><div class="grid2"><label class="field">Monde<select id="saMonde">' + Object.keys(SAVEURS).map(k => '<option value="' + k + '"' + (k === c.saveur ? ' selected' : '') + '>' + esc(SAVEURS[k][0]) + '</option>').join('') + '</select></label>'
     + '<label class="field">Règles<select id="saRegles">' + [['simple', 'Très simples'], ['inter', 'Intermédiaires'], ['detail', 'Détaillées (avec combat suivi)']].map(([v, l]) => '<option value="' + v + '"' + (v === c.regles ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></div><p class="muted" style="font-size:.9rem">' + esc(SAVEURS[c.saveur][1]) + '</p></div>';
   h += '<div class="card stack"><span class="eyebrow">Étape 2</span><h3>Générer l\'aventure</h3><div class="grid2">'
@@ -6531,7 +6543,7 @@ function renderAtelier() {
   if (ui.atStatus) h += '<p class="muted">' + esc(ui.atStatus) + '</p>';
   if (ui.atErr) h += '<p class="err">' + esc(ui.atErr) + '</p>';
   h += '</div>';
-  h += lieuGenHTML() + voyageHTML(false) + horsLigneCard();
+  h += bibCard('atelier') + lieuGenHTML() + voyageHTML(false) + horsLigneCard();
   if (s.relecture || ui.atReviewing) h += '<div class="card stack"><span class="eyebrow">Relecture de Claude</span><div class="entry mj" id="atReview">' + (s.relecture ? fmt(s.relecture) : '<p class="thinking">Claude relit ta préparation…</p>') + '</div></div>';
   h += '<div class="card stack"><span class="eyebrow">Étape 1</span><h3>La trame</h3>' + SC_GEN.map(d => scField(' data-gen="1"', d, s[d[0]] || '', true)).join('') + '</div>' + ideesCard('atelier') + filsCard('atelier') + factionsAtelierCard();
   [['scenes', 'Étape 2'], ['pnjs', 'Étape 3'], ['lieux', 'Étape 4'], ['tresors', 'Étape 5']].forEach(([col, step]) => {
@@ -8669,9 +8681,9 @@ Le roi des gobelins tombe. [Donjon terminé en difficulté Infernal.] Puis, au-d
 = victoire
 `;
 // [{ id, monde, titre, duree, resume, secs: { '1': { n, txt[], choix[{l,to}], test{stat,dd,l,ok,ko}, combat{ennemis[{nom,nb}],ok,ko}, gains[], fin } } }]
-const AVENTURES = (() => {
+function lireAventures(txt) {
   const out = [];
-  AVENTURES_TXT.split(/^### /m).slice(1).forEach(bloc => {
+  String(txt || '').replace(/\r/g, '').split(/^### /m).slice(1).forEach(bloc => {
     const lignes = bloc.split('\n'), [monde, titre, duree, resume] = lignes[0].split(' | ').map(s => s.trim());
     const av = { id: monde + '-' + norm(titre).replace(/[^a-z0-9]+/g, '-'), monde, titre, duree, resume, secs: {} };
     let cur = null;
@@ -8689,9 +8701,128 @@ const AVENTURES = (() => {
     out.push(av);
   });
   return out;
-})();
+}
+const AVENTURES = lireAventures(AVENTURES_TXT);
 const avDuMonde = k => AVENTURES.filter(a => a.monde === k);
 const livreAv = () => S.livre && (S.livre.av || AVENTURES.find(a => a.id === S.livre.id));
+/* ---------- Version 100 : les aventures de la Bibliothèque d'aventures ----------
+   Le fichier « Exporter pour la Table » de la Bibliothèque contient, pour chaque aventure, le chemin sans IA
+   (au format texte des aventures toutes prêtes) et le scénario pour le MJ Claude (mêmes cases que l'Atelier).
+   Les aventures importées sont gardées à part des parties : dans ce navigateur et, avec Claude, en ligne
+   (data/users/<id>/bib/av), pour les retrouver sur tous les appareils. */
+const URL_BIB = 'https://claude.ai/artifact/Um6k3ioz8kt9HjCpP9n5Kb';
+const KEY_BIB = 'table-du-conteur:bibliotheque';
+let bib = {};
+try { const v = JSON.parse(localStorage.getItem(KEY_BIB) || '{}'); if (v && typeof v === 'object') bib = v; } catch (e) {}
+const bibSauver = () => { try { localStorage.setItem(KEY_BIB, JSON.stringify(bib)); } catch (e) {} };
+function bibAppliquer() {
+  for (let i = AVENTURES.length - 1; i >= 0; i--) if (AVENTURES[i].perso) AVENTURES.splice(i, 1);
+  Object.keys(DIST).forEach(k => { if (k.startsWith('bib-')) delete DIST[k]; });
+  Object.values(bib).forEach(e => {
+    if (!e || !e.texte) return;
+    const a = lireAventures(e.texte)[0]; if (!a || !a.secs['1']) return;
+    Object.assign(a, { id: e.id, monde: SAVEURS[e.monde] ? e.monde : 'classique', titre: e.titre || a.titre, duree: e.duree || a.duree, resume: e.resume || a.resume, perso: true });
+    AVENTURES.push(a);
+  });
+}
+// Un scénario de la Bibliothèque, remis au format de l'Atelier du MJ (chaque élément reçoit son identifiant).
+function bibVersAtelier(sc, titre) {
+  const ns = blankScenario();
+  SC_GEN.forEach(([k]) => { ns[k] = String((sc || {})[k] || ''); });
+  if (!ns.titre) ns.titre = titre || '';
+  ['scenes', 'pnjs', 'lieux', 'tresors'].forEach(col => {
+    ns[col] = (Array.isArray((sc || {})[col]) ? sc[col] : []).map(it => { const o = { id: uid() }; SC[col].fields.forEach(([k, , ty, x]) => { o[k] = it && it[k] != null ? String(it[k]) : (ty === 'select' ? x[0] : ''); }); return o; });
+  });
+  return ns;
+}
+const bibScVide = sc => !sc || !(['accroche', 'enjeu', 'antagoniste', 'fils', 'denouements', 'secours'].some(k => String(sc[k] || '').trim()) || ['scenes', 'pnjs', 'lieux', 'tresors'].some(c => (sc[c] || []).length));
+// Lit un fichier de la Bibliothèque (.json) ou un texte d'aventure (.txt) ; renvoie les fiches à ranger.
+function bibLire(txt) {
+  const fiche = (o, texte) => {
+    const monde = SAVEURS[o.monde] ? o.monde : 'classique', titre = String(o.titre || 'Aventure sans titre').trim();
+    let tx = texte || null;
+    if (tx && !(lireAventures(tx)[0] || { secs: {} }).secs['1']) tx = null;
+    return { id: ('bib-' + norm(monde + '-' + titre).replace(/[^a-z0-9]+/g, '-')).slice(0, 80), titre, monde, duree: String(o.duree || '30 à 45 min'), resume: String(o.resume || ''), texte: tx, scenario: bibScVide(o.scenario) ? null : o.scenario, importedAt: Date.now() };
+  };
+  if (/^\s*[\[{]/.test(txt)) {
+    const o = JSON.parse(txt), list = Array.isArray(o) ? o : (o.aventures || []), textes = Array.isArray(o.textes) ? o.textes.slice() : [];
+    return list.filter(a => a && typeof a === 'object').map(a => fiche(a, Array.isArray(a.secs) && a.secs.length ? textes.shift() : null));
+  }
+  return String(txt).replace(/\r/g, '').split(/^### /m).slice(1).map(b => { const tx = '### ' + b.trim(), a = lireAventures(tx)[0] || {}; return fiche({ monde: a.monde, titre: a.titre, duree: a.duree, resume: a.resume }, tx); });
+}
+function bibImporter(f) {
+  const rd = new FileReader();
+  rd.onload = async () => {
+    let L = [];
+    try { L = bibLire(String(rd.result || '')); } catch (e) { ui.bibMsg = 'Ce fichier ne vient pas de la Bibliothèque d\'aventures (bouton « Exporter pour la Table »).'; bibRerender(); return; }
+    L = L.filter(e => e.texte || e.scenario);
+    if (!L.length) { ui.bibMsg = 'Aucune aventure à importer dans ce fichier : il faut un chemin sans IA ou un scénario.'; bibRerender(); return; }
+    let maj = 0;
+    for (const e of L) { if (bib[e.id]) maj++; bib[e.id] = e; }
+    bibSauver(); bibAppliquer();
+    const e = L[0], quoi = [e.texte ? 'son chemin se joue dans l\'onglet Sans IA' : '', e.scenario ? 'son scénario peut aller dans l\'Atelier du MJ' : ''].filter(Boolean).join(' ; ');
+    ui.bibMsg = (L.length > 1 ? L.length + ' aventures importées' + (maj ? ' (dont ' + maj + ' mises à jour)' : '') + '.' : '« ' + e.titre + ' » ' + (maj ? 'mise à jour' : 'importée') + ' : ' + quoi + '.');
+    ui.lvMonde = e.texte ? e.monde : ui.lvMonde;
+    bibRerender();
+    for (const x of L) await bibCloudEnvoyer(x);
+  };
+  rd.readAsText(f);
+}
+function bibCharger(id) {
+  const e = bib[id]; if (!e || !e.scenario) return;
+  S.scenario = bibVersAtelier(e.scenario, e.titre);
+  if (SAVEURS[e.monde] && S.config.saveur !== e.monde) { S.config.saveur = e.monde; fillPrep(); }
+  ui.atOpen = {}; ui.bibConf = ''; ui.bibMsg = ''; ui.atStatus = 'Scénario « ' + e.titre + ' » importé de la Bibliothèque d\'aventures. Relis-le, modifie ce que tu veux, puis joue.';
+  save(); setTab('atelier');
+}
+function bibRerender() { if (ui.tab === 'sansia') renderSansIA(); else if (ui.tab === 'atelier') renderAtelier(); }
+function bibClick(a) {
+  const [act, id] = [a.split(':')[0], a.slice(a.indexOf(':') + 1)];
+  if (act === 'non') { ui.bibDel = ''; ui.bibConf = ''; }
+  if (act === 'del') ui.bibDel = id;
+  if (act === 'delok') { const e = bib[id]; delete bib[id]; ui.bibDel = ''; bibSauver(); bibAppliquer(); ui.bibMsg = e ? '« ' + e.titre + ' » retirée de la Table (elle reste dans la Bibliothèque d\'aventures).' : ''; if (cloud) cloud.doc(bibCol() + '/' + id).delete().catch(() => {}); }
+  if (act === 'atelier') { if (scHasContent()) ui.bibConf = id; else { bibCharger(id); return; } }
+  if (act === 'atelierok') { bibCharger(id); return; }
+  if (act === 'jouer') { ui.bibMsg = ''; const lv = livreSaClick('livre:' + id); if (lv) return; ui.lvMonde = (bib[id] || {}).monde || ui.lvMonde; renderSansIA(); const el = $('#livres'); if (el) el.scrollIntoView({ block: 'start' }); return; }
+  bibRerender();
+}
+function bibCard(ou) {
+  const L = Object.values(bib).sort((a, b) => (b.importedAt || 0) - (a.importedAt || 0)), ps = persos(), lien = window.__TDC_SITE ? 'bibliotheque.html' : URL_BIB;
+  let h = '<div class="card stack" id="bib-' + ou + '"><span class="eyebrow">Nouveau · Bibliothèque d\'aventures</span><h3>' + (ou === 'atelier' ? 'Importer un scénario de la Bibliothèque d\'aventures' : 'Jouer vos aventures de la Bibliothèque d\'aventures') + '</h3>';
+  h += '<p>' + (ou === 'atelier' ? 'Écris ton scénario dans la Bibliothèque d\'aventures, touche « Exporter pour la Table », puis importe le fichier ici : « Mettre le scénario dans l\'Atelier » remplit cette préparation.' : 'Écris ton aventure dans la Bibliothèque d\'aventures, touche « Exporter pour la Table », puis importe le fichier ici : son chemin se joue comme les aventures toutes prêtes (même durées, mêmes dés, mêmes adversaires).') + '</p>';
+  h += '<div class="row"><label class="btn primary" for="bibFile-' + ou + '" style="cursor:pointer">Importer une aventure</label><input type="file" id="bibFile-' + ou + '" accept=".json,.txt,.md,application/json,text/plain" hidden><a class="btn" href="' + lien + '" target="_blank" rel="noopener">Ouvrir la Bibliothèque d\'aventures ↗</a></div>';
+  if (ui.bibMsg) h += '<p class="banner" style="font-size:.95rem">' + esc(ui.bibMsg) + '</p>';
+  if (ui.bibConf && bib[ui.bibConf]) h += '<div class="row banner"><span>Remplacer ta préparation actuelle « ' + esc(S.scenario.titre || 'sans titre') + ' » par le scénario « ' + esc(bib[ui.bibConf].titre) + ' » ?</span><button class="btn small danger" data-bib="atelierok:' + esc(ui.bibConf) + '">Remplacer</button><button class="btn small" data-bib="non">Annuler</button></div>';
+  h += L.length ? L.map(e => '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.1rem">' + esc(e.titre) + '</b><span class="muted" style="font-size:.88rem">' + esc((SAVEURS[e.monde] || [e.monde])[0]) + ' · ' + esc(e.duree) + (e.texte ? ' · chemin sans IA' : '') + (e.scenario ? ' · scénario pour le MJ' : '') + '</span>' + (e.resume ? '<span>' + esc(e.resume) + '</span>' : '')
+    + '<div class="row">' + (ou === 'sansia' && e.texte ? '<button class="btn small primary" data-bib="jouer:' + esc(e.id) + '"' + (ps.length ? '' : ' disabled') + '>Jouer cette aventure</button>' : '') + (e.scenario ? '<button class="btn small' + (ou === 'atelier' ? ' primary' : '') + '" data-bib="atelier:' + esc(e.id) + '">Mettre le scénario dans l\'Atelier</button>' : '')
+    + (ui.bibDel === e.id ? '<button class="btn small danger" data-bib="delok:' + esc(e.id) + '">Confirmer : retirer de la Table</button><button class="btn small" data-bib="non">Annuler</button>' : '<button class="btn small ghost danger" data-bib="del:' + esc(e.id) + '">Retirer</button>') + '</div></div>').join('')
+    : '<p class="muted">Aucune aventure importée pour l\'instant.</p>';
+  if (ou === 'sansia' && L.some(e => e.texte) && !ps.length) h += '<p class="muted">Il faut d\'abord au moins un héros (étape 3 ci-dessous).</p>';
+  return h + '</div>';
+}
+document.addEventListener('change', e => { const el = e.target; if (!el.id || !el.id.startsWith('bibFile-')) return; const f = el.files && el.files[0]; el.value = ''; if (f) bibImporter(f); }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-bib]'); if (!b) return; e.stopPropagation(); bibClick(b.dataset.bib); }, true);
+// En ligne (avec Claude) : les aventures importées suivent le joueur sur ses appareils.
+const bibCol = () => clCol() + '/bib/av';
+async function bibCloudEnvoyer(e) {
+  if (!cloud || !e) return;
+  const d = Object.assign({}, e); delete d.cloud;
+  if (JSON.stringify(d).length > 240000) return;
+  try { await cloud.doc(bibCol() + '/' + e.id).set(d); if (bib[e.id]) { bib[e.id].cloud = true; bibSauver(); } } catch (err) {}
+}
+async function bibCloudSync() {
+  if (!cloud) return;
+  try {
+    const snap = await cloud.collection(bibCol()).get(), vus = {};
+    let change = false;
+    snap.docs.forEach(d => { const r = d.data() || {}; if (!r.id) return; vus[r.id] = 1; const l = bib[r.id]; if (!l || (r.importedAt || 0) > (l.importedAt || 0)) { bib[r.id] = Object.assign({}, r, { cloud: true }); change = true; } else l.cloud = true; });
+    for (const e of Object.values(bib)) { if (vus[e.id]) continue; if (e.cloud) { delete bib[e.id]; change = true; } else await bibCloudEnvoyer(e); }
+    bibSauver();
+    if (change) { bibAppliquer(); const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) bibRerender(); }
+  } catch (err) {}
+}
+let bibVu = 0;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cloud && Date.now() - bibVu > 20000) { bibVu = Date.now(); bibCloudSync(); } });
 // Paragraphe de l'aventure, ou imprévu tiré au sort (mode 1 h), gardé dans la partie.
 const secDe = (av, n) => (S.livre && S.livre.extra && S.livre.extra[n]) || av.secs[n];
 const livreSec = () => { const a = livreAv(); return a && secDe(a, S.livre.sec); };
@@ -8762,7 +8893,8 @@ function livreDemarrer(id, duree) {
   c.mode = 'libre';
   if (S.combat.liste.length) S.combat = { round: 0, tour: 0, liste: [] };
   S.livre = { id, sec: '1', vus: [], gains: {}, test: null, combat: false, fini: null, debut: Date.now(), duree: duree || (DUREES_SIMPLES.includes(c.livreDuree) ? c.livreDuree : 'normal'), extra: {}, nInter: 0 };
-  S.log.push({ t: 'note', text: 'Aventure toute prête : « ' + av.titre + ' » (' + SAVEURS[av.monde][0] + ').' });
+  if (av.perso) S.livre.av = JSON.parse(JSON.stringify(av));
+  S.log.push({ t: 'note', text: (av.perso ? 'Aventure de la Bibliothèque' : 'Aventure toute prête') + ' : « ' + av.titre + ' » (' + SAVEURS[av.monde][0] + ').' });
   livreAller('1');
 }
 function livreAller(n) {
@@ -8915,7 +9047,7 @@ function livreCatalogue() {
   h += '<label class="field">Monde<select id="lvMonde">' + mondes.map(m => '<option value="' + m + '"' + (m === k ? ' selected' : '') + '>' + esc(SAVEURS[m][0]) + ' (' + avDuMonde(m).length + ')</option>').join('') + '</select></label>';
   const du = DUREES[S.config.livreDuree] ? S.config.livreDuree : 'normal';
   h += '<label class="field">Durée de la partie<select id="lvDuree">' + Object.entries(DUREES).map(([v, [l, d]]) => '<option value="' + v + '"' + (v === du ? ' selected' : '') + '>' + l + ' : ' + d + '</option>').join('') + '</select></label>';
-  h += avDuMonde(k).map(a => '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.15rem">' + esc(a.titre) + '</b><span class="muted" style="font-size:.88rem">' + esc(a.duree) + ' · ' + (n => n + ' fin' + (n > 1 ? 's' : '') + ' écrite' + (n > 1 ? 's' : '')) (Object.values(a.secs).filter(x => x.fin).length) + ' · ' + Object.keys(a.secs).length + ' paragraphes</span><span>' + esc(a.resume) + '</span><div class="row"><button class="btn small primary" data-sa="livre:' + a.id + '"' + (ps.length ? '' : ' disabled') + '>' + (CAMPAGNES[du] ? 'Commencer « ' + CAMPAGNES[du][1] + ' » par cette aventure' : 'Jouer cette aventure') + '</button>' + (S.livre && S.livre.id === a.id && !S.livre.fini ? '<span class="badge">en cours</span>' : '') + '</div></div>').join('');
+  h += avDuMonde(k).map(a => '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.15rem">' + esc(a.titre) + (a.perso ? ' <span class="badge">📚 Bibliothèque</span>' : '') + '</b><span class="muted" style="font-size:.88rem">' + esc(a.duree) + ' · ' + (n => n + ' fin' + (n > 1 ? 's' : '') + ' écrite' + (n > 1 ? 's' : '')) (Object.values(a.secs).filter(x => x.fin).length) + ' · ' + Object.keys(a.secs).length + ' paragraphes</span><span>' + esc(a.resume) + '</span><div class="row"><button class="btn small primary" data-sa="livre:' + a.id + '"' + (ps.length ? '' : ' disabled') + '>' + (CAMPAGNES[du] ? 'Commencer « ' + CAMPAGNES[du][1] + ' » par cette aventure' : 'Jouer cette aventure') + '</button>' + (S.livre && S.livre.id === a.id && !S.livre.fini ? '<span class="badge">en cours</span>' : '') + '</div></div>').join('');
   if (CAMPAGNES[du]) h += '<p class="banner" style="font-size:.92rem">' + (du === 'deuxh' ? '<b>2 h</b> : l\'aventure choisie (avec 3 imprévus en chemin), puis un donjon automatique de 8 salles.' : '<b>' + esc(CAMPAGNES[du][0]) + '</b> : ' + (du === 'c4' ? '4 chapitres en 2 soirées : l\'aventure choisie, un donjon, l\'autre aventure du monde, puis un dernier donjon.' : '7 chapitres en 4 soirées : les deux aventures du monde et 5 donjons de plus en plus dangereux, jusqu\'au boss final.') + ' Les héros récupèrent tous leurs PV entre deux chapitres, et l\'application indique quand faire une pause.') + '</p>';
   if (!ps.length) h += '<p class="muted">Il faut d\'abord au moins un héros (étape 3 ci-dessous).</p>';
   else if (k !== S.config.saveur) h += '<p class="muted" style="font-size:.9rem">Lancer une aventure de ce monde fera passer la partie dans le monde « ' + esc(SAVEURS[k][0]) + ' ».</p>';
@@ -10688,7 +10820,7 @@ function majCloudUI() {
     cloud = db; cloudUid = id; cloudEtat = 'ok';
     const n = await cloudRecuperer();
     if (n) cloudMsg = n + ' partie' + (n > 1 ? 's' : '') + ' récupérée' + (n > 1 ? 's' : '') + ' en ligne.';
-    majCloudUI(); cloudPlanifier();
+    majCloudUI(); cloudPlanifier(); bibCloudSync();
     // Les parties jouées seulement dans ce navigateur avant la sauvegarde en ligne sont envoyées une fois.
     for (const g of Object.values(store.games)) if (g !== S && !estVide(g) && !(g.cloudAt >= g.updated)) await cloudEnvoyer(g);
   } catch (e) { cloud = null; majCloudUI(); }
@@ -10704,6 +10836,7 @@ window.addEventListener('pagehide', () => cloudMaintenant());
 if (location.protocol === 'file:') window.__tdc = { livre: { AVENTURES, beteMonde }, applyTags: t => { applyTags(t); save(); renderJouer(); }, souffleur: t => { ajouterEnnemisDe(t); save(); renderJouer(); }, etat: () => S, recit: () => recitMd(), nom: t => nomExport(t), genNom, nomInedit, regles: () => mjRules(), fauxClaude: f => { sampleFn = f; }, tables: k => [RENCONTRES[k], PNJ_TABLES[k], PNJ_NOMMES[k], BETES[k], MONDES_DETAIL[k]] };
 
 /* ---------- Démarrage ---------- */
+bibAppliquer();
 buildPrep(); fillPrep(); aiBanner(); renderParcours();
 setTab(S.log.length ? 'jouer' : 'comprendre');
 })();
