@@ -410,7 +410,43 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
       <h3>Comment utiliser La Table du Conteur</h3>
       <p class="muted">Trois onglets, dans l'ordre : <b>Préparer</b> (le monde, le ton, le point de départ), <b>Héros</b> (chaque joueur choisit ou crée son héros), <b>Jouer</b> (le MJ raconte, vous dites ce que vous faites). Les nouveautés sont expliquées ci-dessous ; cliquez sur un titre pour l'ouvrir.</p>
 
-      <details open><summary><b>Nouveau (version 102) : importer une aventure devient plus simple</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+      <details open><summary><b>Nouveau (version 106) : les campagnes avec le MJ Claude</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p>Un chapitre de campagne se joue maintenant de deux façons : <b>« ▶ … (sans IA) »</b>, ou <b>« 🎙 Avec le MJ Claude »</b>.</p>
+        <ol>
+          <li>Touche <b>« 🎙 Avec le MJ Claude »</b> (dans la ligne de la campagne ou dans le registre) : le scénario du chapitre part dans l'Atelier du MJ. Relis-le, puis joue dans l'onglet Jouer.</li>
+          <li><b>L'XP se compte toute seule</b> : le MJ Claude sait qu'il doit donner l'expérience selon le rang des monstres vaincus (G 10, F 20, E 40, D 80, C 150, B 300, A 600, S 1 200). Chaque XP qu'il donne s'ajoute au héros dans le registre, qui calcule le niveau.</li>
+          <li><b>À la fin du chapitre</b>, ouvre le registre : une bande « 🎙 Chapitre en cours avec le MJ Claude » propose <b>Victoire</b>, <b>Fin mitigée</b> ou <b>Défaite</b>. Touche la bonne fin : le chapitre est noté comme joué, et le suivant est proposé.</li>
+        </ol>
+        <p>Si le MJ oublie de donner de l'XP, tu peux toujours la corriger à la main dans la case XP du héros.</p>
+      </div></details>
+      <details><summary><b>Version 105 : rang, niveau et XP des héros dans le registre</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p>Dans le registre de campagne, chaque héros a maintenant son <b>rang</b> (de G à S), son <b>niveau</b> (15 niveaux par rang) et une <b>barre d'XP</b>.</p>
+        <ol>
+          <li><b>L'XP se compte toute seule</b> : chaque « + XP » gagné pendant un chapitre de campagne s'ajoute à chaque héros de la partie.</li>
+          <li><b>Le niveau se calcule tout seul</b> : il faut 50 XP par niveau au rang G, 100 au rang F, 200 au rang E, 400 au rang D, 750 au rang C, 1 500 au rang B, 3 000 au rang A, 6 000 au rang S (environ 5 monstres de son rang).</li>
+          <li><b>Changer de rang</b> : au niveau 15, le héros doit réussir une épreuve de rang (vaincre un monstre du rang supérieur). Touche alors <b>« ✓ Épreuve réussie : passer au rang … »</b> : il repart au niveau 1 du rang suivant.</li>
+          <li><b>Tout se corrige à la main</b> : le rang se choisit dans la liste (« — » pour un héros sans rang, comme Thomas), et l'XP se tape dans sa case, par exemple pour les monstres tués avec le MJ Claude.</li>
+        </ol>
+        <p>« Recommencer la campagne » remet l'XP à zéro ; l'ancienne progression est gardée dans « Parties précédentes ».</p>
+      </div></details>
+      <details><summary><b>Version 104 : recommencer une campagne, et des imprévus qui changent à chaque partie</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p><b>Recommencer une campagne</b> : dans le registre, bouton <b>« 🔄 Recommencer la campagne »</b>. La Table demande de confirmer, puis repart du chapitre 1 avec un registre vierge. Rien n'est perdu : l'ancien registre est archivé, et on le relit en bas du registre, dans <b>« Parties précédentes »</b> (les chapitres joués, leur fin, les résumés et les notes ; jusqu'à 10 parties gardées).</p>
+        <p><b>Des imprévus qui changent</b> : un chapitre de campagne peut contenir ses propres imprévus (le fichier de la campagne les apporte, par exemple « Un non-éveillé »). En jouant sans IA, la Table en tire au sort <b>0, 1 ou 2</b> pendant le chapitre : une épreuve, une trouvaille ou un petit combat, puis on reprend le fil. Rejouer un chapitre ne donne donc jamais tout à fait la même partie.</p>
+        <p>Avec le MJ Claude, c'est encore plus libre : Claude improvise selon vos choix, en suivant les consignes du scénario.</p>
+        <p>Pour profiter des imprévus, réimporte le fichier de la campagne avec <b>« 📥 Importer une aventure »</b> : les chapitres déjà importés sont mis à jour, sans doublon.</p>
+      </div></details>
+      <details><summary><b>Version 103 : les campagnes et leur registre</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p>Une <b>campagne écrite</b> est une longue histoire découpée en chapitres (par exemple « Un non-éveillé », 60 chapitres), écrite dans la <b>Bibliothèque d'aventures</b>. Chaque chapitre s'y exporte comme une aventure, avec son numéro. À ne pas confondre avec les durées « Campagne 4 h / 8 h », qui enchaînent des aventures et des donjons tirés par la Table : elles fonctionnent comme avant.</p>
+        <ol>
+          <li><b>Importer</b> : dans la Bibliothèque, touche « Exporter pour la Table », puis dans la Table <b>« 📥 Importer une aventure »</b>. Un seul fichier peut contenir plusieurs chapitres ; tu peux en importer d'autres plus tard (un chapitre réimporté est mis à jour, pas en double).</li>
+          <li><b>Trouver la campagne</b> : onglet <b>Sans IA</b>, liste du monde (ex. Portails et Chasseurs) et carte « Bibliothèque d'aventures ». La campagne tient sur <b>une seule ligne</b>, avec l'étiquette <b>« 📜 Campagne · 60 chapitres »</b> : touche-la pour la déplier et voir ses chapitres dans l'ordre (« Chapitre 1 », « Chapitre 2 »…). Pas de choix de durée pour eux : chaque chapitre se joue entier, à sa durée écrite (1 h), sans les imprévus du mode 1 h (depuis la version 104, un chapitre peut avoir ses propres imprévus).</li>
+          <li><b>Jouer</b> : « ▶ Commencer la campagne », puis à la fin de chaque chapitre <b>« ▶ Jouer le chapitre suivant »</b>. Si le chapitre suivant n'est pas encore importé, la Table le dit (« Le chapitre 6 n'est pas encore importé ») : importe-le, puis recommence.</li>
+          <li><b>Le registre</b> : bouton <b>« 📒 Registre »</b> sur la ligne de la campagne, et « 📒 Registre de la campagne » pendant la partie. Il montre les chapitres (joués, en cours, à venir, avec la fin obtenue et la date), le chapitre en cours, les héros avec leurs capacités et leurs objets (repris de leurs fiches), deux cases libres <b>« Jour dans le donjon »</b> et <b>« Rang des monstres »</b>, un <b>« Résumé de la séance »</b> par chapitre joué et des <b>« Notes »</b>.</li>
+        </ol>
+        <p>Quand un chapitre se termine, le registre <b>se remplit tout seul</b> : la fin (victoire, mitigée ou défaite), la date, et un résumé pré-rempli avec les choix faits, les épreuves et les combats du chemin. Complète-le ou réécris-le comme tu veux : ce que tu écris n'est plus remplacé.</p>
+        <p>Le registre s'enregistre tout seul, dans ce navigateur et, avec Claude, en ligne : il te suit du téléphone au PC (« Parties », puis « Synchroniser maintenant », le met aussi à jour). « Exporter la partie » et « Exporter toutes les parties » l'emportent dans le fichier de sauvegarde, et l'importer le remet en place (version 103.1, depuis le 10/12/2026 ; avant, seul « Exporter toutes les parties » l'emportait).</p>
+      </div></details>
+      <details><summary><b>Version 102 : importer une aventure devient plus simple</b></summary><div class="stack" style="gap:6px;margin-top:6px">
         <p><b>Un seul bouton, toujours au même endroit</b> : <b>« 📥 Importer une aventure »</b>, en haut de la Table, à côté de « Parties ». Il est visible depuis n'importe quel onglet.</p>
         <ol>
           <li>Dans la <b>Bibliothèque d'aventures</b>, ouvre ton aventure et touche <b>« Exporter pour la Table »</b> (le fichier arrive dans Téléchargements).</li>
@@ -667,7 +703,7 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
   <section class="tab" id="tab-biblio" hidden></section>
   <section class="tab" id="tab-sansia" hidden></section>
 </main>
-<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 102 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 106 du 10/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
 
 <dialog id="dlgSaves">
   <div class="stack">
@@ -2629,7 +2665,7 @@ function genAventure(o) {
 function renderSansIA() {
   const sec = $('#tab-sansia'), c = S.config, o = ui.sa = ui.sa || { type: 'donjon', taille: 'standard', danger: 'moyen', km: 40 }, ps = persos(), sc = S.scenario;
   let h = '<div class="stack"><span class="eyebrow">Aventure sans IA</span><h2>Créer et lancer une aventure, sans IA</h2><p class="lead">Tout est tiré dans les tables de l\'application : accroche, antagoniste, indices, PNJ, voyage, lieu ou donjon, créatures et trésors. <b>Aucun appel à Claude</b> : ton quota n\'est pas utilisé' + (OFFLINE ? ', et tu es sur la version du site : pas besoin de compte Claude.' : '. Pour jouer un jour sans Internet : ouvre le fichier « La Table du Conteur » du sous-dossier hors-ligne de ton dossier JDR.') + '</p></div>';
-  h += campagneCard() + livreCatalogue() + bibCard('sansia') + donjonCatalogue();
+  h += regCard() + campagneCard() + livreCatalogue() + bibCard('sansia') + donjonCatalogue();
   h += '<div class="card stack"><span class="eyebrow">Étape 1</span><h3>Le monde et les règles</h3><div class="grid2"><label class="field">Monde<select id="saMonde">' + Object.keys(SAVEURS).map(k => '<option value="' + k + '"' + (k === c.saveur ? ' selected' : '') + '>' + esc(SAVEURS[k][0]) + '</option>').join('') + '</select></label>'
     + '<label class="field">Règles<select id="saRegles">' + [['simple', 'Très simples'], ['inter', 'Intermédiaires'], ['detail', 'Détaillées (avec combat suivi)']].map(([v, l]) => '<option value="' + v + '"' + (v === c.regles ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></div><p class="muted" style="font-size:.9rem">' + esc(SAVEURS[c.saveur][1]) + '</p></div>';
   h += '<div class="card stack"><span class="eyebrow">Étape 2</span><h3>Générer l\'aventure</h3><div class="grid2">'
@@ -5682,7 +5718,7 @@ async function upgradeAll(msgEl) {
 function mjRules() {
   const c = S.config;
   const ps = persos();
-  return 'Tu es ' + c.mjNom + ', Maître du Jeu d\'une partie de jeu de rôle sur table, en français. Les joueurs sont assis devant le même écran et ' + (c.experience === 'habitues' ? 'ont l\'habitude du jeu de rôle.' : 'débutent.') + '\n\nMONDE : ' + worldText() + (RENCONTRES[c.saveur] ? '\nTABLE DE RENCONTRES DE CE MONDE (puise-y quand le récit s\'y prête, choisis selon la situation et adapte ; ne la suis pas à la lettre et ne la cite pas) :\n' + rencontresTexte(c.saveur, 3) : '') + (PNJ_TABLES[c.saveur] ? '\nPNJ TYPIQUES DE CE MONDE (rôle, trait dominant, accroche ; donne-leur un nom, une voix et un but, et combine-les avec les rencontres) :\n' + pnjTexte(c.saveur, 4) : '') + (BETES[c.saveur] && isDetail() ? '\nBESTIAIRE DE CE MONDE (utilise ces créatures et leurs stats exactes dans les balises ENNEMI ; applique leur particularité) :\n' + betesTexte(c.saveur, true) : BETES[c.saveur] ? '\nCRÉATURES TYPIQUES DE CE MONDE : ' + betesUtiles(c.saveur).map(b => b.nom + ' (' + b.danger + ', ' + b.part + ')').join(' ; ') : '') + '\nPOUR DONNER DE LA PROFONDEUR À UN PNJ, donne-lui une motivation et un secret, par exemple : motivations — ' + echant(MOTIVATIONS, 4).join(' ; ') + '. Secrets — ' + echant(SECRETS, 4).join(' ; ') + '. Le secret se découvre en jouant, jamais d\'emblée.' + (PNJ_NOMMES[c.saveur] ? '\nPNJ NOMMÉS DE CE MONDE (tu peux les faire apparaître et en faire des personnages récurrents, avec leur nom, leur apparence et leur accroche) :\n' + pnjNommesTexte(c.saveur, 2) : '') + (IDEES[c.saveur] ? '\nACCROCHES, RUMEURS ET REBONDISSEMENTS DE CE MONDE (si le contexte de départ est vide, inspire-toi d\'une accroche ; fais circuler des rumeurs par la bouche des PNJ, à la taverne ou au campement, sans jamais dire si elles sont vraies, et que la vérité se découvre en jouant ; quand l\'histoire s\'essouffle, glisse un rebondissement adapté à la situation ; quand les héros fouillent un lieu ou reçoivent une récompense, offre parfois un objet de la table, dont l\'accroche ou la malédiction se révèle en jouant ; adapte, ne cite pas) :\n' + ideesTexte(c.saveur, true) : '') + nomsPourMj() + mjOutilsTexte() + compagnonsRegles() + reglesSup() + prologueRegle() + factionsTexte(c.saveur) + filsTexte() + carnetRegles() + '\nTON : ' + tonsTexte(c.tons) + '\n' + limitsText() + '\n' + rulesText() + '\nCONTEXTE DE DÉPART : ' + (S.contexte.trim() || 'à toi de choisir un début d\'aventure accrocheur et adapté aux héros.') + '\n\nHÉROS :\n' + ps.map(ficheText).join('\n') + (S.combat.liste.length ? '\n\n' + combatTexte() : '') + (S.resume ? '\n\nRÉSUMÉ DE L\'HISTOIRE JUSQU\'ICI :\n' + S.resume : '') + '\n\nCOMMENT TU RÉPONDS :\n- ' + LONGUEUR_TXT[c.longueur || 'moyenne'] + ', au présent, vivant et concret. Fais parler les PNJ avec du caractère et une voix propre. Paragraphes courts, pas de titres.' + storyCraft() + '\n- Ne décide jamais à la place des joueurs de ce que font, disent ou ressentent leurs héros.\n- Donne la parole à tour de rôle à chaque héros, nomme-les, et termine par une question claire : que fait untel ?\n- Récompense les idées originales. Un échec fait bifurquer l\'histoire, il ne la bloque pas.\n- Quand une action est incertaine, demande UN seul jet avec cette balise exacte sur sa propre ligne, puis arrête-toi pour attendre le résultat :\n[JET: NomDuHéros | ' + stats().map(s => s[1]).join(' ou ') + ' | difficulté | compétence ou atout utilisé (facultatif) | avantage ou désavantage si besoin]\n  Difficulté : 8 facile, 10 ordinaire, 12 moyen, 16 difficile, 20 héroïque. Choisis-la selon la tâche, pas pour piéger : une action ordinaire d\'un héros compétent est à 10, une vraie difficulté à 12-14 ; garde 16 et plus pour l\'exceptionnel. Un héros à +2 dans la bonne caractéristique réussit une difficulté 12 un peu plus d\'une fois sur deux. Si une compétence de sa fiche ou une affinité d\'essence s\'applique, NOMME-LA dans le 4e champ : l\'application ajoute elle-même son bonus de rang et l\'avantage s\'il y a droit ; ne baisse donc pas la difficulté pour elle. Donne l\'avantage quand le héros a une très bonne idée ou une aide.\n- Quand un héros perd ou regagne des PV : [PV: NomDuHéros | -2]. Quand il gagne ou perd un objet : [OBJET: NomDuHéros | + corde] ou [OBJET: NomDuHéros | - potion].' + (isInter() ? ' Expérience : [XP: NomDuHéros | +20]. Or : [OR: NomDuHéros | +5].' : '') + (isDetail() ? '\n- Combat : l\'application tient le suivi (ordre d\'initiative, PV, Défense, tour en cours) ; son état exact t\'est donné plus haut, fais-lui confiance. Quand un combat commence, déclare chaque adversaire sur sa propre ligne : [ENNEMI: Nom unique | PV 7 | Défense 12 | Init +2 | Attaque +3 | Dégâts 1d6] (noms distincts : Gobelin 1, Gobelin 2). L\'application lance alors l\'initiative. Suis l\'ordre : au tour d\'un héros, demande-lui ce qu\'il fait ; s\'il attaque avec une arme, écris [ATTAQUE: NomDuHéros | arme | cible] et arrête-toi : l\'application lance l\'attaque contre la Défense de la cible, les dégâts, et met à jour les PV. Pour un sort ou une action spéciale contre un adversaire, utilise [JET: …] puis [ENNEMI_PV: cible | -X]. Au tour d\'un adversaire, lance ses dés toi-même, annonce le résultat en mots et applique [PV: NomDuHéros | -X]. Chaque fois que tu as raconté la fin du tour de quelqu\'un (héros ou adversaire), ajoute [TOUR_SUIVANT]. Si les adversaires fuient ou se rendent : [FIN_COMBAT]. Un adversaire à 0 PV est vaincu ; le combat se termine tout seul quand ils le sont tous. États : [ETAT: NomDuHéros | + empoisonné] ou [ETAT: NomDuHéros | - empoisonné]. Consommables : [OBJET: NomDuHéros | - 1 torche], [OBJET: NomDuHéros | + 3 rations]. Tiens compte de l\'inventaire, de la charge et de l\'argent réels des héros : ils ne peuvent utiliser que ce qu\'ils possèdent.' : combatSimpleRegles()) + (S.config.tuto ? TUTO_TXT : '') + (S.config.suivreScenario && scHasContent() ? '\n\nPRÉPARATION DU MJ (suis cette trame mais adapte-toi aux choix des joueurs ; ne révèle jamais un secret ou un indice sans que les héros le découvrent) :\n' + cut(scenarioText(), 15000) : '') + '\n- Les balises sont lues par l\'application et cachées aux joueurs ; décris aussi l\'effet en mots.\n- Les messages commençant par « Jet de » sont des résultats de dés lancés par l\'application : raconte la conséquence.' + (c.pedagogie ? '\n- Mode découverte : quand c\'est utile (pas à chaque fois), ajoute une dernière ligne qui commence par « Astuce : » et explique en une phrase une règle ou une bonne pratique du jeu de rôle.' : '');
+  return 'Tu es ' + c.mjNom + ', Maître du Jeu d\'une partie de jeu de rôle sur table, en français. Les joueurs sont assis devant le même écran et ' + (c.experience === 'habitues' ? 'ont l\'habitude du jeu de rôle.' : 'débutent.') + '\n\nMONDE : ' + worldText() + (RENCONTRES[c.saveur] ? '\nTABLE DE RENCONTRES DE CE MONDE (puise-y quand le récit s\'y prête, choisis selon la situation et adapte ; ne la suis pas à la lettre et ne la cite pas) :\n' + rencontresTexte(c.saveur, 3) : '') + (PNJ_TABLES[c.saveur] ? '\nPNJ TYPIQUES DE CE MONDE (rôle, trait dominant, accroche ; donne-leur un nom, une voix et un but, et combine-les avec les rencontres) :\n' + pnjTexte(c.saveur, 4) : '') + (BETES[c.saveur] && isDetail() ? '\nBESTIAIRE DE CE MONDE (utilise ces créatures et leurs stats exactes dans les balises ENNEMI ; applique leur particularité) :\n' + betesTexte(c.saveur, true) : BETES[c.saveur] ? '\nCRÉATURES TYPIQUES DE CE MONDE : ' + betesUtiles(c.saveur).map(b => b.nom + ' (' + b.danger + ', ' + b.part + ')').join(' ; ') : '') + '\nPOUR DONNER DE LA PROFONDEUR À UN PNJ, donne-lui une motivation et un secret, par exemple : motivations — ' + echant(MOTIVATIONS, 4).join(' ; ') + '. Secrets — ' + echant(SECRETS, 4).join(' ; ') + '. Le secret se découvre en jouant, jamais d\'emblée.' + (PNJ_NOMMES[c.saveur] ? '\nPNJ NOMMÉS DE CE MONDE (tu peux les faire apparaître et en faire des personnages récurrents, avec leur nom, leur apparence et leur accroche) :\n' + pnjNommesTexte(c.saveur, 2) : '') + (IDEES[c.saveur] ? '\nACCROCHES, RUMEURS ET REBONDISSEMENTS DE CE MONDE (si le contexte de départ est vide, inspire-toi d\'une accroche ; fais circuler des rumeurs par la bouche des PNJ, à la taverne ou au campement, sans jamais dire si elles sont vraies, et que la vérité se découvre en jouant ; quand l\'histoire s\'essouffle, glisse un rebondissement adapté à la situation ; quand les héros fouillent un lieu ou reçoivent une récompense, offre parfois un objet de la table, dont l\'accroche ou la malédiction se révèle en jouant ; adapte, ne cite pas) :\n' + ideesTexte(c.saveur, true) : '') + nomsPourMj() + mjOutilsTexte() + compagnonsRegles() + reglesSup() + prologueRegle() + factionsTexte(c.saveur) + filsTexte() + carnetRegles() + '\nTON : ' + tonsTexte(c.tons) + '\n' + limitsText() + '\n' + rulesText() + '\nCONTEXTE DE DÉPART : ' + (S.contexte.trim() || 'à toi de choisir un début d\'aventure accrocheur et adapté aux héros.') + '\n\nHÉROS :\n' + ps.map(ficheText).join('\n') + (S.combat.liste.length ? '\n\n' + combatTexte() : '') + (S.resume ? '\n\nRÉSUMÉ DE L\'HISTOIRE JUSQU\'ICI :\n' + S.resume : '') + '\n\nCOMMENT TU RÉPONDS :\n- ' + LONGUEUR_TXT[c.longueur || 'moyenne'] + ', au présent, vivant et concret. Fais parler les PNJ avec du caractère et une voix propre. Paragraphes courts, pas de titres.' + storyCraft() + '\n- Ne décide jamais à la place des joueurs de ce que font, disent ou ressentent leurs héros.\n- Donne la parole à tour de rôle à chaque héros, nomme-les, et termine par une question claire : que fait untel ?\n- Récompense les idées originales. Un échec fait bifurquer l\'histoire, il ne la bloque pas.\n- Quand une action est incertaine, demande UN seul jet avec cette balise exacte sur sa propre ligne, puis arrête-toi pour attendre le résultat :\n[JET: NomDuHéros | ' + stats().map(s => s[1]).join(' ou ') + ' | difficulté | compétence ou atout utilisé (facultatif) | avantage ou désavantage si besoin]\n  Difficulté : 8 facile, 10 ordinaire, 12 moyen, 16 difficile, 20 héroïque. Choisis-la selon la tâche, pas pour piéger : une action ordinaire d\'un héros compétent est à 10, une vraie difficulté à 12-14 ; garde 16 et plus pour l\'exceptionnel. Un héros à +2 dans la bonne caractéristique réussit une difficulté 12 un peu plus d\'une fois sur deux. Si une compétence de sa fiche ou une affinité d\'essence s\'applique, NOMME-LA dans le 4e champ : l\'application ajoute elle-même son bonus de rang et l\'avantage s\'il y a droit ; ne baisse donc pas la difficulté pour elle. Donne l\'avantage quand le héros a une très bonne idée ou une aide.\n- Quand un héros perd ou regagne des PV : [PV: NomDuHéros | -2]. Quand il gagne ou perd un objet : [OBJET: NomDuHéros | + corde] ou [OBJET: NomDuHéros | - potion].' + (isInter() ? ' Expérience : [XP: NomDuHéros | +20]. Or : [OR: NomDuHéros | +5].' : '') + (S.mjCamp ? ' Campagne « ' + S.mjCamp.nom + ' », chapitre ' + S.mjCamp.ch + ' : à chaque monstre vaincu, donne l\'expérience à chaque héros qui a combattu, selon le rang du monstre : [XP: NomDuHéros | +10] (rang G 10, F 20, E 40, D 80, C 150, B 300, A 600, S 1200) ; une belle réussite ou une bonne idée vaut 5 à 10 XP. L\'application compte le niveau (15 par rang) dans le registre de la campagne.' : '') + (isDetail() ? '\n- Combat : l\'application tient le suivi (ordre d\'initiative, PV, Défense, tour en cours) ; son état exact t\'est donné plus haut, fais-lui confiance. Quand un combat commence, déclare chaque adversaire sur sa propre ligne : [ENNEMI: Nom unique | PV 7 | Défense 12 | Init +2 | Attaque +3 | Dégâts 1d6] (noms distincts : Gobelin 1, Gobelin 2). L\'application lance alors l\'initiative. Suis l\'ordre : au tour d\'un héros, demande-lui ce qu\'il fait ; s\'il attaque avec une arme, écris [ATTAQUE: NomDuHéros | arme | cible] et arrête-toi : l\'application lance l\'attaque contre la Défense de la cible, les dégâts, et met à jour les PV. Pour un sort ou une action spéciale contre un adversaire, utilise [JET: …] puis [ENNEMI_PV: cible | -X]. Au tour d\'un adversaire, lance ses dés toi-même, annonce le résultat en mots et applique [PV: NomDuHéros | -X]. Chaque fois que tu as raconté la fin du tour de quelqu\'un (héros ou adversaire), ajoute [TOUR_SUIVANT]. Si les adversaires fuient ou se rendent : [FIN_COMBAT]. Un adversaire à 0 PV est vaincu ; le combat se termine tout seul quand ils le sont tous. États : [ETAT: NomDuHéros | + empoisonné] ou [ETAT: NomDuHéros | - empoisonné]. Consommables : [OBJET: NomDuHéros | - 1 torche], [OBJET: NomDuHéros | + 3 rations]. Tiens compte de l\'inventaire, de la charge et de l\'argent réels des héros : ils ne peuvent utiliser que ce qu\'ils possèdent.' : combatSimpleRegles()) + (S.config.tuto ? TUTO_TXT : '') + (S.config.suivreScenario && scHasContent() ? '\n\nPRÉPARATION DU MJ (suis cette trame mais adapte-toi aux choix des joueurs ; ne révèle jamais un secret ou un indice sans que les héros le découvrent) :\n' + cut(scenarioText(), 15000) : '') + '\n- Les balises sont lues par l\'application et cachées aux joueurs ; décris aussi l\'effet en mots.\n- Les messages commençant par « Jet de » sont des résultats de dés lancés par l\'application : raconte la conséquence.' + (c.pedagogie ? '\n- Mode découverte : quand c\'est utile (pas à chaque fois), ajoute une dernière ligne qui commence par « Astuce : » et explique en une phrase une règle ou une bonne pratique du jeu de rôle.' : '');
 }
 function logToTurns() {
   const turns = [];
@@ -5777,6 +5813,7 @@ function applyTags(text) {
     if (kind === 'EVEIL' && avecRang()) { const d = parseInt(val.replace(/\s/g, ''), 10) || 1; S.log.push({ t: 'note', forMj: true, text: marqueEveil(f, Math.max(-1, Math.min(1, d)), parts[2] || '') }); }
     if (kind === 'OBJET') { const mm = val.match(/^([+-])\s*(.+)$/); if (mm) { if (mm[1] === '+' && /l[ée]gendaire|unique|mythique|[ée]pique|\brare\b/i.test(mm[2])) sysPop('Objet obtenu', [f.nom + ' obtient : ' + mm[2].trim()], /l[ée]gendaire|unique|mythique/i.test(mm[2]) ? 'or' : 'bleu'); if (mm[1] === '+') carnetAuto(j, 'Objets et trésors', 'Obtenu : ' + mm[2].trim()); const it = mm[2].trim(); if (isDetail()) S.log.push({ t: 'note', text: f.nom + invChange(f, mm[1], it) }); else if (mm[1] === '+') { f.equipement.push(it); S.log.push({ t: 'note', text: f.nom + ' obtient : ' + it }); } else { const i = f.equipement.findIndex(x => norm(x).includes(norm(it)) || norm(it).includes(norm(x))); if (i >= 0) f.equipement.splice(i, 1); S.log.push({ t: 'note', text: f.nom + ' perd : ' + it }); } } }
     if (kind === 'ETAT') { const mm = val.match(/^([+-])\s*(.+)$/); if (mm) { ensureDetail(f); const e = mm[2].trim(), known = ETATS.find(x => norm(x) === norm(e)) || e, i = f.etats.findIndex(x => norm(x) === norm(e)); if (mm[1] === '+' && i < 0) f.etats.push(known); if (mm[1] === '-' && i >= 0) f.etats.splice(i, 1); S.log.push({ t: 'note', text: f.nom + (mm[1] === '+' ? ' est maintenant : ' : ' n\'est plus : ') + known.toLowerCase() }); } }
+    if (kind === 'XP' && S.mjCamp && !(S.livre && S.livre.regCamp && !S.livre.fini)) { const d = parseInt(val.replace(/\s/g, ''), 10); if (!isNaN(d)) regXpHeros(S.mjCamp.id, f, d); }
     if (kind === 'XP' && isInter()) { const d = parseInt(val.replace(/\s/g, ''), 10); if (!isNaN(d)) { const before = niveau(f); f.xp = Math.max(0, (f.xp || 0) + d); let note = f.nom + ' gagne ' + d + ' XP'; if (niveau(f) > before) { f.pvMax += 2; f.pv += 2; note += ' et passe au niveau ' + niveau(f) + ' (+2 PV max, +2 PM max, +2 points de compétence)'; f.pm = Math.min(pmMax(f), pmDe(f) + 2); f.ptsComp = (Number(f.ptsComp) || 0) + 2; sysPop('Niveau supérieur !', [f.nom + ' passe au niveau ' + niveau(f) + '.', 'PV max +2 · PM max +2 · +2 points de compétence'], 'bleu'); } S.log.push({ t: 'note', text: note }); } }
     if (kind === 'COMPETENCE') {
       const d = parseInt((parts[2] || '+1').replace(/\s/g, ''), 10) || 1, nm = norm(parts[1] || ''); f.pouvoirs = f.pouvoirs || [];
@@ -6024,7 +6061,7 @@ function pnjAction(e, rerender) {
   return true;
 }
 function aidePanel() {
-  let h = livreCard() + precedemmentCard() + conseilCard() + prepBoard() + rencontreCard() + ideesCard('jouer') + nomsCard() + voyageHTML(true) + oracleCard() + '<div class="card stack"><span class="eyebrow">Ton souffleur</span><p>Tu racontes, Claude t\'aide en coulisse. Les réponses entre guillemets sont prêtes à être lues à voix haute.</p>';
+  let h = livreCard() + regCard() + precedemmentCard() + conseilCard() + prepBoard() + rencontreCard() + ideesCard('jouer') + nomsCard() + voyageHTML(true) + oracleCard() + '<div class="card stack"><span class="eyebrow">Ton souffleur</span><p>Tu racontes, Claude t\'aide en coulisse. Les réponses entre guillemets sont prêtes à être lues à voix haute.</p>';
   h += '<div class="chips">' + [['pnj','Invente un PNJ'],['lieu','Décris un lieu'],['rebond','Un rebondissement'],['regle','Quelle règle appliquer ?'],['nom','Trois noms'],['scene','Prépare la prochaine scène']].concat([['combat', 'Prépare un combat'], ['tactique', 'Que font les adversaires ?']]).map(([k, l]) => '<button class="chip" data-aide="' + k + '"' + (ui.busy || !sampleFn ? ' disabled' : '') + '>' + l + '</button>').join('') + '</div>';
   h += '<textarea id="aideIn" rows="2" placeholder="Pose ta question. Exemple : mon fils veut convaincre le garde, quelle difficulté ?"' + (ui.busy ? ' disabled' : '') + '>' + esc(ui.aideDraft) + '</textarea>';
   h += '<div class="row"><button class="btn primary" data-act="aide"' + (ui.busy || !sampleFn ? ' disabled' : '') + '>Demander</button><button class="btn brass" data-act="evalue"' + (ui.busy || !sampleFn ? ' disabled' : '') + ' title="Écris dans la case ce que tu as raconté ou comment tu as mené la scène">Évalue ma narration</button>' + (ui.busy ? '<button class="btn" data-act="stop">Arrêter</button>' : '') + (S.aide.length ? '<button class="btn ghost small" data-act="clearaide">Effacer</button>' : '') + '</div><p class="muted" style="font-size:.88rem">« Évalue ma narration » : écris dans la case ce que tu viens de raconter, ou comment tu as mené la scène (même en quelques lignes). Claude te dit ce qui marche et ce que tu peux améliorer.</p>';
@@ -6062,7 +6099,7 @@ function prepBoard() {
   return h + '<div><button class="btn small ghost" data-goto="atelier">Modifier dans l\'Atelier</button></div></div>';
 }
 function librePanel() {
-  let h = livreCard() + precedemmentCard() + conseilCard() + soloAideCard() + prepBoard() + oracleCard() + rencontreCard() + ideesCard('jouer') + nomsCard() + voyageHTML(true) + '<div class="card stack"><span class="eyebrow">Ton carnet de MJ</span><p>Tu racontes, tes joueurs décrivent leurs actions, les dés tranchent. Note ici ce qu\'il faut retenir : noms, indices, promesses.</p>';
+  let h = livreCard() + regCard() + precedemmentCard() + conseilCard() + soloAideCard() + prepBoard() + oracleCard() + rencontreCard() + ideesCard('jouer') + nomsCard() + voyageHTML(true) + '<div class="card stack"><span class="eyebrow">Ton carnet de MJ</span><p>Tu racontes, tes joueurs décrivent leurs actions, les dés tranchent. Note ici ce qu\'il faut retenir : noms, indices, promesses.</p>';
   h += '<textarea id="notes" rows="8" placeholder="Exemple : l\'aubergiste Doria cache une carte derrière le comptoir. Le pont est gardé par deux trolls.">' + esc(S.notes) + '</textarea></div>';
   h += '<div class="card stack"><span class="eyebrow">Tables d\'inspiration</span><p class="muted">Une idée en un clic quand tu es pris de court. Garde ce qui te plaît, oublie le reste.</p>';
   h += '<div class="chips">' + Object.entries(TABLES).map(([k, [l]]) => '<button class="chip" data-tirage="' + k + '">' + l + '</button>').join('') + '</div>';
@@ -8747,7 +8784,7 @@ function bibAppliquer() {
   [...Object.values(bibSite), ...Object.values(bib)].forEach(e => {
     if (!e || !e.texte) return;
     const a = lireAventures(e.texte)[0]; if (!a || !a.secs['1']) return;
-    Object.assign(a, { id: e.id, monde: SAVEURS[e.monde] ? e.monde : 'classique', titre: e.titre || a.titre, duree: e.duree || a.duree, resume: e.resume || a.resume, perso: true, carte: e.carte || null, lieux: e.lieux || null });
+    Object.assign(a, { id: e.id, monde: SAVEURS[e.monde] ? e.monde : 'classique', titre: e.titre || a.titre, duree: e.duree || a.duree, resume: e.resume || a.resume, perso: true, carte: e.carte || null, lieux: e.lieux || null, campagne: bibCamp(e.campagne), imprevus: bibImp(e.imprevus) });
     AVENTURES.push(a);
   });
 }
@@ -8779,7 +8816,8 @@ function bibLire(txt) {
     if (tx && !(lireAventures(tx)[0] || { secs: {} }).secs['1']) tx = null;
     const carte = tx ? bibCarte(o.carte) : null, lieux = {};
     if (carte && Array.isArray(o.secs)) o.secs.forEach(s => { if (s && s.lieu && carte.zones.some(z => z.id === String(s.lieu))) lieux[String(s.n)] = String(s.lieu); });
-    return { id: ('bib-' + norm(monde + '-' + titre).replace(/[^a-z0-9]+/g, '-')).slice(0, 80), titre, monde, duree: String(o.duree || '30 à 45 min'), resume: String(o.resume || ''), texte: tx, scenario: bibScVide(o.scenario) ? null : o.scenario, carte: carte, lieux: carte ? lieux : null, importedAt: Date.now() };
+    const camp = bibCamp(o.campagne);
+    return { id: camp ? 'bib-camp-' + camp.id + '-' + camp.chapitre : ('bib-' + norm(monde + '-' + titre).replace(/[^a-z0-9]+/g, '-')).slice(0, 80), titre, monde, campagne: camp, imprevus: bibImp(o.imprevus), duree: String(o.duree || '30 à 45 min'), resume: String(o.resume || ''), texte: tx, scenario: bibScVide(o.scenario) ? null : o.scenario, carte: carte, lieux: carte ? lieux : null, importedAt: Date.now() };
   };
   if (/^\s*[\[{]/.test(txt)) {
     const o = JSON.parse(txt), list = Array.isArray(o) ? o : (o.aventures || []), textes = Array.isArray(o.textes) ? o.textes.slice() : [];
@@ -8808,6 +8846,9 @@ function bibImporter(f) {
 function bibCharger(id) {
   const e = bibGet(id); if (!e || !e.scenario) return;
   S.scenario = bibVersAtelier(e.scenario, e.titre);
+  // Version 106 : un chapitre de campagne joué avec le MJ Claude compte dans le registre (chapitre en cours, XP).
+  const cp = e.campagne; S.mjCamp = cp ? { id: cp.id, ch: cp.chapitre, nom: cp.nom, total: cp.total } : null;
+  if (cp) { const R = regEnsure(cp.id); if (R) { R.cur = cp.chapitre; const x = R.chapitres[cp.chapitre] = R.chapitres[cp.chapitre] || {}; x.titre = e.titre; x.debut = Date.now(); x.mode = 'mj'; x.partie = S.config.titre || ''; R.maj = Date.now(); regSauver(); } }
   if (SAVEURS[e.monde] && S.config.saveur !== e.monde) { S.config.saveur = e.monde; fillPrep(); }
   ui.atOpen = {}; ui.bibConf = ''; ui.bibMsg = ''; ui.atStatus = 'Scénario « ' + e.titre + ' » importé de la Bibliothèque d\'aventures. Relis-le, modifie ce que tu veux, puis joue.';
   save(); setTab('atelier');
@@ -8828,8 +8869,8 @@ function bibClick(a) {
   bibRerender();
 }
 function bibLigne(e, ou, ps) {
-  return '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.1rem">' + esc(e.titre) + '</b><span class="muted" style="font-size:.88rem">' + esc((SAVEURS[e.monde] || [e.monde])[0]) + ' · ' + esc(e.duree) + (e.texte ? ' · chemin sans IA' : '') + (e.carte ? ' · 🗺 carte' : '') + (e.scenario ? ' · scénario pour le MJ' : '') + '</span>' + (e.resume ? '<span>' + esc(e.resume) + '</span>' : '')
-    + '<div class="row">' + (ou === 'sansia' && e.texte ? '<button class="btn small primary" data-bib="jouer:' + esc(e.id) + '"' + (ps.length ? '' : ' disabled') + '>Jouer cette aventure</button>' : '') + (e.scenario ? '<button class="btn small' + (ou === 'atelier' ? ' primary' : '') + '" data-bib="atelier:' + esc(e.id) + '">Mettre le scénario dans l\'Atelier</button>' : '')
+  return '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.1rem">' + esc(e.titre) + '</b><span class="muted" style="font-size:.88rem">' + (e.campagne ? '📜 Campagne · ' + e.campagne.total + ' chapitres · chapitre ' + e.campagne.chapitre + ' · ' : '') + esc((SAVEURS[e.monde] || [e.monde])[0]) + ' · ' + esc(e.duree) + (e.texte ? ' · chemin sans IA' : '') + (e.carte ? ' · 🗺 carte' : '') + (e.scenario ? ' · scénario pour le MJ' : '') + '</span>' + (e.resume ? '<span>' + esc(e.resume) + '</span>' : '')
+    + '<div class="row">' + (ou === 'sansia' && e.texte ? '<button class="btn small primary" data-bib="jouer:' + esc(e.id) + '"' + (ps.length ? '' : ' disabled') + '>' + (e.campagne ? 'Jouer ce chapitre' : 'Jouer cette aventure') + '</button>' : '') + (e.scenario ? '<button class="btn small' + (ou === 'atelier' ? ' primary' : '') + '" data-bib="atelier:' + esc(e.id) + '">Mettre le scénario dans l\'Atelier</button>' : '')
     + (e.site ? '' : ui.bibDel === e.id ? '<button class="btn small danger" data-bib="delok:' + esc(e.id) + '">Confirmer : retirer de la Table</button><button class="btn small" data-bib="non">Annuler</button>' : '<button class="btn small ghost danger" data-bib="del:' + esc(e.id) + '">Retirer</button>') + '</div></div>';
 }
 function bibCard(ou) {
@@ -8838,16 +8879,16 @@ function bibCard(ou) {
   let h = '<div class="card stack" id="bib-' + ou + '"><span class="eyebrow">Bibliothèque d\'aventures</span>';
   if (site) {
     h += ou === 'sansia' ? '<h3>Les aventures du site</h3><p>Elles arrivent toutes seules : rien à importer. Elles sont aussi rangées dans la liste de leur monde, plus haut.</p>' : '<h3>Les scénarios des aventures du site</h3><p>Ils arrivent tout seuls : rien à importer. « Mettre le scénario dans l\'Atelier » remplit cette préparation.</p>';
-    h += LS.length ? LS.map(e => bibLigne(e, ou, ps)).join('') : '<p class="muted">' + (bibSiteEtat === 'charge' ? 'Chargement des aventures du site…' : ou === 'sansia' ? 'Aucune aventure du site pour l\'instant.' : 'Aucun scénario pour l\'instant.') + '</p>';
+    h += LS.length ? bibListeHTML(LS, ou, ps) : '<p class="muted">' + (bibSiteEtat === 'charge' ? 'Chargement des aventures du site…' : ou === 'sansia' ? 'Aucune aventure du site pour l\'instant.' : 'Aucun scénario pour l\'instant.') + '</p>';
     const LP = L.filter(e => ou === 'sansia' ? e.texte : e.scenario);
-    if (LP.length) h += '<span class="eyebrow" style="margin-top:8px">Vos aventures importées</span>' + LP.map(e => bibLigne(e, ou, ps)).join('');
+    if (LP.length) h += '<span class="eyebrow" style="margin-top:8px">Vos aventures importées</span>' + bibListeHTML(LP, ou, ps);
     h += '<details><summary class="muted" style="cursor:pointer">Jouer une aventure à vous (fichier de la Bibliothèque)</summary><div class="stack" style="gap:6px;margin-top:6px"><p class="muted" style="margin:0">Dans la <a href="' + lien + '">Bibliothèque d\'aventures</a>, touchez « Exporter pour la Table », puis choisissez ce fichier ici.</p><div class="row"><label class="btn small" for="bibFile-' + ou + '" style="cursor:pointer">Choisir le fichier</label><input type="file" id="bibFile-' + ou + '" accept=".json,.txt,.md,application/json,text/plain" hidden></div></div></details>';
   } else {
     h += '<h3>' + (ou === 'atelier' ? 'Les scénarios de la Bibliothèque d\'aventures' : 'Vos aventures de la Bibliothèque d\'aventures') + '</h3>';
     h += '<p>' + (ou === 'atelier' ? 'Dans la Bibliothèque d\'aventures, touche « Exporter pour la Table », puis ici, en haut de la Table : <b>« 📥 Importer une aventure »</b>. « Mettre le scénario dans l\'Atelier » remplit cette préparation.' : 'Dans la Bibliothèque d\'aventures, touche « Exporter pour la Table », puis ici, en haut de la Table : <b>« 📥 Importer une aventure »</b>. Le chemin se joue comme les aventures toutes prêtes (mêmes durées, mêmes dés, mêmes adversaires).') + '</p>';
     h += '<div class="row"><label class="btn" for="bibFile-top" style="cursor:pointer">📥 Importer une aventure</label><a class="btn" href="' + lien + '" target="_blank" rel="noopener">Ouvrir la Bibliothèque d\'aventures ↗</a></div>';
     const tout = [...LS, ...L];
-    h += tout.length ? tout.map(e => bibLigne(e, ou, ps)).join('') : '<p class="muted">Aucune aventure importée pour l\'instant.</p>';
+    h += tout.length ? bibListeHTML(tout, ou, ps) : '<p class="muted">Aucune aventure importée pour l\'instant.</p>';
   }
   if (ui.bibMsg) h = h.replace(/(<\/h3>)/, '$1<p class="banner" style="font-size:.95rem">' + esc(ui.bibMsg) + '</p>');
   if (ui.bibConf && bibGet(ui.bibConf)) h += '<div class="row banner"><span>Remplacer ta préparation actuelle « ' + esc(S.scenario.titre || 'sans titre') + ' » par le scénario « ' + esc(bibGet(ui.bibConf).titre) + ' » ?</span><button class="btn small danger" data-bib="atelierok:' + esc(ui.bibConf) + '">Remplacer</button><button class="btn small" data-bib="non">Annuler</button></div>';
@@ -8891,7 +8932,278 @@ async function bibCloudSync() {
   } catch (err) {}
 }
 let bibVu = 0;
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cloud && Date.now() - bibVu > 20000) { bibVu = Date.now(); bibCloudSync(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cloud && Date.now() - bibVu > 20000) { bibVu = Date.now(); bibCloudSync(); regCloudSync(); } });
+/* ---------- Version 103 : les campagnes écrites et leur registre ----------
+   Une aventure de la Bibliothèque peut être un chapitre d'une campagne écrite (champ « campagne » :
+   { id, nom, chapitre, total }). Ses chapitres sont regroupés dans les listes, et le registre de la campagne
+   garde, d'une séance à l'autre : les chapitres joués et leur fin, le chapitre en cours, le jour dans le donjon,
+   le rang des monstres, un résumé par séance et des notes. Ce n'est pas la même chose que les « campagnes 4 h / 8 h »
+   (durées qui enchaînent aventures et donjons). Le registre est gardé à part des parties, comme les aventures
+   importées : dans ce navigateur et, avec Claude, en ligne (data/users/<id>/bib/reg). */
+// Version 104 : imprévus propres à un chapitre de campagne (tirés au sort pendant la partie sans IA).
+function bibImp(L) {
+  if (!Array.isArray(L)) return null;
+  const st = x => ['corps', 'agilite', 'esprit'].includes(x) ? x : 'corps', gs = g => (Array.isArray(g) ? g : String(g || '').split(',')).map(s => String(s).trim()).filter(Boolean).slice(0, 6);
+  const issue = o => ({ txt: String((o && o.txt) || '').slice(0, 1500), gains: gs(o && o.gains) });
+  const out = L.filter(x => x && typeof x === 'object' && String(x.txt || '').trim()).slice(0, 12).map(x => ({
+    txt: String(x.txt).slice(0, 2000),
+    test: x.test && typeof x.test === 'object' ? { stat: st(x.test.stat), dd: Math.min(20, Math.max(5, parseInt(x.test.dd, 10) || 12)), l: String(x.test.l || 'Réussir').slice(0, 200) } : null,
+    ennemis: x.ennemis ? String(x.ennemis).slice(0, 200) : '',
+    ok: issue(x.ok), ko: issue(x.ko), gains: gs(x.gains)
+  }));
+  return out.length ? out : null;
+}
+function bibCamp(c) {
+  if (!c || typeof c !== 'object') return null;
+  const nom = String(c.nom || '').trim(), id = norm(String(c.id || nom)).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60), ch = parseInt(c.chapitre, 10), tot = parseInt(c.total, 10);
+  if (!id || !(ch >= 1)) return null;
+  return { id, nom: nom || id, chapitre: ch, total: tot >= ch ? tot : ch };
+}
+const KEY_REG = 'table-du-conteur:registres';
+let reg = {};
+try { const v = JSON.parse(localStorage.getItem(KEY_REG) || '{}'); if (v && typeof v === 'object') reg = v; } catch (e) {}
+let regT = null, regCT = null;
+const regEcrire = () => { try { localStorage.setItem(KEY_REG, JSON.stringify(reg)); } catch (e) {} };
+function regSauver() { clearTimeout(regT); regT = null; regEcrire(); clearTimeout(regCT); regCT = setTimeout(regCloudEnvoyer, 4000); }
+const regSauverBientot = () => { clearTimeout(regT); regT = setTimeout(regSauver, 600); };
+const FIN_COURT = { victoire: 'Victoire', mitigee: 'Fin mitigée', defaite: 'Défaite' };
+// Les chapitres importés, regroupés par campagne (un chapitre en double garde la dernière version importée).
+function campGroupes(list) {
+  const g = {};
+  list.forEach(a => {
+    const c = a.campagne; if (!c) return;
+    const x = g[c.id] = g[c.id] || { id: c.id, nom: c.nom, total: c.total, monde: a.monde, par: {} };
+    x.total = Math.max(x.total, c.total); x.par[c.chapitre] = a;
+  });
+  Object.values(g).forEach(x => { x.ch = Object.keys(x.par).map(Number).sort((a, b) => a - b).map(n => x.par[n]); });
+  return g;
+}
+const campGroupe = id => campGroupes(AVENTURES)[id] || null;
+const campChapitre = (id, n) => { const g = campGroupe(id); return g && g.par[n] || null; };
+const campTitreCourt = a => String(a.titre || '').replace(/^.*?Chapitre\s*\d+\s*[:·.\-–—]\s*/i, '') || a.titre;
+function regEnsure(id) {
+  if (reg[id]) return reg[id];
+  const g = campGroupe(id); if (!g) return null;
+  return reg[id] = { id, nom: g.nom, total: g.total, monde: g.monde, cur: 0, jour: '', rang: '', notes: '', chapitres: {}, maj: Date.now() };
+}
+// Le registre à afficher : celui qui est enregistré, ou un registre vierge (pas encore enregistré).
+const regVoir = id => reg[id] || (() => { const g = campGroupe(id); return g ? { id, nom: g.nom, total: g.total, monde: g.monde, cur: 0, jour: '', rang: '', notes: '', chapitres: {}, vierge: true } : null; })();
+// État d'un chapitre : en cours (commencé et pas encore fini depuis), joué (une fin obtenue) ou à venir.
+const regEtat = (R, n) => { const x = (R.chapitres || {})[n] || {}; return n === R.cur && x.debut && !(x.date >= x.debut) ? 'encours' : x.fin ? 'joue' : 'avenir'; };
+const regProchain = R => !R.cur ? 1 : regEtat(R, R.cur) === 'encours' ? R.cur : R.cur + 1;
+// Lancer un chapitre de campagne : il se joue entier, à sa durée écrite (sans les imprévus du mode 1 h (depuis la version 104, un chapitre peut avoir ses propres imprévus)).
+function regDemarrer(av) {
+  S.mjCamp = null;
+  const c = av && av.campagne; if (!c) return;
+  livreDemarrer(av.id, 'normal'); if (S.livre && (av.imprevus || []).length) S.livre.impMax = rollD(3) - 1;
+  if (!S.livre) return;
+  S.livre.regCamp = { id: c.id, ch: c.chapitre, nom: c.nom, total: c.total };
+  S.livre.chemin = [];
+  const R = regEnsure(c.id); if (!R) return;
+  R.nom = c.nom; R.total = Math.max(R.total || 0, c.total); R.cur = c.chapitre;
+  const x = R.chapitres[c.chapitre] = R.chapitres[c.chapitre] || {};
+  x.titre = av.titre; x.debut = Date.now(); x.partie = S.config.titre || '';
+  R.maj = Date.now(); regSauver();
+  S.log.push({ t: 'note', text: 'Campagne « ' + c.nom + ' » : chapitre ' + c.chapitre + ' sur ' + c.total + '.' });
+}
+// Fin du chemin : le registre se met à jour tout seul.
+function regFin(L, fin) {
+  const rc = L.regCamp, R = rc && regEnsure(rc.id); if (!R) return;
+  const x = R.chapitres[rc.ch] = R.chapitres[rc.ch] || {}, av = livreAv();
+  x.fin = fin; x.date = Date.now(); x.titre = (av && av.titre) || x.titre || ''; x.paras = L.vus.length; x.partie = S.config.titre || '';
+  if (!String(x.resume || '').trim() || x.auto) { x.resume = regResumeAuto(L, fin); x.auto = true; }
+  R.cur = rc.ch; R.maj = Date.now(); regSauver();
+}
+// Pré-remplissage du résumé de séance : les choix faits, les épreuves et les combats, puis la fin.
+function regResumeAuto(L, fin) {
+  const ch = (L.chemin || []).filter(Boolean);
+  return (ch.length ? 'Le chemin suivi (' + L.vus.length + ' paragraphes) :\n' + ch.map(t => '- ' + t).join('\n') + '\n' : '') + 'Fin : ' + (FIN_COURT[fin] || fin) + '.';
+}
+const regNoter = t => { const L = S.livre; if (L && L.regCamp) (L.chemin = L.chemin || []).push(t); };
+// Bouton « Jouer le chapitre suivant », ou le message qui dit pourquoi ce n'est pas possible.
+function regSuivantHTML(R) {
+  const n = regProchain(R);
+  if (n > R.total) return '<span class="ok-msg"><b>Tous les chapitres de la campagne sont joués. Bravo !</b></span>';
+  const a = campChapitre(R.id, n), lab = n === 1 ? '▶ Commencer la campagne (chapitre 1)' : n === R.cur ? '▶ Reprendre le chapitre ' + n : '▶ Jouer le chapitre suivant (chapitre ' + n + ')';
+  if (!a) return '<span class="muted"><b>Le chapitre ' + n + ' n\'est pas encore importé.</b> Dans la Bibliothèque d\'aventures, exporte-le pour la Table, puis touche « 📥 Importer une aventure ».</span>';
+  if (S.livre && S.livre.id === a.id && !S.livre.fini) return '<button class="btn small primary" data-goto="jouer">▶ Continuer le chapitre ' + n + '</button>';
+  const sc = bibGet(a.id), mj = sc && sc.scenario && !OFFLINE ? '<button class="btn small" data-reg="mj:' + esc(a.id) + '">🎙 Avec le MJ Claude</button>' : '';
+  return '<button class="btn small primary" data-reg="jouer:' + esc(a.id) + '"' + (persos().length ? '' : ' disabled') + '>' + lab + ' (sans IA)</button>' + mj;
+}
+// Une campagne dans une liste d'aventures : une ligne qui se déplie sur ses chapitres.
+function campLigneHTML(g, ligneCh) {
+  const R = reg[g.id], cur = R && R.cur, joues = R ? Object.values(R.chapitres || {}).filter(x => x.fin).length : 0, nums = g.ch.map(a => a.campagne.chapitre);
+  const plage = nums.length === 1 ? 'chapitre ' + nums[0] : 'chapitres ' + nums[0] + ' à ' + nums[nums.length - 1];
+  return '<details class="item" data-campouv="' + esc(g.id) + '"' + ((ui.campOuv || {})[g.id] ? ' open' : '') + ' style="margin-top:6px"><summary><b style="font-family:var(--f-display);font-size:1.15rem">' + esc(g.nom) + '</b> <span class="badge">📜 Campagne · ' + g.total + ' chapitres</span><br><span class="muted" style="font-size:.88rem">' + g.ch.length + ' importé' + (g.ch.length > 1 ? 's' : '') + ' (' + plage + ') · ' + joues + ' joué' + (joues > 1 ? 's' : '') + (cur ? ' · chapitre en cours : ' + cur : '') + '</span></summary>'
+    + '<div class="stack" style="gap:6px"><p class="muted" style="font-size:.9rem;margin:0">Une campagne écrite se joue chapitre par chapitre, chacun à sa durée (le choix de durée ne s\'applique pas). Le registre garde tout d\'une séance à l\'autre.</p><div class="row">' + (R || regVoir(g.id) ? regSuivantHTML(R || regVoir(g.id)) : '') + '<button class="btn small brass" data-reg="ouvrir:' + esc(g.id) + '">📒 Registre</button></div>'
+    + g.ch.map(ligneCh).join('') + '</div></details>';
+}
+function regChapInfo(a) {
+  const c = a.campagne, R = reg[c.id], x = R && (R.chapitres || {})[c.chapitre];
+  return 'Chapitre ' + c.chapitre + '/' + c.total + (x && x.fin ? ' · ✓ joué : ' + (FIN_COURT[x.fin] || x.fin) : R && regEtat(R, c.chapitre) === 'encours' ? ' · en cours' : '');
+}
+// Chapitre dans la liste du monde (onglet Sans IA).
+function campChapLigne(a, ps) {
+  return '<div class="stack" style="gap:4px;border-top:1px dashed var(--line);padding-top:6px"><b style="font-family:var(--f-display);font-size:1.05rem"><span class="badge">Chapitre ' + a.campagne.chapitre + '</span> ' + esc(campTitreCourt(a)) + '</b><span class="muted" style="font-size:.88rem">' + esc(regChapInfo(a)) + ' · ' + esc(a.duree) + ' · ' + Object.keys(a.secs).length + ' paragraphes</span><span>' + esc(a.resume) + '</span><div class="row"><button class="btn small" data-sa="livre:' + esc(a.id) + '"' + (ps.length ? '' : ' disabled') + '>Jouer ce chapitre</button>' + (S.livre && S.livre.id === a.id && !S.livre.fini ? '<span class="badge">en cours</span>' : '') + '</div></div>';
+}
+// Fiches de la Bibliothèque : les chapitres d'une campagne sont regroupés, les autres restent comme avant.
+function bibListeHTML(fiches, ou, ps) {
+  const camps = {}, autres = [];
+  fiches.forEach(e => { if (e.campagne && e.texte) { const g = camps[e.campagne.id] = camps[e.campagne.id] || { id: e.campagne.id, nom: e.campagne.nom, total: e.campagne.total, par: {} }; g.total = Math.max(g.total, e.campagne.total); g.par[e.campagne.chapitre] = e; } else autres.push(e); });
+  const h = Object.values(camps).map(g => {
+    g.ch = Object.keys(g.par).map(Number).sort((a, b) => a - b).map(n => g.par[n]);
+    return campLigneHTML(g, e => bibLigne(e, ou, ps));
+  }).join('');
+  return h + autres.map(e => bibLigne(e, ou, ps)).join('');
+}
+// Version 105 : rang, niveau (15 par rang) et XP de chaque héros, gardés dans le registre de la campagne.
+const RG_ORDRE = ['G', 'F', 'E', 'D', 'C', 'B', 'A', 'S'], RG_COUT = { G: 50, F: 100, E: 200, D: 400, C: 750, B: 1500, A: 3000, S: 6000, '—': 50 }, RG_NIV = 15;
+function regProg(R, f) {
+  R.prog = R.prog || {};
+  const k = String(f.nom || 'Héros');
+  if (!R.prog[k]) R.prog[k] = { rang: RG_ORDRE.includes(String(f.rang || '').toUpperCase()) ? String(f.rang).toUpperCase() : 'G', xp: 0 };
+  return R.prog[k];
+}
+function regNiveau(P) {
+  const c = RG_COUT[P.rang] || 50, xp = Math.max(0, +P.xp || 0), niv = Math.min(RG_NIV, 1 + Math.floor(xp / c));
+  return { niv, dans: niv >= RG_NIV ? c : xp - (niv - 1) * c, cout: c, max: niv >= RG_NIV };
+}
+function regXpHeros(id, f, d) {
+  const R = regEnsure(id); if (!R || !d) return;
+  const P = regProg(R, f); P.xp = Math.max(0, (+P.xp || 0) + d);
+  if (!isInter()) S.log.push({ t: 'note', text: f.nom + ' gagne ' + d + ' XP (registre de campagne).' });
+  R.maj = Date.now(); regSauverBientot();
+}
+function regXp(d) {
+  const L = S.livre; if (!L || !L.regCamp || !d) return;
+  const R = regEnsure(L.regCamp.id); if (!R) return;
+  persos().forEach(j => { const P = regProg(R, j.fiche); P.xp = Math.max(0, (+P.xp || 0) + d); });
+  R.maj = Date.now(); regSauverBientot();
+}
+function regProgHTML(R, f) {
+  if (!R || R.vierge) return '';
+  const P = regProg(R, f), N = regNiveau(P), k = esc(String(f.nom || 'Héros'));
+  const sel = '<select data-regx="rang:' + k + '" aria-label="Rang">' + RG_ORDRE.concat(['—']).map(r => '<option' + (r === P.rang ? ' selected' : '') + '>' + r + '</option>').join('') + '</select>';
+  const suivant = RG_ORDRE[RG_ORDRE.indexOf(P.rang) + 1];
+  return '<div class="row" style="font-size:.9rem;gap:8px;align-items:center;flex-wrap:wrap"><label>Rang ' + sel + '</label><b>Niveau ' + N.niv + '</b>'
+    + '<span style="display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden" title="' + N.dans + ' / ' + N.cout + ' XP"><span style="display:block;height:100%;width:' + Math.round(100 * N.dans / N.cout) + '%;background:var(--accent)"></span></span>'
+    + '<label>XP <input type="number" min="0" step="1" style="width:6em" data-regx="xp:' + k + '" value="' + (+P.xp || 0) + '"></label>'
+    + (N.max ? '<span class="badge">Niveau 15 : épreuve de rang</span>' + (suivant ? '<button class="btn small brass" data-reg="rangup:' + k + '">✓ Épreuve réussie : passer au rang ' + suivant + '</button>' : '') : '<span class="muted">' + N.dans + ' / ' + N.cout + ' XP</span>') + '</div>';
+}
+function regHeros(R) {
+  const ps = persos();
+  if (!ps.length) return '<p class="muted">Aucun héros dans la partie en cours (onglet Héros).</p>';
+  return ps.map(j => {
+    const f = j.fiche, objets = isDetail() ? (f.inventaire || []).map(i => (i.qte > 1 ? i.qte + ' × ' : '') + i.nom) : (f.equipement || []);
+    return '<div class="item" style="padding:6px 10px"><b>' + esc(f.nom) + '</b> <span class="muted">(' + esc(j.nom) + ')</span>' + (f.classe && isInter() ? ' <span class="badge">' + esc(f.classe) + '</span>' : '') + ' · PV ' + f.pv + '/' + f.pvMax
+      + regProgHTML(R, f) + '<div style="font-size:.9rem"><b>Capacités :</b> ' + esc((f.capacites || []).join(' ; ') || '-') + '</div><div style="font-size:.9rem"><b>Objets :</b> ' + esc(objets.join(', ') || '-') + '</div></div>';
+  }).join('');
+}
+const regDate = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+function regCard() {
+  if (!ui.reg) return '';
+  const R = regVoir(ui.reg); if (!R) return '';
+  const g = campGroupe(R.id), maxImp = g ? Math.max(...g.ch.map(a => a.campagne.chapitre)) : 0, joues = Object.keys(R.chapitres || {}).map(Number).filter(n => R.chapitres[n].fin);
+  const jusqua = Math.min(R.total, Math.max(maxImp, R.cur || 0, ...joues, 1) + 1);
+  let h = '<div class="card stack registre" style="gap:10px"><span class="eyebrow">📒 Registre de campagne</span><h3>' + esc(R.nom) + '</h3>';
+  h += '<p class="muted" style="margin:0">📜 Campagne · ' + R.total + ' chapitres · ' + esc((SAVEURS[R.monde] || [R.monde || ''])[0]) + ' · ' + (g ? g.ch.length : 0) + ' importé' + (g && g.ch.length > 1 ? 's' : '') + ' · ' + joues.length + ' joué' + (joues.length > 1 ? 's' : '') + '</p>';
+  const cx = R.cur && (R.chapitres || {})[R.cur], ca = R.cur && campChapitre(R.id, R.cur);
+  h += '<p style="margin:0">' + (R.cur ? '<b>Chapitre en cours : ' + R.cur + '</b>' + (ca || cx ? ' · ' + esc(ca ? campTitreCourt(ca) : cx.titre) : '') + (cx && cx.fin ? ' (terminé : ' + FIN_COURT[cx.fin] + ')' : '') : 'Aucun chapitre joué pour l\'instant.') + '</p>';
+  if (ui.regConf) { const a = AVENTURES.find(x => x.id === ui.regConf); h += '<div class="row banner"><span>Une aventure est déjà en cours. La remplacer par « ' + esc(a ? a.titre : '') + ' » ?</span><button class="btn small danger" data-reg="jouerok:' + esc(ui.regConf) + '">Remplacer</button><button class="btn small" data-reg="non">Annuler</button></div>'; }
+  if (S.mjCamp && S.mjCamp.id === R.id) h += '<div class="row banner"><span>🎙 Chapitre ' + S.mjCamp.ch + ' en cours avec le MJ Claude (onglet Jouer). L\'XP qu\'il donne s\'ajoute ici. Quand le chapitre est fini, note sa fin :</span><button class="btn small" data-reg="finmj:victoire">Victoire</button><button class="btn small" data-reg="finmj:mitigee">Fin mitigée</button><button class="btn small" data-reg="finmj:defaite">Défaite</button></div>';
+  if (ui.regReset === R.id) h += '<div class="row banner"><span>Recommencer « ' + esc(R.nom) + ' » au chapitre 1 ? Le registre actuel sera archivé (tu le retrouveras en bas, dans « Parties précédentes »).</span><button class="btn small danger" data-reg="resetok:' + esc(R.id) + '">Recommencer</button><button class="btn small" data-reg="non">Annuler</button></div>';
+  h += '<div class="row">' + regSuivantHTML(R) + (R.vierge || !(R.cur || Object.keys(R.chapitres || {}).length) ? '' : '<button class="btn small" data-reg="reset:' + esc(R.id) + '">🔄 Recommencer la campagne</button>') + '<button class="btn small ghost" data-reg="fermer">Fermer le registre</button></div>';
+  if (!persos().length) h += '<p class="muted" style="margin:0">Il faut d\'abord au moins un héros pour jouer un chapitre.</p>';
+  h += '<div class="grid2"><label class="field">Jour dans le donjon<input type="text" data-regf="jour" maxlength="200" value="' + esc(R.jour || '') + '" placeholder="ex. : jour 3, au soir"></label><label class="field">Rang des monstres<input type="text" data-regf="rang" maxlength="200" value="' + esc(R.rang || '') + '" placeholder="ex. : rang G, bientôt F"></label></div>';
+  h += '<details class="item"' + (ui.regHeros === false ? '' : ' open') + ' data-regheros><summary>Les héros, leurs capacités et leurs objets</summary><div class="stack" style="gap:6px"><p class="muted" style="font-size:.88rem;margin:0">Repris des fiches de la partie en cours « ' + esc(S.config.titre || 'Partie') + ' » (on les modifie dans l\'onglet Héros).</p>' + regHeros(R) + '</div></details>';
+  h += '<div class="stack" style="gap:6px"><b>Les chapitres</b>';
+  for (let n = 1; n <= jusqua; n++) {
+    const x = (R.chapitres || {})[n] || {}, a = campChapitre(R.id, n), et = regEtat(R, n), titre = a ? campTitreCourt(a) : x.titre ? campTitreCourt({ titre: x.titre }) : '';
+    const tete = '<span class="badge">' + n + '</span> ' + (titre ? esc(titre) : '<span class="muted">pas encore importé</span>') + ' · ' + (et === 'joue' ? '<b style="color:var(--' + (FINS[x.fin] || ['', 'ok'])[1] + ')">✓ ' + esc((FIN_COURT[x.fin] || x.fin)) + '</b> · ' + esc(regDate(x.date)) : et === 'encours' ? '<b>en cours</b>' + (x.fin ? ' (déjà joué : ' + esc((FIN_COURT[x.fin] || x.fin)) + ', ' + esc(regDate(x.date)) + ')' : '') : '<span class="muted">à venir</span>');
+    const jouer = a && !(S.livre && S.livre.id === a.id && !S.livre.fini) ? '<button class="btn small ghost" data-reg="jouer:' + esc(a.id) + '"' + (persos().length ? '' : ' disabled') + '>' + (x.fin ? 'Rejouer' : 'Jouer') + '</button>' : '';
+    if (x.fin || x.resume) h += '<details class="item" style="padding:6px 10px"' + ((ui.regOuv || {})[n] ? ' open' : '') + ' data-regch="' + n + '"><summary style="font-size:.95rem">' + tete + '</summary><label class="field">Résumé de la séance<textarea rows="5" data-regf="resume:' + n + '" placeholder="Ce qui s\'est passé pendant ce chapitre…">' + esc(x.resume || '') + '</textarea></label><div class="row">' + jouer + '</div></details>';
+    else h += '<div class="row" style="justify-content:space-between;font-size:.95rem;padding:2px 4px">' + '<span>' + tete + '</span>' + jouer + '</div>';
+  }
+  if (jusqua < R.total) h += '<span class="muted" style="font-size:.9rem">… puis les chapitres ' + (jusqua + 1) + ' à ' + R.total + ', à venir.</span>';
+  h += '</div><label class="field">Notes<textarea rows="4" data-regf="notes" placeholder="Tout ce que tu veux garder : PNJ, indices, idées pour la suite…">' + esc(R.notes || '') + '</textarea></label>';
+  if ((R.archives || []).length) h += '<details class="item"><summary>Parties précédentes (' + R.archives.length + ')</summary><div class="stack" style="gap:8px">' + R.archives.slice().reverse().map(A => { const js = Object.keys(A.chapitres || {}).map(Number).filter(n => A.chapitres[n].fin).sort((a, b) => a - b); return '<div class="stack" style="gap:4px"><b>Archivée le ' + esc(regDate(A.date)) + '</b><span class="muted" style="font-size:.9rem">' + js.length + ' chapitre' + (js.length > 1 ? 's' : '') + ' joué' + (js.length > 1 ? 's' : '') + (js.length ? ' (jusqu\'au chapitre ' + js[js.length - 1] + ')' : '') + (A.jour ? ' · ' + esc(A.jour) : '') + (A.rang ? ' · ' + esc(A.rang) : '') + '</span>' + js.map(n => { const x = A.chapitres[n]; return '<span style="font-size:.9rem"><span class="badge">' + n + '</span> ' + esc(x.titre ? campTitreCourt({ titre: x.titre }) : '') + ' · ' + esc(FIN_COURT[x.fin] || x.fin) + (x.resume ? '<br><span class="muted">' + esc(x.resume).replace(/\n/g, '<br>') + '</span>' : '') + '</span>'; }).join('') + (A.notes ? '<span class="muted" style="font-size:.9rem">Notes : ' + esc(A.notes) + '</span>' : '') + '</div>'; }).join('') + '</div></details>';
+  h += '<p class="muted" style="font-size:.85rem;margin:0">Le registre s\'enregistre tout seul (dans ce navigateur et, avec Claude, en ligne : il te suit du téléphone au PC). Il part aussi dans « Exporter la partie » et « Exporter toutes les parties ».</p>';
+  return h + '</div>';
+}
+function regRerender() {
+  if (ui.tab === 'jouer') renderJouer(); else if (ui.tab === 'sansia') renderSansIA(); else if (ui.tab === 'atelier') renderAtelier();
+}
+function regVoirCarte() { const el = document.querySelector('#tab-' + ui.tab + ' .registre'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function regJouer(id) {
+  const a = AVENTURES.find(x => x.id === id); if (!a) return;
+  ui.regConf = ''; S.campagne = null; regDemarrer(a); save(); aiBanner(); setTab('jouer');
+  const el = $('#livre'); if (el) voirDebut(el);
+}
+function regClick(a) {
+  const [act, id] = [a.split(':')[0], a.slice(a.indexOf(':') + 1)];
+  if (act === 'ouvrir') { ui.reg = id; ui.regConf = ''; if (ui.tab !== 'jouer' && ui.tab !== 'sansia') setTab('sansia'); else regRerender(); regVoirCarte(); return; }
+  if (act === 'fermer') { ui.reg = ''; ui.regConf = ''; }
+  if (act === 'non') { ui.regConf = ''; ui.regReset = ''; }
+  if (act === 'mj') { const a2 = AVENTURES.find(x => x.id === id); if (a2) { bibCharger(id); ui.reg = a2.campagne ? a2.campagne.id : ui.reg; ui.atStatus = 'Chapitre ' + (a2.campagne ? a2.campagne.chapitre : '') + ' chargé pour le MJ Claude : relis le scénario, puis lance la partie dans l\'onglet Jouer. L\'XP donnée par le MJ s\'ajoutera au registre.'; } return; }
+  if (act === 'finmj') { const M = S.mjCamp, R = M && reg[M.id]; if (R) { const x = R.chapitres[M.ch] = R.chapitres[M.ch] || {}; x.fin = id; x.date = Date.now(); x.mode = 'mj'; R.cur = M.ch; R.maj = Date.now(); regSauver(); } S.mjCamp = null; save(); }
+  if (act === 'rangup') { const R = reg[ui.reg]; const P = R && R.prog && R.prog[id]; if (P) { const s = RG_ORDRE[RG_ORDRE.indexOf(P.rang) + 1]; if (s) { P.rang = s; P.xp = 0; R.maj = Date.now(); regSauver(); } } }
+  if (act === 'reset') { ui.regReset = id; regRerender(); regVoirCarte(); return; }
+  if (act === 'resetok') { const R = reg[id]; ui.regReset = ''; if (R) { R.archives = (R.archives || []).concat([{ date: Date.now(), cur: R.cur, jour: R.jour, rang: R.rang, notes: R.notes, chapitres: R.chapitres, prog: R.prog }]).slice(-10); R.cur = 0; R.jour = ''; R.rang = ''; R.notes = ''; R.chapitres = {}; R.prog = {}; R.maj = Date.now(); regSauver(); } }
+  if (act === 'jouer') { if (S.livre && !S.livre.fini && S.livre.id !== id) { ui.regConf = id; if (!ui.reg) { const a2 = AVENTURES.find(x => x.id === id); ui.reg = a2 && a2.campagne ? a2.campagne.id : ''; } regRerender(); regVoirCarte(); return; } regJouer(id); return; }
+  if (act === 'jouerok') { regJouer(id); return; }
+  regRerender();
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-reg]'); if (!b) return; e.stopPropagation(); regClick(b.dataset.reg); }, true);
+document.addEventListener('input', e => {
+  const el = e.target, k = el && el.dataset && el.dataset.regf; if (!k || !ui.reg) return;
+  const R = regEnsure(ui.reg); if (!R) return;
+  if (k.startsWith('resume:')) { const x = R.chapitres[k.slice(7)] = R.chapitres[k.slice(7)] || {}; x.resume = el.value; x.auto = false; }
+  else if (['jour', 'rang', 'notes'].includes(k)) R[k] = el.value;
+  R.maj = Date.now(); regSauverBientot();
+}, true);
+document.addEventListener('change', e => {
+  const el = e.target, k = el && el.dataset && el.dataset.regx; if (!k || !ui.reg) return;
+  const R = regEnsure(ui.reg); if (!R) return; R.prog = R.prog || {};
+  const [quoi, nom] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)], P = R.prog[nom] = R.prog[nom] || { rang: 'G', xp: 0 };
+  if (quoi === 'rang') P.rang = el.value; else if (quoi === 'xp') P.xp = Math.max(0, parseInt(el.value, 10) || 0);
+  R.maj = Date.now(); regSauver(); regRerender();
+}, true);
+// Garde ouverts les blocs dépliés (campagne dans une liste, chapitre du registre) d'un affichage à l'autre.
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d || !d.dataset) return;
+  if (d.dataset.campouv) (ui.campOuv = ui.campOuv || {})[d.dataset.campouv] = d.open;
+  if (d.dataset.regch) (ui.regOuv = ui.regOuv || {})[d.dataset.regch] = d.open;
+  if (d.dataset.regheros != null) ui.regHeros = d.open;
+}, true);
+// En ligne (avec Claude) : le registre suit le joueur sur ses appareils ; le plus récent l'emporte.
+const regCol = () => clCol() + '/bib/reg';
+async function regCloudEnvoyer() {
+  if (!cloud) return;
+  for (const R of Object.values(reg)) {
+    if (!R || !R.id || (R.cloudAt && R.cloudAt >= (R.maj || 0))) continue;
+    const d = Object.assign({}, R); delete d.cloudAt;
+    if (JSON.stringify(d).length > 240000) continue;
+    try { await cloud.doc(regCol() + '/' + R.id).set(d); R.cloudAt = R.maj || 0; } catch (err) {}
+  }
+  regEcrire();
+}
+async function regCloudSync() {
+  if (!cloud) return;
+  try {
+    const snap = await cloud.collection(regCol()).get();
+    let change = false;
+    snap.docs.forEach(d => { const r = d.data() || {}; if (!r.id) return; const l = reg[r.id]; if (!l || (r.maj || 0) > (l.maj || 0)) { reg[r.id] = Object.assign({}, r, { cloudAt: r.maj || 0 }); change = true; } });
+    regEcrire(); await regCloudEnvoyer();
+    if (change) { const a = document.activeElement; if (!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) regRerender(); }
+  } catch (err) {}
+}
+// Fichier « toutes les parties » : on y joint les registres ; à l'import, le plus récent de chaque registre est gardé.
+function regFusionner(L) {
+  let n = 0;
+  Object.values(L || {}).forEach(r => { if (!r || !r.id || typeof r !== 'object') return; const l = reg[r.id]; if (!l || (r.maj || 0) > (l.maj || 0)) { reg[r.id] = Object.assign({}, r); delete reg[r.id].cloudAt; n++; } });
+  if (n) regSauver();
+  return n;
+}
 // Paragraphe de l'aventure, ou imprévu tiré au sort (mode 1 h), gardé dans la partie.
 const secDe = (av, n) => (S.livre && S.livre.extra && S.livre.extra[n]) || av.secs[n];
 const livreSec = () => { const a = livreAv(); return a && secDe(a, S.livre.sec); };
@@ -8915,6 +9227,7 @@ function choixVisibles(s) {
 const OBSTACLES = [['corps', 'Un éboulement barre le passage : il faut dégager les rochers'], ['agilite', 'Le sol se dérobe : un piège ou une fosse s\'ouvre sous vos pieds'], ['agilite', 'Une paroi ou un mur à franchir en escalade'], ['corps', 'Une porte bloquée qu\'il faut enfoncer'], ['esprit', 'Vous vous êtes égarés : il faut retrouver le bon chemin'], ['esprit', 'Un mécanisme étrange bloque la route'], ['corps', 'Un passage d\'eau glacée, de boue ou de vent violent']];
 // Imprévu du mode 1 h : une rencontre, une épreuve ou un petit combat, puis retour au paragraphe prévu.
 function creerInterlude(retour) {
+  if (S.livre.regCamp && (livreAv().imprevus || []).length) return creerImprevuCamp(retour);
   const L = S.livre, av = livreAv(), k = av.monde, id = 'i' + (L.nInter = (L.nInter || 0) + 1), ko = id + 'k', t = RENCONTRES[k];
   const type = rollD(3), sec = { n: id, txt: [], choix: [], gains: [], test: null, combat: null, fin: null };
   const suite = (n, txt, gains) => { L.extra[n] = { n, txt: [txt], choix: [{ l: 'Reprendre la route', to: retour }], gains, test: null, combat: null, fin: null }; };
@@ -8939,6 +9252,24 @@ function creerInterlude(retour) {
     sec.combat = { ennemis: [{ nom: b.nom, nb, pv: pvI }], ok: retour, ko };
     suite(ko, 'Vous rompez le combat et fuyez, blessés. Les créatures ne vous suivent pas.', []);
   }
+  L.extra[id] = sec;
+  return id;
+}
+// Version 104 : imprévu écrit pour le chapitre de campagne (jamais deux fois le même dans un chapitre).
+function creerImprevuCamp(retour) {
+  const L = S.livre, av = livreAv(), id = 'i' + (L.nInter = (L.nInter || 0) + 1), ko = id + 'k', ok = id + 'o';
+  L.extra = L.extra || {}; L.impPris = L.impPris || [];
+  const libres = av.imprevus.map((x, i) => i).filter(i => !L.impPris.includes(i)), i = libres.length ? pick(libres) : rollD(av.imprevus.length) - 1, x = av.imprevus[i];
+  L.impPris.push(i);
+  const suite = (n, o, def) => { L.extra[n] = { n, txt: [(o && o.txt) || def], choix: [{ l: 'Reprendre le fil', to: retour }], gains: (o && o.gains) || [], test: null, combat: null, fin: null }; };
+  const sec = { n: id, txt: ['Imprévu : ' + x.txt], choix: [], gains: x.gains || [], test: null, combat: null, fin: null };
+  if (x.ennemis) {
+    sec.combat = { ennemis: x.ennemis.split(',').map(s => { const m = s.trim().match(/^(.+?)(?:\s+x(\d+))?(?:\s+pv\s*(\d+))?$/); return { nom: m[1].trim(), nb: +(m[2] || 1), pv: +(m[3] || 0) }; }), ok, ko };
+    suite(ok, x.ok, 'Vous l\'emportez.'); suite(ko, x.ko, 'Vous vous repliez, blessés.');
+  } else if (x.test) {
+    sec.test = { stat: x.test.stat, dd: x.test.dd, l: x.test.l, ok, ko };
+    suite(ok, x.ok, 'Vous vous en sortez bien.'); suite(ko, x.ko, 'Vous vous en sortez, mais de justesse.');
+  } else sec.choix = [{ l: 'Reprendre le fil', to: retour }];
   L.extra[id] = sec;
   return id;
 }
@@ -8988,7 +9319,7 @@ function livreCarteSuivre(n) {
 function livreAller(n) {
   const L = S.livre, av = livreAv(); if (!av) return;
   if (L.donjon) n = donPrep(String(n));
-  if (L.duree === 'long' && !/^i/.test(String(n)) && (L.nInter || 0) < 3 && !(av.secs[n] || {}).fin && L.vus.filter(x => !/^i/.test(x)).length >= 3 * ((L.nInter || 0) + 1)) n = creerInterlude(n);
+  if ((L.duree === 'long' || (L.regCamp && L.impMax)) && !/^i/.test(String(n)) && (L.nInter || 0) < (L.regCamp ? L.impMax || 0 : 3) && !(av.secs[n] || {}).fin && L.vus.filter(x => !/^i/.test(x)).length >= 3 * ((L.nInter || 0) + 1)) n = creerInterlude(n);
   const s = secDe(av, n) || { n, txt: ['(Le paragraphe ' + n + ' est introuvable.)'], choix: [], gains: [] };
   L.sec = String(n); L.test = null; L.combat = false;
   L.vus.push(L.sec);
@@ -9001,6 +9332,7 @@ function livreAller(n) {
     L.fini = s.fin;
     S.log.push({ t: 'note', text: 'Fin de l\'aventure « ' + av.titre + ' » : ' + FINS[s.fin][0].replace(/[!…]/g, '').trim().toLowerCase() + '.' });
     const x = exploits(); x.livres = (x.livres || 0) + 1;
+    if (L.regCamp) regFin(L, s.fin);
   }
   save();
 }
@@ -9011,7 +9343,7 @@ function livreGains(gs) {
   gs.forEach(g => {
     let m;
     if ((m = g.match(/^or\s*([+-]?\d+)/i))) { const d = +m[1]; resume.push(sgn(d) + ' pièces d\'or chacun'); if (isInter()) ps.forEach(j => tags += '[OR: ' + j.fiche.nom + ' | ' + sgn(d) + ']'); else ps.forEach(j => { j.fiche.or = Math.max(0, (j.fiche.or || 0) + d); }); }
-    else if ((m = g.match(/^xp\s*([+-]?\d+)/i))) { const d = +m[1]; if (isInter()) resume.push('+' + d + ' XP chacun'); if (isInter()) ps.forEach(j => tags += '[XP: ' + j.fiche.nom + ' | ' + sgn(d) + ']'); }
+    else if ((m = g.match(/^xp\s*([+-]?\d+)/i))) { const d = +m[1]; regXp(d); if (isInter() || (S.livre && S.livre.regCamp)) resume.push('+' + d + ' XP chacun'); if (isInter()) ps.forEach(j => tags += '[XP: ' + j.fiche.nom + ' | ' + sgn(d) + ']'); }
     else if ((m = g.match(/^pv\s*([+-]?\d+)/i))) { const d = +m[1]; ps.forEach(j => tags += '[PV: ' + j.fiche.nom + ' | ' + sgn(d) + ']'); }
     else if ((m = g.match(/^objet\s+(.+)$/i))) tags += '[OBJET: ' + ps[0].fiche.nom + ' | + ' + m[1].trim() + ']';
   });
@@ -9066,7 +9398,7 @@ const herosTousKo = () => { const ps = persos(); return ps.length && ps.every(j 
 function livreCard() {
   const L = S.livre, av = livreAv(); if (!L || !av) return '';
   const s = livreSec() || { txt: [], choix: [] }, fin = L.fini && FINS[L.fini];
-  let h = '<div class="card stack" id="livre"><span class="eyebrow">' + esc(livreEtiquette(L)) + '</span><h3>' + esc(av.titre) + '</h3>' + livreCarteHTML(L);
+  let h = '<div class="card stack" id="livre"><span class="eyebrow">' + esc(livreEtiquette(L)) + '</span><h3>' + esc(av.titre) + '</h3>' + (L.regCamp ? '<div class="row"><button class="btn small ghost" data-reg="ouvrir:' + esc(L.regCamp.id) + '">📒 Registre de la campagne</button></div>' : '') + livreCarteHTML(L);
   h += '<div class="entry mj">' + fmt(s.txt.join('\n\n')) + (TTS_OK && L.logIdx != null && S.log[L.logIdx] ? '<div class="row" style="margin-top:6px;font-family:var(--f-ui)"><button class="btn small ghost" data-tts="' + L.logIdx + '">' + (ui.ttsIdx === L.logIdx ? '⏹ Arrêter' : '🔊 Écouter') + '</button></div>' : '') + '</div>';
   if (s.gains && s.gains.length) h += '<p class="muted" style="font-size:.9rem">Gagné ici : ' + esc(s.gains.map(g => g.replace(/^objet\s+/i, '').replace(/^or\s*/i, 'or ').replace(/^pv\s*-/i, 'blessure −').replace(/^pv\s*\+?/i, 'soins +')).join(' · ')) + '</p>';
   if (fin) {
@@ -9100,13 +9432,15 @@ function livreAction(e) {
   const b = e.target.closest('[data-lv]'); if (!b) return false;
   const a = b.dataset.lv, s = livreSec(), L = S.livre;
   ui.lvConfirm = false;
-  if (a === 'choix' && s) { const c = s.choix[+b.dataset.i]; if (c) { S.log.push({ t: 'action', who: 'Le groupe', text: c.l }); ui.dieLabel = ''; livreAller(c.to); } }
+  if (a === 'choix' && s) { const c = s.choix[+b.dataset.i]; if (c) { regNoter(c.l); S.log.push({ t: 'action', who: 'Le groupe', text: c.l }); ui.dieLabel = ''; livreAller(c.to); } }
   if (a === 'test') livreTest(b.dataset.h);
+  if (a === 'suite' && s && L.test) regNoter('Épreuve ' + (L.test.ok ? 'réussie' : 'ratée') + ' : ' + s.test.l);
   if (a === 'suite' && s && L.test) livreAller(L.test.ok ? s.test.ok : s.test.ko);
   if (a === 'combat') livreCombat();
   if (a === 'cible') ui.cible = b.dataset.e;
   if (a === 'atk') livreAttaque(b.dataset.h);
   if (a === 'victoire' && s && s.combat) {
+    regNoter('Combat gagné contre ' + s.combat.ennemis.map(e => e.nom + (e.nb > 1 ? ' ×' + e.nb : '')).join(', '));
     if (S.combat.liste.length) cbFin('Combat terminé.'); ui.dieLabel = '';
     // Souffle après la victoire : chacun récupère 1d3 PV, les héros à terre se relèvent sonnés.
     const rec = persos().map(j => { const f = j.fiche, avant = f.pv, d = rollD(3); f.pv = Math.min(f.pvMax, Math.max(1, f.pv + d)); return f.pv > avant ? f.nom + ' +' + (f.pv - avant) : ''; }).filter(Boolean);
@@ -9114,12 +9448,13 @@ function livreAction(e) {
     livreAller(s.combat.ok);
   }
   if (a === 'defaite' && s && s.combat) {
+    regNoter('Combat perdu contre ' + s.combat.ennemis.map(e => e.nom).join(', '));
     S.combat = { round: 0, tour: 0, liste: [] }; ui.dieLabel = '';
     persos().forEach(j => { if (j.fiche.pv <= 0) j.fiche.pv = Math.max(1, Math.ceil(j.fiche.pvMax / 2)); });
     if (s.combat.ko) livreAller(s.combat.ko);
     else { const av = livreAv(); av.secs.defaite = av.secs.defaite || { n: 'defaite', txt: ['Vos héros s\'effondrent les uns après les autres. Quand ils rouvrent les yeux, blessés mais vivants, leurs adversaires sont partis… et l\'aventure s\'arrête là. Reposez-vous, puis retentez votre chance : d\'autres chemins mènent peut-être à la victoire.'], choix: [], gains: [], fin: 'defaite' }; livreAller('defaite'); }
   }
-  if (a === 'rejouer' && L) { const camp = L.camp; if (L.donjon) donjonDemarrer(L.donjon.o, camp); else { livreDemarrer(L.id, L.duree); S.livre.camp = camp; } }
+  if (a === 'rejouer' && L) { const camp = L.camp; if (L.regCamp) { const ra = AVENTURES.find(x => x.id === L.id); if (ra) regDemarrer(ra); } else if (L.donjon) donjonDemarrer(L.donjon.o, camp); else { livreDemarrer(L.id, L.duree); S.livre.camp = camp; } }
   if (a === 'camp-suite') campagneSuivant();
   if (a === 'camp-fin') { if (S.campagne) { S.campagne.fini = true; S.log.push({ t: 'note', text: CAMPAGNES[S.campagne.type][1] + ' terminée.' }); } S.livre = null; }
   if (a === 'abandon') ui.lvConfirm = true;
@@ -9134,16 +9469,17 @@ function livreCatalogue() {
   const mondes = [...new Set(AVENTURES.map(a => a.monde))];
   let h = '<div class="card stack" id="livres"><span class="eyebrow">Nouveau · Aventures toutes prêtes</span><h3>Jouer une aventure écrite, comme un livre dont vous êtes le héros</h3><p>Aucun MJ, aucune IA : l\'application raconte, vous choisissez, les dés tranchent (épreuves et combats, avec des adversaires qui jouent tout seuls). De 20 minutes à une campagne de 8 heures, plusieurs fins possibles.</p>';
   h += '<label class="field">Monde<select id="lvMonde">' + mondes.map(m => '<option value="' + m + '"' + (m === k ? ' selected' : '') + '>' + esc(SAVEURS[m][0]) + ' (' + avDuMonde(m).length + ')</option>').join('') + '</select></label>';
-  const du = DUREES[S.config.livreDuree] ? S.config.livreDuree : 'normal';
-  h += '<label class="field">Durée de la partie<select id="lvDuree">' + Object.entries(DUREES).map(([v, [l, d]]) => '<option value="' + v + '"' + (v === du ? ' selected' : '') + '>' + l + ' : ' + d + '</option>').join('') + '</select></label>';
-  h += avDuMonde(k).map(a => '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.15rem">' + esc(a.titre) + (a.perso ? ' <span class="badge">📚 Bibliothèque</span>' : '') + '</b><span class="muted" style="font-size:.88rem">' + esc(a.duree) + ' · ' + (n => n + ' fin' + (n > 1 ? 's' : '') + ' écrite' + (n > 1 ? 's' : '')) (Object.values(a.secs).filter(x => x.fin).length) + ' · ' + Object.keys(a.secs).length + ' paragraphes</span><span>' + esc(a.resume) + '</span><div class="row"><button class="btn small primary" data-sa="livre:' + a.id + '"' + (ps.length ? '' : ' disabled') + '>' + (CAMPAGNES[du] ? 'Commencer « ' + CAMPAGNES[du][1] + ' » par cette aventure' : 'Jouer cette aventure') + '</button>' + (S.livre && S.livre.id === a.id && !S.livre.fini ? '<span class="badge">en cours</span>' : '') + '</div></div>').join('');
-  if (CAMPAGNES[du]) h += '<p class="banner" style="font-size:.92rem">' + (du === 'deuxh' ? '<b>2 h</b> : l\'aventure choisie (avec 3 imprévus en chemin), puis un donjon automatique de 8 salles.' : '<b>' + esc(CAMPAGNES[du][0]) + '</b> : ' + (du === 'c4' ? '4 chapitres en 2 soirées : l\'aventure choisie, un donjon, l\'autre aventure du monde, puis un dernier donjon.' : '7 chapitres en 4 soirées : les deux aventures du monde et 5 donjons de plus en plus dangereux, jusqu\'au boss final.') + ' Les héros récupèrent tous leurs PV entre deux chapitres, et l\'application indique quand faire une pause.') + '</p>';
+  const du = DUREES[S.config.livreDuree] ? S.config.livreDuree : 'normal', camps = campGroupes(avDuMonde(k)), simples = avDuMonde(k).filter(a => !a.campagne);
+  h += Object.values(camps).map(g => campLigneHTML(g, a => campChapLigne(a, ps))).join('');
+  if (simples.length) h += '<label class="field">Durée de la partie<select id="lvDuree">' + Object.entries(DUREES).map(([v, [l, d]]) => '<option value="' + v + '"' + (v === du ? ' selected' : '') + '>' + l + ' : ' + d + '</option>').join('') + '</select></label>';
+  h += simples.map(a => '<div class="stack" style="gap:4px;border-top:1px solid var(--line);padding-top:8px"><b style="font-family:var(--f-display);font-size:1.15rem">' + esc(a.titre) + (a.perso ? ' <span class="badge">📚 Bibliothèque</span>' : '') + '</b><span class="muted" style="font-size:.88rem">' + esc(a.duree) + ' · ' + (n => n + ' fin' + (n > 1 ? 's' : '') + ' écrite' + (n > 1 ? 's' : '')) (Object.values(a.secs).filter(x => x.fin).length) + ' · ' + Object.keys(a.secs).length + ' paragraphes</span><span>' + esc(a.resume) + '</span><div class="row"><button class="btn small primary" data-sa="livre:' + a.id + '"' + (ps.length ? '' : ' disabled') + '>' + (CAMPAGNES[du] ? 'Commencer « ' + CAMPAGNES[du][1] + ' » par cette aventure' : 'Jouer cette aventure') + '</button>' + (S.livre && S.livre.id === a.id && !S.livre.fini ? '<span class="badge">en cours</span>' : '') + '</div></div>').join('');
+  if (CAMPAGNES[du] && simples.length) h += '<p class="banner" style="font-size:.92rem">' + (du === 'deuxh' ? '<b>2 h</b> : l\'aventure choisie (avec 3 imprévus en chemin), puis un donjon automatique de 8 salles.' : '<b>' + esc(CAMPAGNES[du][0]) + '</b> : ' + (du === 'c4' ? '4 chapitres en 2 soirées : l\'aventure choisie, un donjon, l\'autre aventure du monde, puis un dernier donjon.' : '7 chapitres en 4 soirées : les deux aventures du monde et 5 donjons de plus en plus dangereux, jusqu\'au boss final.') + ' Les héros récupèrent tous leurs PV entre deux chapitres, et l\'application indique quand faire une pause.') + '</p>';
   if (!ps.length) h += '<p class="muted">Il faut d\'abord au moins un héros (étape 3 ci-dessous).</p>';
   else if (k !== S.config.saveur) h += '<p class="muted" style="font-size:.9rem">Lancer une aventure de ce monde fera passer la partie dans le monde « ' + esc(SAVEURS[k][0]) + ' ».</p>';
   if (ui.lvConf) { const a = AVENTURES.find(x => x.id === ui.lvConf); h += '<div class="row banner"><span>Une aventure est déjà en cours. La remplacer par « ' + esc(a ? a.titre : '') + ' » ?</span><button class="btn small danger" data-sa="livreok:' + esc(ui.lvConf) + '">Remplacer</button><button class="btn small" data-sa="no">Annuler</button></div>'; }
   return h + '</div>';
 }
-function livreLancer(id) { if (CAMPAGNES[S.config.livreDuree]) campagneDemarrer(S.config.livreDuree, id); else { S.campagne = null; livreDemarrer(id); } }
+function livreLancer(id) { const av = AVENTURES.find(a => a.id === id); if (av && av.campagne) { S.campagne = null; regDemarrer(av); return; } if (CAMPAGNES[S.config.livreDuree]) campagneDemarrer(S.config.livreDuree, id); else { S.campagne = null; livreDemarrer(id); } }
 function livreSaClick(a) {
   if (a.startsWith('livre:')) { const id = a.slice(6); if (S.livre && !S.livre.fini && S.livre.id !== id) { ui.lvConf = id; return false; } if (!(S.livre && S.livre.id === id && !S.livre.fini)) livreLancer(id); else S.config.mode = 'libre'; }
   else if (a.startsWith('livreok:')) { ui.lvConf = ''; livreLancer(a.slice(8)); }
@@ -9355,6 +9691,7 @@ function campagnePlan(C) {
   }).join('') + '</ol>';
 }
 function livreEtiquette(L) {
+  if (L.regCamp) { const av = livreAv(); return '📜 Campagne « ' + L.regCamp.nom + ' » · chapitre ' + L.regCamp.ch + '/' + L.regCamp.total + ' · sans IA · ' + ((av && av.duree) || '1 h') + ' · ' + (/^i/.test(L.sec) ? 'imprévu' : 'paragraphe ' + L.sec); }
   const C = L.camp && S.campagne, pre = C ? CAMPAGNES[C.type][0] + ' · chapitre ' + (C.i + 1) + '/' + C.etapes.length + ' · ' : '';
   if (L.donjon) return pre + 'Donjon automatique · sans IA · ' + L.donjon.faits.length + '/' + L.donjon.salles.length + ' salles explorées';
   return pre + 'Aventure toute prête · sans IA · ' + ((DUREES[L.duree] || DUREES.normal)[0]) + ' · ' + (/^i/.test(L.sec) ? 'imprévu' : 'paragraphe ' + L.sec);
@@ -9362,6 +9699,10 @@ function livreEtiquette(L) {
 function livreFinHTML(L, fin) {
   const C = L.camp && S.campagne;
   let h = '<div class="banner stack" style="gap:6px"><b style="font-size:1.15rem;color:var(--' + fin[1] + ')">' + fin[0] + '</b>';
+  if (L.regCamp) {
+    const R = regVoir(L.regCamp.id);
+    return h + '<span>Chapitre ' + L.regCamp.ch + ' sur ' + L.regCamp.total + ' terminé (' + L.vus.length + ' paragraphes). <b>Le registre de la campagne est à jour</b> : la fin, la date et un résumé de la séance, que tu peux compléter.</span><div class="row">' + (R ? regSuivantHTML(R) : '') + '<button class="btn small brass" data-reg="ouvrir:' + esc(L.regCamp.id) + '">📒 Registre</button><button class="btn small" data-lv="rejouer">Rejouer ce chapitre</button><button class="btn small ghost" data-lv="fermer">Fermer</button></div></div>';
+  }
   if (C) {
     const dernier = C.i >= C.etapes.length - 1, pause = CAMPAGNES[C.type][2].includes(C.i) && C.type !== 'deuxh';
     if (dernier) h += '<span>' + (L.fini === 'defaite' ? 'Le dernier chapitre se termine mal… Vous pouvez le rejouer pour tenter de finir en beauté.' : '<b>' + esc(CAMPAGNES[C.type][1]) + ' terminée !</b> Bravo à tout le groupe.') + '</span>';
@@ -10746,15 +11087,17 @@ function recitMd() {
 }
 // Une partie par ligne, l'appareil et le titre en tête : le rangement automatique du PC peut ainsi classer chaque partie dans Parties\Tel ou Parties\PC.
 const ligneJeu = g => JSON.stringify(Object.assign({ appareil: g.appareil || APPAREIL, _titre: String(g.config.titre || 'Partie') }, g, { appareil: g.appareil || APPAREIL }));
-const exportToutData = () => '{"tableDuConteur":"toutes","date":' + Date.now() + ',"parties":[\n' + Object.values(store.games).filter(g => !estVide(g)).map(ligneJeu).join(',\n') + '\n]}';
+// Version 103.1 : les registres de campagne partent aussi avec « Exporter la partie ».
+const regsExport = () => Object.fromEntries(Object.values(reg).filter(r => r && r.id).map(r => { const d = Object.assign({}, r); delete d.cloudAt; return [r.id, d]; }));
+const exportToutData = () => '{"tableDuConteur":"toutes","date":' + Date.now() + ',"registres":' + JSON.stringify(regsExport()) + ',"parties":[\n' + Object.values(store.games).filter(g => !estVide(g)).map(ligneJeu).join(',\n') + '\n]}';
 async function exporterPartie(msgEl, tout) {
   const dire = t => { if (msgEl) msgEl.textContent = t; };
   if (!downloads) { dire('L\'export n\'est pas disponible dans cette vue.'); return false; }
   try {
     if (tout) { const d = new Date(); await downloads.save({ filename: 'TableDuConteur - Toutes les parties (' + APPAREIL + ') - ' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0') + ' - sauvegarde.json', data: exportToutData() }); }
-    else await downloads.save({ filename: nomExport('sauvegarde.json'), data: JSON.stringify(Object.assign({ appareil: S.appareil || APPAREIL }, S), null, 1) });
+    else await downloads.save({ filename: nomExport('sauvegarde.json'), data: JSON.stringify(Object.assign({ appareil: S.appareil || APPAREIL }, S, { registres: regsExport() }), null, 1) });
     S.exportLog = S.log.length; S.exportAide = (S.aide || []).length; S.exportDate = Date.now(); save();
-    dire('Partie exportée : « ' + (S.config.titre || 'Partie') + ' » (.json, à réimporter). Pour la lire comme un livre : « Exporter le récit ».'); return true;
+    dire('Partie exportée : « ' + (S.config.titre || 'Partie') + ' » (.json, à réimporter)' + (Object.keys(regsExport()).length ? ', avec le registre de campagne' : '') + '. Pour la lire comme un livre : « Exporter le récit ».'); return true;
   } catch (e) { dire(e && e.code === 'declined' ? 'Export annulé.' : 'L\'export n\'a pas pu se faire ici.'); return false; }
 }
 $('#btnExport').onclick = () => exporterPartie($('#savesMsg'));
@@ -10774,7 +11117,7 @@ $('#btnSync').onclick = async () => {
   const m = $('#savesMsg');
   if (!cloud) { m.textContent = 'La sauvegarde en ligne n\'est pas disponible dans cette vue : exporte un fichier pour garder tes parties.'; return; }
   m.textContent = 'Synchronisation…';
-  try { await cloudMaintenant(); for (const g of Object.values(store.games)) if (g !== S && !estVide(g) && !(g.cloudAt >= g.updated)) await cloudEnvoyer(g); const n = await cloudRecuperer(); renderSaves(); majCloudUI(); m.textContent = cloudEtat === 'ok' ? 'Tout est synchronisé' + (n ? ' : ' + n + ' partie' + (n > 1 ? 's' : '') + ' récupérée' + (n > 1 ? 's' : '') + ' depuis un autre appareil' : '') + '. Tes parties sont à l\'abri sur ton compte.' : 'La synchronisation n\'a pas abouti : réessaie dans un moment, et en attendant exporte un fichier.'; }
+  try { await cloudMaintenant(); await regCloudSync(); for (const g of Object.values(store.games)) if (g !== S && !estVide(g) && !(g.cloudAt >= g.updated)) await cloudEnvoyer(g); const n = await cloudRecuperer(); renderSaves(); majCloudUI(); m.textContent = cloudEtat === 'ok' ? 'Tout est synchronisé' + (n ? ' : ' + n + ' partie' + (n > 1 ? 's' : '') + ' récupérée' + (n > 1 ? 's' : '') + ' depuis un autre appareil' : '') + '. Tes parties sont à l\'abri sur ton compte.' : 'La synchronisation n\'a pas abouti : réessaie dans un moment, et en attendant exporte un fichier.'; }
   catch (e) { m.textContent = 'La synchronisation n\'a pas abouti : réessaie dans un moment.'; }
 };
 $('#btnExportRecit').onclick = async () => {
@@ -10783,8 +11126,10 @@ $('#btnExportRecit').onclick = async () => {
 };
 function importerTout(o) {
   let n = 0;
+  const nr = regFusionner(o.registres);
   (o.parties || []).forEach(g => { if (!g || !g.config || !Array.isArray(g.joueurs)) return; const loc = store.games[g.id]; if (loc && (loc.updated || 0) >= (g.updated || 0)) return; delete g.cloudAt; store.games[g.id || uid()] = g; n++; });
   ecrireLocal(); renderSaves(); $('#savesMsg').textContent = n ? n + ' partie' + (n > 1 ? 's' : '') + ' importée' + (n > 1 ? 's' : '') + ' (les plus récentes déjà présentes sont gardées). Ouvre-les depuis la liste.' : 'Toutes ces parties sont déjà là, dans une version au moins aussi récente.';
+  if (nr) $('#savesMsg').textContent += ' ' + nr + ' registre' + (nr > 1 ? 's' : '') + ' de campagne mis à jour.';
   if (n) cloudPlanifier();
   return true;
 }
@@ -10804,8 +11149,9 @@ $('#importFile').onchange = async e => {
     const g = JSON.parse(await file.text());
     if (g && g.tableDuConteur === 'toutes') { importerTout(g); e.target.value = ''; return; }
     if (!g || !g.config || !Array.isArray(g.joueurs)) throw new Error();
+    const nr = g.registres && typeof g.registres === 'object' ? regFusionner(g.registres) : 0; delete g.registres;
     g.id = uid(); g.updated = Date.now(); g.log = g.log || []; g.aide = g.aide || []; g.resumeIdx = g.resumeIdx || 0;
-    store.games[g.id] = g; switchTo(g); renderSaves(); $('#savesMsg').textContent = 'Partie importée.';
+    store.games[g.id] = g; switchTo(g); renderSaves(); $('#savesMsg').textContent = 'Partie importée' + (nr ? ' (avec le registre de campagne)' : '') + '.';
   } catch (err) { $('#savesMsg').textContent = 'Ce fichier n\'est pas une partie de La Table du Conteur.'; }
   e.target.value = '';
 };
@@ -10909,17 +11255,17 @@ function majCloudUI() {
     cloud = db; cloudUid = id; cloudEtat = 'ok';
     const n = await cloudRecuperer();
     if (n) cloudMsg = n + ' partie' + (n > 1 ? 's' : '') + ' récupérée' + (n > 1 ? 's' : '') + ' en ligne.';
-    majCloudUI(); cloudPlanifier(); bibCloudSync();
+    majCloudUI(); cloudPlanifier(); bibCloudSync(); regCloudSync();
     // Les parties jouées seulement dans ce navigateur avant la sauvegarde en ligne sont envoyées une fois.
     for (const g of Object.values(store.games)) if (g !== S && !estVide(g) && !(g.cloudAt >= g.updated)) await cloudEnvoyer(g);
   } catch (e) { cloud = null; majCloudUI(); }
 })();
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { cloudMaintenant(); return; }
+  if (document.visibilityState === 'hidden') { cloudMaintenant(); if (regT) regSauver(); regCloudEnvoyer(); return; }
   // Retour sur l'application : on regarde si un autre appareil a joué entre-temps.
   if (cloud && Date.now() - cloudVu > 20000) { cloudVu = Date.now(); cloudRecuperer().then(n => { if (n) { cloudMsg = n + ' partie' + (n > 1 ? 's mises' : ' mise') + ' à jour depuis un autre appareil.' + (cloudConflit ? ' Une partie modifiée sur deux appareils a été gardée en double, avec « (version …) » dans son titre.' : ''); majCloudUI(); if ($('#savesList')) renderSaves(); } }).catch(() => {}); }
 });
-window.addEventListener('pagehide', () => cloudMaintenant());
+window.addEventListener('pagehide', () => { cloudMaintenant(); if (regT) regSauver(); regCloudEnvoyer(); });
 
 /* Accès de test, seulement quand la page est ouverte comme fichier local (testeur .claude\tests). */
 if (location.protocol === 'file:') window.__tdc = { livre: { AVENTURES, beteMonde }, applyTags: t => { applyTags(t); save(); renderJouer(); }, souffleur: t => { ajouterEnnemisDe(t); save(); renderJouer(); }, etat: () => S, recit: () => recitMd(), nom: t => nomExport(t), genNom, nomInedit, regles: () => mjRules(), fauxClaude: f => { sampleFn = f; }, tables: k => [RENCONTRES[k], PNJ_TABLES[k], PNJ_NOMMES[k], BETES[k], MONDES_DETAIL[k]] };
