@@ -298,8 +298,8 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
         <li>Lancez les dés : l'oracle du MJ et les monstres jouent tout seuls.</li>
       </ol>
       <p class="muted" style="margin:0"><b>Vos parties</b> restent dans ce navigateur, sur cet appareil uniquement. Pour les garder ailleurs ou changer d'appareil : bouton <b>Parties</b> → « Exporter la partie », puis « Importer un fichier » sur l'autre appareil. Le fichier arrive dans votre dossier Téléchargements.</p>
-      <p class="muted" style="margin:0"><b>Le MJ Claude</b> (le Maître du Jeu qui raconte avec l'IA) ne fonctionne pas ici : il s'ouvre dans Claude, sur invitation de l'auteur.</p>
-      <div class="row"><button class="btn primary" type="button" onclick="document.querySelector('[data-tab=sansia]').click()">Aller à l'onglet Sans IA</button><a class="btn" href="index.html">← Retour au site</a></div>
+      <p class="muted" style="margin:0"><b>Le MJ Claude</b> (le Maître du Jeu qui raconte avec l'IA) ne fonctionne pas ici : il s'ouvre dans Claude, sur invitation de l'auteur, avec le bouton <b>« 🎙 Ouvrir la version avec le MJ Claude »</b> ci-dessous.</p>
+      <div class="row"><button class="btn primary" type="button" onclick="document.querySelector('[data-tab=sansia]').click()">Aller à l'onglet Sans IA</button><a class="btn" href="https://claude.ai/artifact/6bpzipj6Hiu9q4Nu9wnWL7" target="_blank" rel="noopener">🎙 Ouvrir la version avec le MJ Claude ↗</a><a class="btn" href="index.html">← Retour au site</a></div>
     </div>
     <div class="stack">
       <span class="eyebrow">Le jeu de rôle en quelques minutes</span>
@@ -421,6 +421,7 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
         </ol>
         <p><b>La fin du chapitre se note toute seule.</b> Quand l'histoire arrive au dénouement, le MJ Claude écrit la fin et l'application la note dans le registre (victoire, fin mitigée ou défaite). Une bande apparaît alors dans l'onglet Jouer : « ✓ Chapitre 53 terminé : Victoire », avec le bouton <b>« ▶ Chapitre 54 : … »</b>. Touche-le : le chapitre suivant est chargé et le MJ Claude enchaîne aussitôt, dans la même partie.</p>
         <p>Si le MJ s'est trompé de fin, touche <b>« Corriger la fin »</b>. S'il a oublié de la noter, touche <b>« Il a oublié ? Noter la fin »</b> dans la bande du chapitre en cours.</p>
+        <p class="muted"><b>Sur le site</b>, le MJ Claude ne fonctionne pas : le bouton « 🎙 Ouvrir la version avec le MJ Claude » (en haut de la page, et dans la carte « Une campagne ») ouvre la Table dans Claude, avec toutes les options.</p>
         <p class="muted">Les boutons « ▶ Le jouer sans IA » et « 📒 Registre » sont aussi dans la carte de Préparer. L'onglet Sans IA et le registre marchent comme avant.</p>
       </div></details>
 
@@ -9215,7 +9216,7 @@ function renderCampPrep() {
           h += '<p style="margin:0;font-size:.95rem"><b>' + esc((SAVEURS[a.monde] || [a.monde])[0]) + '</b> · ' + esc(a.resume || '') + '</p>';
           const joues = Object.keys(R.chapitres || {}).filter(k => R.chapitres[k].fin).length;
           h += '<p class="muted" style="margin:0;font-size:.9rem">Registre : ' + (R.cur ? 'chapitre en cours ' + R.cur + ', ' + joues + ' joué' + (joues > 1 ? 's' : '') : 'aucun chapitre joué pour l\'instant') + '.</p>';
-          if (!sampleFn) h += '<p class="banner" style="font-size:.95rem">Le MJ Claude ne fonctionne qu\'avec Claude (version en ligne). Ici, joue le chapitre sans IA.</p>';
+          if (!sampleFn) h += '<p class="banner" style="font-size:.95rem">Le MJ Claude ne fonctionne qu\'avec Claude (version en ligne). Ici, joue le chapitre sans IA, ou ouvre la Table dans Claude : <a class="btn small primary" href="' + URL_EN_LIGNE + '" target="_blank" rel="noopener">🎙 Ouvrir la version avec le MJ Claude ↗</a></p>';
           if (S.log.length) h += '<p class="muted" style="margin:0;font-size:.9rem">Une histoire est déjà en cours dans cette partie' + (c.titre ? ' (« ' + esc(c.titre) + ' »)' : '') + ' : le chapitre s\'enchaînera à la suite. Pour repartir de zéro, crée d\'abord une nouvelle partie (bouton Parties).</p>';
           if (!persos().length) h += '<p class="muted" style="margin:0;font-size:.9rem">Il faut aussi un héros : crée-le dans l\'onglet Personnages (avec le même nom que dans le registre, par exemple Thomas, pour retrouver son rang et son niveau).</p>';
           if (ui.campConf === a.id) h += '<div class="row banner"><span>Ta préparation de l\'Atelier « ' + esc(S.scenario.titre || 'sans titre') + ' » sera remplacée par ce chapitre. Continuer ?</span><button class="btn small danger" data-cp="mjok:' + esc(a.id) + '">Remplacer et jouer</button><button class="btn small" data-cp="non">Annuler</button></div>';
