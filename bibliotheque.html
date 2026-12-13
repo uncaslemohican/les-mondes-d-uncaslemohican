@@ -88,11 +88,14 @@ label.f>span.h{font-size:13px;color:var(--muted);font-style:italic}
     <div class="row" id="topbar"></div>
   </header>
   <main id="main"><div class="card"><h2>Ouverture de la bibliothèque…</h2><p class="muted">Les aventures arrivent.</p></div></main>
-  <footer class="cr" id="footer">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 2.1 du 08/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+  <footer class="cr" id="footer">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 2.3 du 13/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
 </div>
 <div class="toast" id="toast" hidden></div>
 
 <style>
+details.camp{border:2px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:var(--surface,transparent)}
+details.camp>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+details.camp>summary b{font-size:1.15rem}
 .shelfhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
 .shelfhead h2{font-size:clamp(28px,4vw,40px)}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -892,7 +895,7 @@ const S = {
   test:null, testMJ:false, carteChoix:null, carteSel:null, armed:null, ai:{busy:false,ctl:null,err:"",msg:""}, undo:{}, relecture:{}, nouv:{monde:"classique",duree:"30 à 45 min",idee:"",titre:"",sc:true,ch:true}
 };
 S.table = lireTexte(TABLE_TXT).map(a => Object.assign(a, {id:"table-"+norm(a.titre).replace(/[^a-z0-9]+/g,"-"), builtin:true, etat:"prete"}));
-S.site = []; S.siteEtat = "";
+S.site = []; S.siteEtat = ""; S.campOuv = {};
 const cur = () => S.mine[S.id] || S.table.find(a=>a.id===S.id) || S.site.find(a=>a.id===S.id) || null;
 // Version 2.1 : sur le site, les aventures du dossier « aventures » (liste dans aventures/liste.json) arrivent toutes seules.
 async function chargerSite(){
@@ -969,6 +972,8 @@ function bookHTML(av){
     <p>${esc(av.resume||"Pas encore de résumé.")}</p>
     <span class="tags">
       <span class="tag e-${av.etat}">${ETATS[av.etat]||""}</span>
+      ${enCamp(av)?`<span class="tag">📜 Chapitre ${av.campagne.chapitre}</span>`:""}
+      ${(av.imprevus||[]).length?`<span class="tag">⚡ ${av.imprevus.length} imprévus</span>`:""}
       ${aScenario(av)?'<span class="tag">Scénario MJ Claude</span>':""}
       ${aChemin(av)?`<span class="tag">Chemin sans IA · ${av.secs.length} §</span>`:""}
       ${av.carte?'<span class="tag">🗺 Carte</span>':""}
@@ -983,6 +988,20 @@ function passe(av){
   if (f.sorte==="ch" && !aChemin(av)) return false;
   if (f.q){ const q=norm(f.q); if(!norm(av.titre+" "+av.resume+" "+(MONDES[av.monde]||"")).includes(q)) return false; }
   return true;
+}
+/* Version 2.2 : les campagnes. Les chapitres d'une même campagne sont rangés ensemble, dans l'ordre.
+   Version 2.3 : sur le site, les campagnes du dossier « aventures » sont rangées de la même façon. */
+const enCamp = a => !!(a && a.campagne && String(a.campagne.nom||"").trim());
+function campagnesDe(list){
+  const g = {};
+  list.filter(enCamp).forEach(a=>{ const k=a.campagne.id||norm(a.campagne.nom); const c = g[k] = g[k] || {id:k, nom:a.campagne.nom, total:0, ch:[]}; c.ch.push(a); c.total=Math.max(c.total, +a.campagne.total||0); });
+  return Object.values(g).map(c=>{ c.ch.sort((x,y)=>x.campagne.chapitre-y.campagne.chapitre); return c; }).sort((a,b)=>norm(a.nom).localeCompare(norm(b.nom)));
+}
+function campHTML(c){
+  const a=c.ch[0].campagne.chapitre, z=c.ch[c.ch.length-1].campagne.chapitre;
+  return `<details class="camp" data-camp="${esc(c.id)}"${S.campOuv[c.id]?" open":""}><summary><span class="tag">📜 Campagne · ${c.total||c.ch.length} chapitres</span> <b>${esc(c.nom)}</b> <span class="muted">· ${c.ch.length} chapitre${c.ch.length>1?"s":""} écrit${c.ch.length>1?"s":""} (${a===z?`chapitre ${a}`:`chapitres ${a} à ${z}`}) · ${esc(MONDES[c.ch[0].monde]||c.ch[0].monde)}</span></summary>
+    <div class="row" style="margin:12px 0"><button class="btn" data-act="exportCamp" data-cid="${esc(c.id)}">Exporter la campagne pour la Table</button></div>
+    <div class="shelf">${c.ch.map(bookHTML).join("")}</div></details>`;
 }
 function catalogueHTML(){
   const mine = Object.values(S.mine).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).filter(passe);
@@ -1001,10 +1020,10 @@ function catalogueHTML(){
       <select id="fs" aria-label="Sorte"><option value="">Scénario ou chemin</option><option value="sc"${f.sorte==="sc"?" selected":""}>Avec scénario MJ Claude</option><option value="ch"${f.sorte==="ch"?" selected":""}>Avec chemin sans IA</option></select>
     </div>
     <div class="sec-title"><h3>Mes aventures</h3><span class="muted">${mine.length}</span></div>
-    ${mine.length ? `<div class="shelf">${mine.map(bookHTML).join("")}</div>` : total ? `<p class="muted">Aucune de vos aventures ne correspond à ces filtres.</p>` :
+    ${mine.length ? `${campagnesDe(mine).map(campHTML).join("")}${mine.some(a=>!enCamp(a)) ? `<div class="shelf">${mine.filter(a=>!enCamp(a)).map(bookHTML).join("")}</div>` : ""}` : total ? `<p class="muted">Aucune de vos aventures ne correspond à ces filtres.</p>` :
       `<div class="emptyshelf"><p>Votre rayon est vide. Écrivez une première aventure${SITE ? "" : ", demandez un brouillon à Claude,"} ou partez d'une aventure de la Table : ouvrez-la puis touchez « Faire une copie pour la modifier ».</p><button class="btn wax" data-act="nouvelle">Nouvelle aventure</button></div>`}
     ${SITE ? `<div class="sec-title"><h3>Aventures du site</h3><span class="muted">lecture seule · ${siteL.length}</span></div>
-    ${siteL.length ? `<div class="shelf">${siteL.map(bookHTML).join("")}</div>` : `<p class="muted">${S.siteEtat==="charge" ? "Chargement des aventures du site…" : S.site.length ? "Aucune aventure du site ne correspond à ces filtres." : "Aucune aventure du site pour l'instant."}</p>`}` : ""}
+    ${siteL.length ? `${campagnesDe(siteL).map(campHTML).join("")}${siteL.some(a=>!enCamp(a)) ? `<div class="shelf">${siteL.filter(a=>!enCamp(a)).map(bookHTML).join("")}</div>` : ""}` : `<p class="muted">${S.siteEtat==="charge" ? "Chargement des aventures du site…" : S.site.length ? "Aucune aventure du site ne correspond à ces filtres." : "Aucune aventure du site pour l'instant."}</p>`}` : ""}
     <div class="sec-title"><h3>Aventures de la Table</h3><span class="muted">lecture seule · ${tab.length}</span></div>
     ${tab.length ? `<div class="shelf">${tab.map(bookHTML).join("")}</div>` : `<p class="muted">Aucune aventure de la Table ne correspond à ces filtres.</p>`}
   </div>`;
@@ -1067,6 +1086,12 @@ function presHTML(av){
       </div>
       <label class="f">Résumé (une ou deux phrases, affiché dans la Table)<textarea data-f="resume" style="min-height:70px">${esc(av.resume)}</textarea></label>
       <label class="f">Notes de l'auteur (jamais montrées aux joueurs)<textarea data-f="notes" placeholder="Idées, sources, joueurs à qui la proposer…">${esc(av.notes||"")}</textarea></label>
+      <div class="grid3">
+        <label class="f">Campagne (facultatif)<input type="text" data-cp="nom" value="${esc(av.campagne?av.campagne.nom:"")}" placeholder="Nom de la campagne"></label>
+        <label class="f">Chapitre n°<input type="number" min="1" data-cp="chapitre" value="${av.campagne?av.campagne.chapitre:""}"></label>
+        <label class="f">Chapitres prévus<input type="number" min="1" data-cp="total" value="${av.campagne?av.campagne.total:""}"></label>
+      </div>
+      ${(av.imprevus||[]).length ? `<p class="muted" style="margin:0">⚡ ${av.imprevus.length} imprévus propres à ce chapitre. Ils partent avec « Exporter pour la Table » : sans IA, la Table en tire 0, 1 ou 2 au sort pendant la partie.</p>` : ""}
     </div>
     <div class="grid2">
       <div class="card stack"><h3>Scénario pour le MJ Claude</h3><p class="muted" style="margin:0">${aScenario(av) ? `${(av.scenario.scenes||[]).length} scène(s), ${(av.scenario.pnjs||[]).length} PNJ, ${(av.scenario.lieux||[]).length} lieu(x).` : "Pas encore écrit."} Il s'envoie dans l'Atelier du MJ de la Table.</p><div class="row"><button class="btn" data-tab="scenario">Ouvrir le scénario</button></div></div>
@@ -1428,7 +1453,14 @@ Réponds UNIQUEMENT avec un objet JSON : {"lieux":{"1":"nom exact d'un lieu de l
 function aideHTML(){
   return `<div class="stack"><div class="row" style="justify-content:space-between"><h2 style="font-size:clamp(28px,4vw,40px)">Mode d'emploi</h2><button class="btn primary" data-act="catalogue">Revenir au catalogue</button></div>
   <p class="muted" style="margin:0;max-width:70ch">La Bibliothèque d'aventures range vos aventures et vous aide à les écrire. Chaque aventure peut avoir deux faces : un <b>scénario pour le MJ Claude</b> et un <b>chemin à embranchements</b> qui se joue sans IA dans la Table.</p>
-  <details class="card" open style="border:2px solid var(--gold)"><summary><b>Nouveau (version 2.1) : envoyer une aventure à la Table, plus simplement</b></summary>
+  <details class="card" open style="border:2px solid var(--gold)"><summary><b>Nouveau (version 2.2) : les campagnes</b></summary>
+    <p>Une <b>campagne</b> est une longue histoire découpée en chapitres (par exemple « Un non-éveillé », 60 chapitres). Chaque chapitre est une aventure de la Bibliothèque, avec son scénario, son chemin et ses imprévus.</p>
+    <ol><li><b>Importer une campagne</b> : dans le catalogue, <b>Importer</b>, puis choisissez le fichier de la campagne (par exemple « Campagne - Un non-eveille - chapitres 1 a 12.json »). Si un chapitre est déjà là, il est <b>mis à jour</b>, pas mis en double.</li>
+    <li><b>La retrouver</b> : dans « Mes aventures », la campagne tient dans <b>un seul cadre doré</b> « 📜 Campagne · 60 chapitres ». Touchez-le pour le déplier : les chapitres sont rangés dans l'ordre, chacun avec l'étiquette « 📜 Chapitre N ». Touchez-le de nouveau pour le replier.</li>
+    <li><b>Envoyer à la Table</b> : dans le cadre de la campagne, <b>« Exporter la campagne pour la Table »</b> crée un seul fichier avec tous les chapitres. Dans la Table, « 📥 Importer une aventure » : les chapitres sont regroupés sous la même campagne, avec son registre. « Exporter pour la Table », dans la fiche d'un chapitre, n'envoie que ce chapitre.</li>
+    <li><b>Ranger une aventure dans une campagne</b> : dans sa fiche, onglet Présentation, remplissez <b>Campagne</b>, <b>Chapitre n°</b> et <b>Chapitres prévus</b>. Videz le nom de la campagne pour la sortir de la campagne.</li></ol>
+    <p>Les <b>imprévus</b> d'un chapitre (étiquette « ⚡ imprévus ») sont gardés et partent vers la Table avec le chapitre : sans IA, la Table en tire 0, 1 ou 2 au sort pendant la partie. Pour les modifier, demandez à Claude.</p></details>
+  <details class="card" style="border:1px solid var(--line)"><summary><b>Version 2.1 : envoyer une aventure à la Table, plus simplement</b></summary>
     <p>Dans La Table du Conteur (version 102 et suivantes), il n'y a plus qu'<b>un seul bouton</b> : <b>« 📥 Importer une aventure »</b>, en haut de la Table, visible depuis tous les onglets. La Table vous emmène ensuite toute seule au bon endroit (Sans IA pour jouer le chemin, Atelier du MJ pour le scénario).</p>
     <p><b>Sur le site</b>, plus rien à importer : les aventures du dossier « aventures » du site apparaissent toutes seules dans la Table et dans cette Bibliothèque (rayon « Aventures du site »). Pour mettre une de vos aventures sur le site : « Exporter pour la Table », puis demandez à Claude de la mettre en ligne. Tout est dans la partie 8.</p></details>
   <details class="card" style="border:1px solid var(--line)"><summary><b>Version 2 : joindre une carte de la Cartographie</b></summary>
@@ -1450,7 +1482,8 @@ function aideHTML(){
     <section><h3>6. La carte (Cartographie)</h3><p>Onglet <b>Carte</b> : on joint à l'aventure une carte de la Cartographie (plan de lieux ou carte de région).</p><ol><li>Dans la Cartographie, dessinez la carte (ou faites-la préparer par Claude), puis touchez <b>« Exporter toutes les cartes »</b>.</li><li>Ici, <b>« Importer une carte de la Cartographie »</b> : choisissez ce fichier ; s'il contient plusieurs cartes, touchez la bonne.</li><li>Reliez les paragraphes aux lieux : dans chaque paragraphe du <b>Chemin sans IA</b>, la case <b>« 🗺 Lieu sur la carte »</b> dit où sont les héros quand on le lit. Un paragraphe sans lieu ne déplace pas le pion.</li></ol>${SITE ? "" : `<p>Pour aller plus vite : <b>« Relier avec Claude »</b> (onglet Carte) laisse Claude choisir le lieu de chaque paragraphe ; vérifiez ensuite avec Tester, et « Annuler la dernière aide de Claude » si besoin.</p>`}<p>La carte montre tout à l'auteur ; les lieux hachurés seront cachés aux joueurs au départ. Touchez un lieu pour voir les paragraphes qui y mènent. La case <b>« montrer les lieux déjà dévoilés »</b> garde visibles, dès le début, les lieux dévoilés dans la Cartographie ; sinon tout commence sous le brouillard.</p><p>Dans <b>Tester</b>, la carte s'affiche comme la verront les joueurs : le pion va au lieu du paragraphe, le lieu et le passage emprunté se dévoilent. « Vue MJ » montre tout. <b>Remplacer la carte</b> garde les liens des lieux qui portent le même nom ; <b>Retirer la carte</b> enlève aussi les liens. <b>Vérifier</b> signale les paragraphes reliés à un lieu disparu et les lieux où le chemin ne mène jamais.</p></section>
     <section><h3>7. Vérifier et faire relire</h3><p><b>Vérifier</b> repère les choix qui mènent nulle part, les paragraphes jamais atteints, les impasses, les gains mal écrits, l'absence de fin… Les problèmes sont aussi signalés en rouge sur chaque paragraphe. Touchez « §n » pour y aller.</p>${SITE ? "" : `<p><b>Claude relit l'aventure</b> : orthographe, équilibre, cohérence ; chaque correction proposée s'applique d'un clic. Après chaque aide de Claude, <b>Annuler la dernière aide de Claude</b> remet l'aventure comme avant.</p>`}</section>
     <section><h3>8. Envoyer à la Table</h3><p><b>Exporter pour la Table</b> crée un fichier .json qui contient le scénario, le chemin et la carte. Puis, dans La Table du Conteur (version 102 et suivantes), touchez <b>« 📥 Importer une aventure »</b>, <b>en haut de la Table</b> (à côté de « Parties »), et choisissez ce fichier. La Table vous emmène au bon onglet :</p><ul><li>le chemin se joue avec <b>« Jouer cette aventure »</b> (onglet Sans IA), comme les aventures toutes prêtes ;</li><li>le scénario remplit l'Atelier du MJ avec <b>« Mettre le scénario dans l'Atelier »</b>.</li></ul><p><b>Mettre l'aventure sur le site</b> « Les Mondes d'Uncaslemohican » : exportez-la, puis demandez à Claude de la mettre en ligne. Elle rejoint le dossier « aventures » du site et apparaît toute seule, sans import, dans la Table et dans la Bibliothèque du site.</p><p>La <b>carte jointe</b> part dans le même fichier : dans la Table (version 101 et suivantes), quand on joue le chemin sans IA, elle s'affiche au-dessus du texte, sous le brouillard ; le pion des héros avance tout seul et chaque lieu se dévoile quand les héros y entrent.</p><p>Vous avez modifié l'aventure ? Exportez-la et importez-la de nouveau : elle est mise à jour dans la Table.</p></section>
-    <section><h3>9. Enregistrer et sauvegarder</h3><p>${SITE ? "Vos aventures s'enregistrent dans ce navigateur, sur cet appareil." : "Vos aventures s'enregistrent toutes seules et se retrouvent sur le téléphone comme sur le PC (en haut : « Enregistré »)."}</p><p>Dans le catalogue : <b>Exporter toute la bibliothèque</b> crée un fichier .json ${SITE ? "dans votre dossier Téléchargements" : "à ranger dans le dossier « Bibliotheque d'aventures »"} ; <b>Importer</b> recharge une sauvegarde, une aventure exportée, ou un texte au format de la Table (.txt).</p></section>
+    <section><h3>9. Enregistrer et sauvegarder</h3><p>${SITE ? "Vos aventures s'enregistrent dans ce navigateur, sur cet appareil." : "Vos aventures s'enregistrent toutes seules et se retrouvent sur le téléphone comme sur le PC (en haut : « Enregistré »)."}</p><p>Dans le catalogue : <b>Exporter toute la bibliothèque</b> crée un fichier .json ${SITE ? "dans votre dossier Téléchargements" : "à ranger dans le dossier « Bibliotheque d'aventures »"} ; <b>Importer</b> recharge une sauvegarde, une aventure exportée, une campagne, ou un texte au format de la Table (.txt).</p></section>
+    <section><h3>10. Les campagnes</h3><p>Les chapitres d'une campagne sont regroupés dans un cadre doré « 📜 Campagne », dans l'ordre des chapitres. <b>Exporter la campagne pour la Table</b> envoie tous les chapitres d'un coup ; un chapitre réimporté (ici ou dans la Table) est mis à jour, sans doublon. Pour ranger une aventure dans une campagne : onglet Présentation, cases <b>Campagne</b>, <b>Chapitre n°</b> et <b>Chapitres prévus</b>.${SITE ? " <b>Sur le site (version 2.3)</b> : les campagnes publiées sur le site (par exemple « Un non-éveillé ») sont elles aussi rangées dans un cadre doré, dans « Aventures du site ». Touchez-le pour voir les chapitres dans l'ordre, ouvrez-en un et jouez-le avec l'onglet <b>Tester</b>. Le bouton <b>Exporter la campagne pour la Table</b> y fonctionne aussi." : ""}</p></section>
   </div></div>`;
 }
 
@@ -1464,7 +1497,7 @@ async function telecharger(name, data){
   if (S.dl){ try{ await S.dl.save({filename:name, data}); toast("Fichier enregistré : " + name); }catch(e){ if(!(e&&e.code==="declined")) toast(e&&e.code==="rate_limited"?"Une fenêtre d'enregistrement est déjà ouverte.":"Export impossible ici."); } return; }
   try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([data],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast("Fichier dans vos Téléchargements : " + name); }catch(e){ toast("Export impossible ici."); }
 }
-const paquet = list => JSON.stringify({app:"bibliotheque-aventures", version:1, exportedAt:new Date().toISOString(), aventures:list.map(a=>{ const c=clone(a); delete c.builtin; return c; }), textes:list.filter(aChemin).map(versTexte)}, null, 1);
+const paquet = list => JSON.stringify({app:"bibliotheque-aventures", version:1, exportedAt:new Date().toISOString(), aventures:list.map(a=>{ const c=clone(a); delete c.builtin; if (c.campagne){ if (!enCamp(c)) delete c.campagne; else delete c.campagne.auto; } return c; }), textes:list.filter(aChemin).map(versTexte)}, null, 1);
 function nettoyerAv(o){
   const av = nouvelleAv();
   ["titre","resume","notes","duree"].forEach(k=>{ if(typeof o[k]==="string") av[k]=o[k]; });
@@ -1473,6 +1506,9 @@ function nettoyerAv(o){
   const sc = o.scenario||{}; SC_GEN.forEach(([k])=>{ if(sc[k]!=null) av.scenario[k]=String(sc[k]); });
   Object.entries(SC).forEach(([col,def])=>{ av.scenario[col] = (Array.isArray(sc[col])?sc[col]:[]).map(it=>{ const r={}; def.fields.forEach(([k,,t,x])=>r[k]= it&&it[k]!=null ? String(it[k]) : (t==="select"?x[0]:"")); return r; }); });
   av.carte = nettoyerCarte(o.carte);
+  // Version 2.2 : un chapitre de campagne garde sa campagne (nom, numéro, total) et ses imprévus.
+  const cp = o.campagne; if (cp && typeof cp==="object" && String(cp.nom||cp.id||"").trim() && +cp.chapitre>=1){ const nom=String(cp.nom||cp.id).trim().slice(0,80), ch=Math.round(+cp.chapitre); av.campagne={id:String(cp.id||norm(nom).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")).slice(0,60), nom, chapitre:ch, total:Math.max(Math.round(+cp.total)||0, ch)}; if(cp.auto) av.campagne.auto=true; }
+  if (Array.isArray(o.imprevus) && o.imprevus.length) av.imprevus = clone(o.imprevus.filter(x=>x&&typeof x==="object").slice(0,12));
   if (Array.isArray(o.secs)) av.secs = o.secs.filter(s=>s&&Number.isFinite(+s.n)).map(s=>Object.assign(blankSec(+s.n), {lieu:av.carte&&s.lieu?String(s.lieu):"", txt:String(s.txt||""), suite:SUITES[s.suite]?s.suite:"choix", choix:Array.isArray(s.choix)?s.choix.map(c=>({l:String(c.l||""),to:+c.to||0})):[], test:Object.assign(blankSec(0).test, s.test||{}), combat:Object.assign(blankSec(0).combat, s.combat||{}), gains:String(s.gains||""), fin:FINS[s.fin]?s.fin:"victoire"}));
   return av;
 }
@@ -1485,8 +1521,9 @@ function importer(file){
       else list = lireTexte(txt);
     }catch(e){ toast("Ce fichier n'est ni une sauvegarde de la Bibliothèque, ni un texte d'aventure."); return; }
     if (!list.length){ toast("Aucune aventure trouvée dans ce fichier."); return; }
-    list.forEach(a=>{ a.id=uid(); ajouter(a); });
-    toast(list.length>1 ? `${list.length} aventures importées` : `« ${list[0].titre} » importée`);
+    let maj=0;
+    list.forEach(a=>{ const ex = enCamp(a) && Object.values(S.mine).find(m=>enCamp(m) && m.campagne.id===a.campagne.id && m.campagne.chapitre===a.campagne.chapitre); if (ex){ a.id=ex.id; a.createdAt=ex.createdAt||a.createdAt; if(ex.carte && !a.carte) a.carte=ex.carte; maj++; } else a.id=uid(); ajouter(a); });
+    toast((list.length>1 ? `${list.length} aventures importées` : `« ${list[0].titre} » importée`) + (maj ? ` (dont ${maj} mise${maj>1?"s":""} à jour)` : ""));
     render();
   };
   rd.readAsText(file);
@@ -1640,6 +1677,7 @@ document.addEventListener("click", e => {
     case "undo": { const old=S.undo[av.id]; if(old){ S.mine[av.id]=old; delete S.undo[av.id]; save(old,0); rerenderKeepScroll(); toast("Aide de Claude annulée"); } return; }
     case "copie": return copie(av);
     case "del": if (S.armed!=="del"){ S.armed="del"; return rerenderKeepScroll(); } { const t=av.titre; supprimer(av.id); S.armed=null; go("catalogue"); toast(`« ${t} » supprimée`); } return;
+    case "exportCamp": { const c=campagnesDe(Object.values(S.mine)).find(x=>x.id===d.cid) || campagnesDe(S.site).find(x=>x.id===d.cid); if (!c) return; const a=c.ch[0].campagne.chapitre, z=c.ch[c.ch.length-1].campagne.chapitre; return telecharger(`Campagne - ${nomFichier(c.nom)} - chapitres ${a} a ${z}.json`, paquet(c.ch)); }
     case "exportOne": return telecharger("Aventure - " + nomFichier(av.titre) + ".json", paquet([av]));
     case "exportAll": { const d2=new Date(), p=n=>String(n).padStart(2,"0"); return telecharger(`Bibliotheque d'aventures - ${d2.getFullYear()}-${p(d2.getMonth()+1)}-${p(d2.getDate())}.json`, paquet(Object.values(S.mine))); }
     case "addPara": { const s=nouvelleSec(av); save(av); rerenderKeepScroll(); return flash(s.n); }
@@ -1661,6 +1699,11 @@ document.addEventListener("input", e => {
   if (t.id==="fq"){ S.filtre.q=t.value; const pos=t.selectionStart; render(); const q=$("#fq"); q.focus(); q.setSelectionRange(pos,pos); return; }
   if (d.n){ S.nouv[d.n] = t.type==="checkbox" ? t.checked : t.value; return; }
   if (!av || av.builtin) return;
+  if (d.cp){ const c = av.campagne || {id:"", nom:"", chapitre:1, total:1, auto:true};
+    if (d.cp==="nom"){ c.nom=t.value.trim(); if (c.auto || !c.id) c.id=norm(c.nom).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60); }
+    else c[d.cp]=Math.max(1, parseInt(t.value,10)||1);
+    if (c.total<c.chapitre) c.total=c.chapitre;
+    av.campagne=c; save(av); return; }
   if (d.f){ av[d.f]=t.value; if(d.f==="titre"){ const h=document.querySelector(".fichehead h2"); if(h) h.textContent=t.value||"Sans titre"; } save(av); return; }
   if (d.sc){ av.scenario[d.sc]=t.value; save(av); return; }
   if (d.it){ const [col,i]=d.it.split(":"); av.scenario[col][+i][d.k]=t.value; save(av); return; }
@@ -1689,7 +1732,7 @@ document.addEventListener("change", e => {
     rerenderKeepScroll(); if (t.value==="new") flash(v);
   }
 });
-document.addEventListener("toggle", e => { const t=e.target; if(t.dataset && t.dataset.det){ const av=cur(); const [col,i]=t.dataset.det.split(":"); const it=av&&av.scenario[col][+i]; if(it) it._open=t.open; } }, true);
+document.addEventListener("toggle", e => { const t=e.target; if(t.dataset && t.dataset.camp){ S.campOuv[t.dataset.camp]=t.open; return; } if(t.dataset && t.dataset.det){ const av=cur(); const [col,i]=t.dataset.det.split(":"); const it=av&&av.scenario[col][+i]; if(it) it._open=t.open; } }, true);
 
 /* ================= Démarrage ================= */
 function startLocal(){ S.local=true; S.mine=localLoad(); S.ready=true; render(); chargerSite(); }
