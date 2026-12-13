@@ -1,7 +1,7 @@
 {
  "app": "bibliotheque-aventures",
  "version": 1,
- "exportedAt": "2026-12-13T15:02:21+00:00",
+ "exportedAt": "2026-12-13T15:25:52+00:00",
  "aventures": [
   {
    "id": "av-mxi4gxsgg4tk2",
@@ -24013,6 +24013,3256 @@
      }
     }
    ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-36",
+   "titre": "Un non-éveillé — Chapitre 36 : Le livre qui parle",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Une potion de vision forte permet enfin de lire une ligne du livre : c'est un livre de règles. Dans les archives de la cité, les araignées-scribes. À Cayenne, Rodrigue photographie une liste du Cercle où Thomas est noté « candidat spontané ».",
+   "notes": "Chapitre 36 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang C ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "Le livre qui parle",
+    "accroche": "Jours 623 à 640 : Thomas lit pour la première fois une page du livre, explore les archives de la cité et affronte les araignées-scribes.",
+    "enjeu": "Comprendre les règles du jeu dont Thomas est une pièce.",
+    "antagoniste": "Les araignées-scribes (rang C, pv 40), grandes araignées pâles qui tissent des fils d'encre dans les archives.",
+    "fils": "Alchimie : potion de vision forte (œil de guetteur, champignons-lanternes, eau de la source, une goutte d'encre d'araignée-scribe une fois qu'on en a) : pendant une heure, l'Œil traduit l'écriture du livre. Le livre est un livre de règles. Première règle lue : « Une pièce qui grandit dans une boîte fermée devient un joueur. » (règle trois). Les archives : une salle de la cité aux étagères de pierre trop hautes, pleines de tablettes illisibles. Les araignées-scribes : rang C ; capacités : encre aveuglante, fil de soie dure ; point faible : le feu (fioles de feu). Dehors : Rodrigue, pendant son double jeu, photographie dans la voiture grise une liste de donjons fermés du monde entier, avec des noms ; à la ligne de Cayenne : « De Chastes, Thomas. Candidat spontané. » Thomas : niveau 5 à 7.",
+    "denouements": "Victoire : araignée-scribe vaincue, capacité choisie (encre aveuglante ou fil de soie dure), règle trois lue, niveau 7. Fin mitigée : l'araignée s'enfuit dans les étagères ; niveau 6 ; une seule ligne lue, à moitié.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros ne pensent pas au feu, Braise, en grondant, renverse une pierre de clarté sur une toile d'encre : elle prend feu d'un coup, et l'araignée recule.",
+    "scenes": [
+     {
+      "titre": "La potion forte",
+      "type": "Exploration",
+      "lieu": "Le campement du puits",
+      "objectif": "Préparer une potion de vision forte",
+      "obstacles": "Esprit 14",
+      "aLire": "Un œil de guetteur qui fond dans l'eau de la source.",
+      "indices": "L'Œil peut traduire",
+      "issues": "Le livre devient lisible pendant une heure",
+      "recompense": "Potion de vision forte"
+     },
+     {
+      "titre": "La première règle",
+      "type": "Exploration",
+      "lieu": "Le campement du puits",
+      "objectif": "Lire le livre",
+      "obstacles": "",
+      "aLire": "« Une pièce qui grandit dans une boîte fermée devient un joueur. »",
+      "indices": "Le livre est un livre de règles",
+      "issues": "Thomas comprend que le donjon fermé l'a changé",
+      "recompense": ""
+     },
+     {
+      "titre": "Les archives",
+      "type": "Exploration",
+      "lieu": "Les archives",
+      "objectif": "Trouver d'autres règles",
+      "obstacles": "Agilité 13 pour ne pas toucher les fils",
+      "aLire": "Des milliers de tablettes.",
+      "indices": "L'encre des araignées",
+      "issues": "Les araignées se réveillent",
+      "recompense": ""
+     },
+     {
+      "titre": "Les araignées-scribes",
+      "type": "Combat",
+      "lieu": "Les archives",
+      "objectif": "Vaincre une araignée",
+      "obstacles": "Combat (pv 40 ; 30 avec le feu)",
+      "aLire": "Des fils d'encre qui piquent les yeux.",
+      "indices": "Point faible : le feu",
+      "issues": "Choix : encre aveuglante ou fil de soie dure",
+      "recompense": "Encre de scribe"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "La voiture grise, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« De Chastes, Thomas. Candidat spontané. »",
+      "indices": "Le Cercle a une liste mondiale",
+      "issues": "Rodrigue garde la photo",
+      "recompense": ""
+     },
+     {
+      "titre": "Jour 640",
+      "type": "Repos",
+      "lieu": "Le campement du puits",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Thomas recopie la règle trois sur la paroi.",
+      "indices": "",
+      "issues": "Le chapitre 37 continue l'arc C",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Les araignées-scribes",
+      "role": "Monstres de rang C",
+      "apparence": "Araignées pâles de la taille d'un cheval, aux pattes fines comme des plumes, qui laissent derrière elles des fils d'encre",
+      "veut": "Protéger les archives",
+      "sait": "",
+      "secret": "Point faible : le feu",
+      "reactions": "Attaquent qui touche une tablette",
+      "voix": "Grattement de plume",
+      "combat": "Rang C, pv 40 ; capacités : encre aveuglante, fil de soie dure",
+      "repliques": ""
+     },
+     {
+      "nom": "L'homme en gris",
+      "role": "Membre du Cercle",
+      "apparence": "Costume gris, écusson au revers",
+      "veut": "Des nouvelles du portail",
+      "sait": "La liste des candidats",
+      "secret": "Ce que veut dire « candidat spontané »",
+      "reactions": "Laisse sa sacoche ouverte en allant répondre au téléphone",
+      "voix": "Calme et polie",
+      "combat": "",
+      "repliques": "« Rien de nouveau, monsieur Rodrigue ? Dommage. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "Le campement du puits",
+      "details": "L'alchimie de la potion forte",
+      "aLire": "Le feu de résine, les coques de cocon, le livre ouvert sur une pierre plate.",
+      "dangers": ""
+     },
+     {
+      "nom": "Les archives",
+      "details": "Une salle de tablettes, et les araignées",
+      "aLire": "Des étagères de pierre hautes comme des maisons, des milliers de tablettes, et des fils noirs tendus d'une étagère à l'autre.",
+      "dangers": "Araignées-scribes"
+     },
+     {
+      "nom": "La voiture grise, Cayenne",
+      "details": "Rodrigue photographie une liste",
+      "aLire": "Une voiture aux vitres teintées, une sacoche ouverte sur la banquette.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Potion de vision forte",
+      "description": "Liquide vert sombre, où flotte un reflet d'œil",
+      "effet": "Pendant une heure, l'Œil traduit l'écriture du livre et des tablettes",
+      "ou": "Fabriquée au campement",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Encre de scribe",
+      "description": "Fiole d'encre noire qui ne sèche jamais",
+      "effet": "Ingrédient (potion de vision forte) ; écrire sur la pierre",
+      "ou": "Sur une araignée-scribe",
+      "valeur": "Élevée"
+     },
+     {
+      "nom": "Cristal d'araignée-scribe",
+      "description": "Cristal blanc taché d'encre",
+      "effet": "Énergie de rang C",
+      "ou": "Dans une araignée-scribe",
+      "valeur": "Immense"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "test",
+     "test": {
+      "dd": 14,
+      "ko": 3,
+      "l": "Préparer une potion de vision forte",
+      "ok": 2,
+      "stat": "esprit"
+     },
+     "txt": "Jour 623. Au campement en haut du puits, vous posez sur une pierre plate tout ce que vous avez : le livre, l'œil de guetteur, des champignons-lanternes, l'eau de la source. La potion de vision vous montrait ce que l'Œil ne voit pas. Une potion plus forte pourrait-elle lui apprendre à lire ?"
+    },
+    {
+     "choix": [
+      {
+       "l": "Lire",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Potion de vision forte, xp 20",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'œil de guetteur fond dans l'eau comme du sucre. Le liquide devient vert sombre ; un reflet d'œil y flotte. « Potion de vision (forte). » Vous buvez, et vous ouvrez le livre."
+    },
+    {
+     "choix": [
+      {
+       "l": "Chercher de l'encre dans la cité",
+       "to": 5
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La potion mousse et noircit. Vous la buvez quand même. Les signes du livre bougent, se brouillent, et une douleur vous traverse le front. Il faudrait quelque chose pour fixer l'écriture. De l'encre, peut-être."
+    },
+    {
+     "choix": [
+      {
+       "l": "Chercher d'autres règles dans la cité",
+       "to": 5
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 4,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Pour la première fois en 623 jours, les signes deviennent des mots. L'écran traduit, lentement. En haut de la page, les trois cercles. Puis : « Règle trois. Une pièce qui grandit dans une boîte fermée devient un joueur. » Vous relisez dix fois. Une boîte fermée. Un donjon fermé. Une pièce. Vous. Ce n'est pas un livre d'histoire. C'est un livre de règles."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 5,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 7,
+      "l": "Avancer sans toucher un fil",
+      "ok": 6,
+      "stat": "agilite"
+     },
+     "txt": "Au fond de la cité, une salle immense : des étagères de pierre hautes comme des maisons, chargées de milliers de tablettes. Les archives. D'une étagère à l'autre, des fils noirs sont tendus, fins comme des cheveux, luisants comme de l'encre fraîche."
+    },
+    {
+     "choix": [
+      {
+       "l": "Prendre la tablette et reculer",
+       "to": 8
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 6,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous passez sous les fils, entre les fils, jusqu'à une tablette gravée des trois cercles. Vous tendez la main. Au plafond, quelque chose bouge. Une araignée pâle, grande comme un cheval, aux pattes fines comme des plumes. « Araignée-scribe. Rang C. Capacités : encre aveuglante, fil de soie dure. Point faible : ??? »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Se battre",
+       "to": 9
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Votre épaule frôle un fil. Il vibre d'étagère en étagère comme une corde de guitare. Au plafond, trois formes pâles se déplient. Une goutte d'encre vous tombe dans l'œil et brûle. « Araignée-scribe. Rang C. Capacités : encre aveuglante, fil de soie dure. Point faible : ??? »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Araignée-scribe pv 30",
+      "ko": 11,
+      "ok": 10
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 8,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'araignée descend sur un fil. Les fils qu'elle tisse brillent à la lumière de votre torche, et reculent devant elle. Elles détestent le feu. Vous sortez une fiole de feu."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Araignée-scribe pv 40",
+      "ko": 11,
+      "ok": 10
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Aveuglé d'un œil, vous frappez au jugé. Braise s'empêtre dans les fils. Écho crie, sans effet. Il faut trouver autre chose."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir l'encre aveuglante",
+       "to": 12
+      },
+      {
+       "l": "Choisir le fil de soie dure",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Cristal d'araignée-scribe (rang C), objet Encre de scribe, xp 150",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'araignée se recroqueville dans les flammes et tombe. Sa chair a un goût d'encre et de papier brûlé. Sur sa carapace, une fiole naturelle pleine d'encre noire. La chaleur, puis l'écran : « Araignée-scribe. Capacités : encre aveuglante, fil de soie dure. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 7. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -3, xp 40",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'araignée s'enfuit entre les étagères, emportant la tablette dans ses fils. Vous ressortez des archives, un œil fermé. « Niveau 6. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Lire la tablette",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : encre aveuglante (faible). » Une goutte noire au bout des doigts : jetée au visage d'un monstre, elle l'aveugle un instant."
+    },
+    {
+     "choix": [
+      {
+       "l": "Lire la tablette",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : fil de soie dure (faible). » De votre poignet sort un fil noir, assez solide pour grimper ou ligoter."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'encre de scribe dans la potion, et l'écriture tient enfin. Sur la tablette, une seule ligne, sous les trois cercles : « Règle trois. Une pièce qui grandit dans une boîte fermée devient un joueur. » La même que dans le livre. Les règles sont écrites partout."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 17
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 15,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. L'homme en gris a fait monter Rodrigue dans sa voiture. « Rien de nouveau, monsieur Rodrigue ? Dommage. » Son téléphone sonne ; il sort pour répondre. Sur la banquette, une sacoche ouverte. Rodrigue la feuillette, le cœur battant, et photographie une page : une liste de donjons fermés, dans le monde entier, avec des noms. Kazakhstan : un nom barré. Norvège : Lund, Erik. Et tout en bas, Cayenne : « De Chastes, Thomas. Candidat spontané. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 18
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 16,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Dans la voiture de l'homme en gris, Rodrigue photographie en cachette une liste de donjons fermés. À la ligne de Cayenne : « De Chastes, Thomas. Candidat spontané. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 17,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 640. « Thomas De Chastes. Rang : D. Niveau 7. Dompteur (fort). Ménagerie : 6 sur 8. » Sur la paroi du campement, sous le dessin des géants, vous gravez en grandes lettres : RÈGLE TROIS. UNE PIÈCE QUI GRANDIT DANS UNE BOÎTE FERMÉE DEVIENT UN JOUEUR. Si c'est vrai, quelqu'un, quelque part, a écrit les deux premières. Fin du chapitre 36."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "mitigee",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 18,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 640. « Thomas De Chastes. Rang : D. Niveau 6. » Vous n'avez lu qu'une demi-ligne : « Une pièce qui grandit… » Le reste attend dans les archives. Fin du chapitre 36."
+    }
+   ],
+   "createdAt": 1797175552608,
+   "updatedAt": 1797175552608,
+   "carte": null,
+   "campagne": {
+    "chapitre": 36,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une araignée-scribe descend sur un fil au-dessus du campement.",
+     "ennemis": "Araignée-scribe pv 40",
+     "gains": "",
+     "ok": {
+      "gains": "xp 150",
+      "txt": "Une fiole de feu, et Voile la fait tomber."
+     },
+     "ko": {
+      "gains": "pv -3",
+      "txt": "L'encre vous brûle les yeux jusqu'au soir."
+     }
+    },
+    {
+     "txt": "Une tablette tombe d'une étagère et se brise à vos pieds.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Lire un morceau"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 10",
+      "txt": "Un seul mot, traduit par l'Œil : « Partie »."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Rien que des signes."
+     }
+    },
+    {
+     "txt": "Coincée dans un fil d'encre, une plume de pierre, longue comme un bras.",
+     "gains": "objet Plume de pierre"
+    },
+    {
+     "txt": "Dard veut goûter l'encre.",
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "L'en empêcher"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Un claquement de langue, il recule."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Il éternue de l'encre partout, sur vous aussi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-37",
+   "titre": "Un non-éveillé — Chapitre 37 : La forge des géants",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Dans une forge géante de la cité, Thomas forge sa première arme de rang C, la lance-gemme, et invente une potion de force. Les salamandres de forge gardent le feu. À Cayenne, Ilse Varga vient au camp des Sans Noms et révèle qu'elle-même est sortie d'un donjon fermé.",
+   "notes": "Chapitre 37 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang C ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "La forge des géants",
+    "accroche": "Jours 641 à 658 : Thomas rallume la forge des géants, forge une arme de rang C et affronte les salamandres qui vivent dans son feu.",
+    "enjeu": "Se donner les armes du rang C, et comprendre qui est vraiment Ilse Varga.",
+    "antagoniste": "Les salamandres de forge (rang C, pv 42), lézards de braise longs comme un homme, qui nagent dans le feu et crachent de la lave.",
+    "fils": "La forge des géants : une enclume haute comme une table, un foyer où dort un feu qui ne s'éteint jamais. Forge : lance-gemme de rang C (hampe d'os de vouivre, pointe forgée en éclat bleu autour de la gemme de vouivre ; +2 aux dégâts, éclaire sous l'eau comme dans le noir). Alchimie : potion de force (mousse rouge, poudre de cristal de gargouille, eau chaude de la forge ; +1 en Corps pendant un combat). Les salamandres de forge : rang C ; capacités : peau ardente, crachat de lave ; point faible : le froid (un cristal de glace brisé sur elles les fige). Dehors : Ilse Varga vient seule au camp des Sans Noms, avec du café ; Amanda lui demande qui elle est. « Quelqu'un qui était à la place de Thomas, il y a longtemps. » Elle relève sa manche : trois cercles pâles sur l'avant-bras, comme Yerlan. Thomas : niveau 7 à 9.",
+    "denouements": "Victoire : salamandre vaincue, capacité choisie (peau ardente ou crachat de lave), lance-gemme forgée, niveau 9. Fin mitigée : la salamandre replonge dans le foyer ; niveau 8 ; la lance-gemme est forgée quand même, mais sans la trempe (+1 aux dégâts seulement).",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros n'ont pas l'idée du froid, Remous, rappelé dans le bac de trempe, éclabousse la salamandre : sa peau se fige en croûte noire, fragile.",
+    "scenes": [
+     {
+      "titre": "Le feu qui ne s'éteint pas",
+      "type": "Exploration",
+      "lieu": "La forge des géants",
+      "objectif": "Rallumer la forge",
+      "obstacles": "",
+      "aLire": "Un foyer rouge sous la cendre.",
+      "indices": "Quelque chose nage dans le feu",
+      "issues": "La forge est utilisable",
+      "recompense": ""
+     },
+     {
+      "titre": "Les salamandres",
+      "type": "Combat",
+      "lieu": "La forge des géants",
+      "objectif": "Vaincre une salamandre",
+      "obstacles": "Combat (pv 42 ; 30 avec le froid)",
+      "aLire": "Un lézard de braise sort du foyer.",
+      "indices": "Point faible : le froid",
+      "issues": "Choix : peau ardente ou crachat de lave",
+      "recompense": "Cristal de salamandre"
+     },
+     {
+      "titre": "La lance-gemme",
+      "type": "Exploration",
+      "lieu": "La forge des géants",
+      "objectif": "Forger une arme de rang C",
+      "obstacles": "Corps 13 pour manier le marteau",
+      "aLire": "La gemme de vouivre prise dans l'éclat bleu.",
+      "indices": "",
+      "issues": "Lance-gemme (+2 aux dégâts, éclaire)",
+      "recompense": "Lance-gemme"
+     },
+     {
+      "titre": "La potion de force",
+      "type": "Exploration",
+      "lieu": "Le bac de trempe",
+      "objectif": "Inventer une potion",
+      "obstacles": "Esprit 13",
+      "aLire": "De la poudre d'ardoise dans l'eau chaude.",
+      "indices": "",
+      "issues": "Nouvelle recette",
+      "recompense": "Potion de force"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le camp du portail, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "Trois cercles pâles sur un avant-bras.",
+      "indices": "« Quelqu'un qui était à la place de Thomas. »",
+      "issues": "Ilse Varga est sortie d'un donjon fermé",
+      "recompense": ""
+     },
+     {
+      "titre": "Jour 658",
+      "type": "Repos",
+      "lieu": "La forge des géants",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "La lance-gemme éclaire toute la forge.",
+      "indices": "",
+      "issues": "Le chapitre 38 continue l'arc C",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Les salamandres de forge",
+      "role": "Monstres de rang C",
+      "apparence": "Lézards de braise longs comme un homme, à la peau qui craque et rougeoie",
+      "veut": "Garder le feu de la forge",
+      "sait": "",
+      "secret": "Point faible : le froid",
+      "reactions": "Sortent du foyer quand on y touche",
+      "voix": "Crépitement de bûche",
+      "combat": "Rang C, pv 42 ; capacités : peau ardente, crachat de lave",
+      "repliques": ""
+     },
+     {
+      "nom": "Ilse Varga",
+      "role": "Recruteuse du Cercle, ancienne enfermée",
+      "apparence": "Tailleur clair, cheveux gris courts ; trois cercles pâles sur l'avant-bras",
+      "veut": "Gagner la confiance d'Amanda",
+      "sait": "Ce que vit Thomas, pour l'avoir vécu",
+      "secret": "Ce qu'elle doit au Cercle",
+      "reactions": "Relève sa manche sans qu'on le lui demande",
+      "voix": "Douce, plus basse que d'habitude",
+      "combat": "",
+      "repliques": "« Quelqu'un qui était à la place de Thomas, il y a longtemps. »"
+     },
+     {
+      "nom": "Amanda",
+      "role": "Meilleure amie de Thomas, chasseuse de rang C",
+      "apparence": "Cheveux attachés, bâton de prêtresse",
+      "veut": "Savoir à qui elle a affaire",
+      "sait": "",
+      "secret": "",
+      "reactions": "Ne touche pas au café",
+      "voix": "Calme et ferme",
+      "combat": "Rang C ; soins",
+      "repliques": "« Qui êtes-vous, vraiment ? »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La forge des géants",
+      "details": "Le feu qui ne s'éteint jamais",
+      "aLire": "Une enclume haute comme une table, des marteaux que personne ne pourrait soulever, un foyer rouge au fond duquel quelque chose nage.",
+      "dangers": "Salamandres de forge"
+     },
+     {
+      "nom": "Le bac de trempe",
+      "details": "Une cuve d'eau noire et froide",
+      "aLire": "Une cuve de pierre large comme une piscine, pleine d'une eau glacée.",
+      "dangers": ""
+     },
+     {
+      "nom": "Le camp du portail, Cayenne",
+      "details": "Ilse Varga vient seule",
+      "aLire": "Les tentes, la bâche, la caméra de Mathis ; une femme en tailleur clair qui traverse la clairière avec un plateau de cafés.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Lance-gemme",
+      "description": "Hampe d'os de vouivre, pointe d'éclat bleu autour d'une gemme rouge",
+      "effet": "Arme de rang C : +2 aux dégâts ; éclaire dans le noir et sous l'eau",
+      "ou": "Forgée à la forge des géants",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Potion de force",
+      "description": "Liquide rouge brique, épais",
+      "effet": "+1 en Corps pendant un combat",
+      "ou": "Fabriquée au bac de trempe",
+      "valeur": "Élevée"
+     },
+     {
+      "nom": "Cristal de salamandre",
+      "description": "Cristal rouge vif, brûlant au toucher",
+      "effet": "Énergie de rang C ; feu de forge",
+      "ou": "Dans une salamandre",
+      "valeur": "Immense"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [
+      {
+       "l": "Souffler sur la cendre",
+       "to": 2
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 641. Dans une rue de la cité que vous n'aviez pas encore prise, une porte trois fois trop haute s'ouvre sur une chaleur sèche. Une forge. Une enclume haute comme une table, des marteaux que personne ne pourrait soulever. Au fond, un foyer couvert de cendre, rouge en dessous. Un feu qui ne s'éteint jamais. « Forge. Rang C. Utilisable. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "L'attaquer tout de suite",
+       "to": 3
+      },
+      {
+       "l": "Reculer vers le bac d'eau froide, au fond de la forge",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La cendre s'envole, le feu monte. Et dans le feu, quelque chose bouge. Un lézard de braise, long comme un homme, sort du foyer en crépitant. Sa peau craque et rougeoie. « Salamandre de forge. Rang C. Capacités : peau ardente, crachat de lave. Point faible : ??? »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Salamandre de forge pv 42",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 3,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Votre lance-sabre rougit à son contact. Un crachat de lave vous frôle. Le bouclier de braise absorbe le feu, mais pour combien de temps ?"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 4,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 3,
+      "l": "Briser le cristal de glace sur son dos",
+      "ok": 5,
+      "stat": "agilite"
+     },
+     "txt": "Au fond de la forge, une cuve de pierre large comme une piscine, pleine d'une eau glacée : le bac de trempe. Vous y rappelez Remous. La salamandre vous suit. Remous s'ébroue, l'eau la touche : sa peau se fige en croûte noire, fragile. « Point faible : le froid. » Vous avez aussi un cristal de glace."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Salamandre de forge pv 30",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 5,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le cristal éclate sur son dos. La salamandre se fige, grise, raide. Braise et Cendre la renversent."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir la peau ardente",
+       "to": 8
+      },
+      {
+       "l": "Choisir le crachat de lave",
+       "to": 9
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Cristal de salamandre (rang C), xp 150",
+     "lieu": "",
+     "n": 6,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La croûte noire se fend, et la salamandre s'éteint comme une bûche. Sa chair est chaude et fumée. La chaleur, puis l'écran : « Salamandre de forge. Capacités : peau ardente, crachat de lave. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Forger quand même",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -3, xp 40",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La salamandre replonge dans le foyer et n'en ressort plus. Le feu est à vous, mais pas tranquille. « Niveau 8. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Forger",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : peau ardente (faible). » Votre peau chauffe quand vous le voulez : ce qui vous mord se brûle."
+    },
+    {
+     "choix": [
+      {
+       "l": "Forger",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : crachat de lave (faible). » Une boule de feu liquide, crachée à quelques pas. Elle laisse un goût de pierre brûlée."
+    },
+    {
+     "choix": [
+      {
+       "l": "Profiter du feu pour essayer une potion",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Une hampe d'os de vouivre, la gemme rouge au bout, et tout autour, de l'éclat bleu chauffé au feu des géants. Vous frappez avec le plus petit marteau de la forge, qui pèse autant que vous. Puis la trempe, dans l'eau glacée : la gemme s'allume d'un coup. « Lance-gemme. Rang C. +2 aux dégâts. » Elle éclaire toute la forge. « Niveau 9. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Lance-gemme",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Sans le calme de la forge, vous forgez vite, sans trempe. La lance-gemme est solide, mais la gemme reste terne. « Lance-gemme. Rang C. +1 aux dégâts. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Lance-gemme, objet Potion de force, xp 20",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Avec la chaleur de l'eau du foyer, un peu de mousse rouge, et la poudre d'un cristal de gargouille, vous inventez autre chose : un liquide rouge brique, épais. « Potion de force. +1 en Corps pendant un combat. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne, le camp des Sans Noms. Une femme en tailleur clair traverse la clairière, seule, un plateau de cafés dans les mains. Ilse Varga. Elle en pose un devant Amanda, qui n'y touche pas. « Qui êtes-vous, vraiment ? » Varga regarde le portail un long moment. « Quelqu'un qui était à la place de Thomas, il y a longtemps. » Elle relève sa manche. Sur son avant-bras, trois cercles pâles, comme ceux de Yerlan. Puis elle repart vers les voitures grises, sans se retourner."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Ilse Varga vient seule au camp. À Amanda, elle montre son avant-bras : trois cercles pâles. « J'étais à la place de Thomas, il y a longtemps. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 15,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 658. « Thomas De Chastes. Rang : D. Niveau 9. Dompteur (fort). Ménagerie : 6 sur 8. » La lance-gemme posée contre l'enclume éclaire la forge des géants. Pour la première fois, vous tenez une arme qui n'aurait pas honte devant un chasseur. Fin du chapitre 37."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "mitigee",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 16,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 658. « Thomas De Chastes. Rang : D. Niveau 8. » La salamandre dort dans le foyer. Vous forgez la nuit, quand elle ne bouge pas. Fin du chapitre 37."
+    }
+   ],
+   "createdAt": 1797175552609,
+   "updatedAt": 1797175552609,
+   "carte": null,
+   "campagne": {
+    "chapitre": 37,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une salamandre sort du foyer pendant que vous forgez.",
+     "ennemis": "Salamandre de forge pv 42",
+     "gains": "",
+     "ok": {
+      "gains": "xp 150",
+      "txt": "Un cristal de glace brisé sur son dos, et la lance-gemme finit le travail."
+     },
+     "ko": {
+      "gains": "pv -4",
+      "txt": "Son crachat de lave vous brûle l'épaule."
+     }
+    },
+    {
+     "txt": "Un marteau de géant bascule de son crochet.",
+     "test": {
+      "stat": "agilite",
+      "dd": 13,
+      "l": "L'éviter"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Il s'écrase à un pas de vous, fendant la dalle."
+     },
+     "ko": {
+      "gains": "pv -2",
+      "txt": "Le manche vous frôle et vous renverse."
+     }
+    },
+    {
+     "txt": "Dans la cendre du foyer, un clou de forge long comme un bras, en métal inconnu.",
+     "gains": "objet Clou de géant"
+    },
+    {
+     "txt": "Braise adore la chaleur de la forge et refuse d'en sortir.",
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Le faire sortir"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Un long sifflement grave, et il suit en traînant les pattes."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Il dort dans les braises jusqu'au matin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-38",
+   "titre": "Un non-éveillé — Chapitre 38 : Ardoise",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Des vers de pierre font s'effondrer les rues de la cité. Dans les décombres, une jeune gargouille blessée : Thomas l'apprivoise, et elle devient Ardoise. À Cayenne, le Cercle demande à Rodrigue de poser une pierre près du portail ; Mathis découvre ce que c'est.",
+   "notes": "Chapitre 38 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang C ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "Ardoise",
+    "accroche": "Jours 659 à 676 : les dévore-murs creusent sous la cité ; Thomas sauve une jeune gargouille et affronte les vers dans les rues qui s'effondrent.",
+    "enjeu": "Garder la cité debout, et agrandir la ménagerie.",
+    "antagoniste": "Les dévore-murs (rang C, pv 44), vers de pierre épais comme des troncs, qui mâchent la roche et font s'effondrer les rues.",
+    "fils": "Les dévore-murs : rang C ; capacités : creuser la pierre, mâchoires broyeuses ; point faible : les vibrations (un coup sur le sol les fait remonter en surface, désorientés ; poing sismique ou sens des vibrations donnent l'avantage). Ardoise : jeune gargouille d'ardoise blessée sous un effondrement, apprivoisée (rang C ; statue, piqué ; garde le campement, figée en statue) ; ménagerie : 7 sur 8. Le plateau : la pièce au bâton, au bord de la table, s'est tournée vers la pièce de Thomas. Dehors : l'homme en gris donne à Rodrigue une petite pierre noire à enterrer près du portail, « pour mesurer » ; Mathis la passe sous une lampe : trois cercles gravés, la même pierre que celle du lac (une pierre de regard). Ils la jettent dans le fleuve. Thomas : niveau 9 à 11 (+1 à une caractéristique au niveau 10).",
+    "denouements": "Victoire : dévore-mur vaincu, capacité choisie (creuser ou mâchoires broyeuses), Ardoise dans la ménagerie (7 sur 8), niveau 11. Fin mitigée : le ver s'enfonce sous la cité ; niveau 10 ; Ardoise est quand même apprivoisée.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros ne trouvent pas le point faible, Ardoise, pour la première fois, pique du plafond sur le sol : le choc fait remonter le ver à la surface, étourdi.",
+    "scenes": [
+     {
+      "titre": "Les rues qui tombent",
+      "type": "Exploration",
+      "lieu": "Les rues effondrées",
+      "objectif": "Comprendre pourquoi la cité s'écroule",
+      "obstacles": "Agilité 13 pour échapper à l'effondrement",
+      "aLire": "Une rue coupée en deux.",
+      "indices": "Quelque chose creuse sous les dalles",
+      "issues": "Une jeune gargouille sous les décombres",
+      "recompense": ""
+     },
+     {
+      "titre": "Ardoise",
+      "type": "Rencontre sociale",
+      "lieu": "Les rues effondrées",
+      "objectif": "Sauver et apprivoiser la jeune gargouille",
+      "obstacles": "Esprit 13 pour l'apprivoiser",
+      "aLire": "Une aile fendue sous une colonne.",
+      "indices": "« Apprivoisable. »",
+      "issues": "Ardoise rejoint la ménagerie",
+      "recompense": "Ardoise (ménagerie 7 sur 8)"
+     },
+     {
+      "titre": "Le plateau",
+      "type": "Exploration",
+      "lieu": "Le dôme du plateau",
+      "objectif": "Regarder le plateau",
+      "obstacles": "",
+      "aLire": "La pièce au bâton s'est tournée vers Thomas.",
+      "indices": "Quelqu'un attend dehors",
+      "issues": "",
+      "recompense": ""
+     },
+     {
+      "titre": "Les dévore-murs",
+      "type": "Combat",
+      "lieu": "Les rues effondrées",
+      "objectif": "Vaincre un dévore-mur",
+      "obstacles": "Combat (pv 44 ; 34 si on le fait remonter)",
+      "aLire": "Un ver de pierre jaillit des dalles.",
+      "indices": "Point faible : les vibrations",
+      "issues": "Choix : creuser ou mâchoires broyeuses",
+      "recompense": "Cristal de dévore-mur"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le bord du fleuve, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "Une pierre noire gravée de trois cercles.",
+      "indices": "Une pierre de regard, comme celle du lac",
+      "issues": "Rodrigue et Mathis la jettent dans le fleuve",
+      "recompense": ""
+     },
+     {
+      "titre": "Jour 676",
+      "type": "Repos",
+      "lieu": "Le campement du puits",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Ardoise figée en statue à l'entrée.",
+      "indices": "",
+      "issues": "Le chapitre 39 continue l'arc C",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Ardoise",
+      "role": "Jeune gargouille apprivoisée",
+      "apparence": "Une gargouille grande comme un chien, aile gauche fendue, yeux gris pâle",
+      "veut": "Rester près du feu de Thomas",
+      "sait": "",
+      "secret": "",
+      "reactions": "Se fige en statue à l'entrée du campement pour monter la garde",
+      "voix": "Petit raclement de pierre",
+      "combat": "Rang C ; statue, piqué",
+      "repliques": ""
+     },
+     {
+      "nom": "Les dévore-murs",
+      "role": "Monstres de rang C",
+      "apparence": "Vers de pierre épais comme des troncs, une bouche ronde pleine de dents de silex",
+      "veut": "Manger la cité",
+      "sait": "",
+      "secret": "Point faible : les vibrations",
+      "reactions": "Remontent quand on frappe le sol",
+      "voix": "Grondement sourd sous les dalles",
+      "combat": "Rang C, pv 44 ; capacités : creuser la pierre, mâchoires broyeuses",
+      "repliques": ""
+     },
+     {
+      "nom": "Mathis",
+      "role": "Ami des Sans Noms",
+      "apparence": "Jeune, bavard, une cicatrice au cou",
+      "veut": "Protéger le portail",
+      "sait": "Reconnaître une pierre de regard",
+      "secret": "",
+      "reactions": "Éclaire la pierre sous tous les angles",
+      "voix": "Rapide, plus grave que d'habitude",
+      "combat": "",
+      "repliques": "« C'est la même que celle du lac. Ils veulent regarder de ce côté aussi. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "Les rues effondrées",
+      "details": "La cité s'écroule par en dessous",
+      "aLire": "Une rue coupée en deux par un trou fumant de poussière, des colonnes couchées, un grondement sous les dalles.",
+      "dangers": "Dévore-murs"
+     },
+     {
+      "nom": "Le dôme du plateau",
+      "details": "La pièce au bâton s'est tournée",
+      "aLire": "La table, les pièces, et au bord, la petite silhouette au bâton tournée vers vous.",
+      "dangers": "Ceux qui jouent"
+     },
+     {
+      "nom": "Le bord du fleuve, Cayenne",
+      "details": "La pierre jetée à l'eau",
+      "aLire": "Le fleuve brun, la nuit, une lampe frontale, une pierre noire dans la main de Mathis.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal de dévore-mur",
+      "description": "Cristal brun, rugueux comme du grès",
+      "effet": "Énergie de rang C",
+      "ou": "Dans un dévore-mur",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Dents de silex",
+      "description": "Dents de ver, tranchantes comme du verre",
+      "effet": "Pointes de flèches, outils de taille",
+      "ou": "Sur un dévore-mur",
+      "valeur": "Élevée"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 3,
+      "l": "Traverser les dalles qui bougent",
+      "ok": 2,
+      "stat": "agilite"
+     },
+     "txt": "Jour 659. Un grondement vous réveille. Dans la cité, une rue entière vient de s'effondrer : un trou fumant de poussière, des colonnes couchées. Sous les dalles, quelque chose continue de creuser. Puis, dans le silence, un petit raclement de pierre, tout près, sous les décombres."
+    },
+    {
+     "choix": [
+      {
+       "l": "La dégager et l'apprivoiser",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous sautez de dalle en dalle jusqu'aux décombres. Sous une colonne tombée, une jeune gargouille grande comme un chien, l'aile gauche fendue. Elle se fige en statue quand vous la regardez, puis tremble, parce qu'elle a mal. « Gargouille d'ardoise (jeune). Rang C. Blessée. Apprivoisable. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "La dégager et l'apprivoiser",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Une dalle bascule sous vos pieds ; vous tombez jusqu'aux genoux dans la poussière. Quand vous vous relevez, vous la voyez : une jeune gargouille sous une colonne, l'aile fendue. « Gargouille d'ardoise (jeune). Rang C. Blessée. Apprivoisable. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 6,
+      "l": "L'apprivoiser",
+      "ok": 5,
+      "stat": "esprit"
+     },
+     "txt": "Braise et Cendre poussent la colonne avec vous. La jeune gargouille ne bouge pas : elle vous regarde, figée, prête à mordre."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retourner au dôme",
+       "to": 7
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 5,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous posez du baume de mousse sur son aile fendue. Elle cesse de trembler. Un geste de la main, un mot. Elle s'appelle Ardoise. « Ménagerie : 7 sur 8. » La chaleur monte : « Niveau 10. » Votre corps se renforce."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retourner au dôme",
+       "to": 7
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 6,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Elle vous mord la main, avec un bec de pierre. Vous ne la lâchez pas. Au bout d'une heure, elle se laisse soigner. Un geste, un mot : Ardoise. « Ménagerie : 7 sur 8. Niveau 10. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Chasser ce qui ronge la cité",
+       "to": 8
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Au dôme, vous regardez le plateau. Votre pièce est près des rues effondrées, avec une minuscule gargouille de plus. Et au bord de la table, la petite silhouette au bâton a bougé : elle ne regarde plus la porte du donjon. Elle s'est tournée vers vous."
+    },
+    {
+     "choix": [
+      {
+       "l": "Le guetter et frapper quand il sort",
+       "to": 9
+      },
+      {
+       "l": "Frapper le sol pour le faire remonter",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 664. Les dalles tremblent. Un ver de pierre épais comme un tronc jaillit du sol, une bouche ronde pleine de dents de silex. « Dévore-mur. Rang C. Capacités : creuser la pierre, mâchoires broyeuses. Point faible : ??? » Il replonge aussitôt sous les dalles. Impossible de le frapper s'il reste dessous."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Dévore-mur pv 44",
+      "ko": 12,
+      "ok": 11
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 9,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous attendez. Il sort derrière vous, vous happe la jambe et replonge. Le combat se fait à l'aveugle."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Dévore-mur pv 34",
+      "ko": 12,
+      "ok": 11
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 10,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous frappez la dalle de toutes vos forces, avec le poing sismique si vous l'avez, sinon avec la masse d'os. Le ver remonte d'un coup, sonné, aveuglé par la vibration. « Point faible : les vibrations. » Ardoise pique sur lui depuis une colonne."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir creuser",
+       "to": 13
+      },
+      {
+       "l": "Choisir les mâchoires broyeuses",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Cristal de dévore-mur (rang C), objet Dents de silex, xp 150",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La lance-gemme entre dans la bouche ronde. Le ver se tord et s'effondre dans son propre tunnel. Sa chair a un goût de terre et de pierre mouillée. La chaleur, puis l'écran : « Dévore-mur. Capacités : creuser la pierre, mâchoires broyeuses. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 11. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -3, xp 40",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le ver s'enfonce sous la cité, et les rues continuent de trembler la nuit. « Niveau 10. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : creuser (faible). » Vos mains entrent dans la roche tendre comme dans du sable mouillé."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : mâchoires broyeuses (faible). » Vos dents cassent un os de rampeur comme du biscuit. Mieux vaut ne pas mordre un ami."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 17
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 15,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. L'homme en gris tend à Rodrigue une petite pierre noire, lisse, tiède. « Enterrez-la près du portail. Pour mesurer. » Le soir, au camp, Mathis la passe sous sa lampe frontale. Trois cercles, gravés, minuscules. « C'est la même que celle du lac. Celle dont parlait Yerlan. Ils veulent regarder de ce côté aussi. » Rodrigue la prend, marche jusqu'au fleuve, et la jette le plus loin possible dans l'eau brune."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 18
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 16,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Le Cercle demande à Rodrigue d'enterrer une pierre près du portail. Mathis y trouve trois cercles gravés : une pierre de regard. Elle finit au fond du fleuve."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 17,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 676. « Thomas De Chastes. Rang : D. Niveau 11. Dompteur (fort). Ménagerie : 7 sur 8. » À l'entrée du campement, Ardoise se fige en statue pour monter la garde. Les rues ne tremblent plus. Fin du chapitre 38."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "mitigee",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 18,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 676. « Thomas De Chastes. Rang : D. Niveau 10. Ménagerie : 7 sur 8. » Ardoise garde le campement. Sous la cité, le ver creuse encore. Fin du chapitre 38."
+    }
+   ],
+   "createdAt": 1797175552610,
+   "updatedAt": 1797175552610,
+   "carte": null,
+   "campagne": {
+    "chapitre": 38,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Les dalles tremblent sous le campement.",
+     "ennemis": "Dévore-mur pv 44",
+     "gains": "",
+     "ok": {
+      "gains": "xp 150",
+      "txt": "Un coup sur le sol, il remonte, et la lance-gemme l'attend."
+     },
+     "ko": {
+      "gains": "pv -4",
+      "txt": "Le sol s'ouvre sous vos pieds ; vous tombez dans son tunnel."
+     }
+    },
+    {
+     "txt": "Ardoise se fige en statue au milieu d'une rue et refuse de bouger.",
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "La réveiller"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Une main sur sa tête, et elle bat des ailes."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Vous attendez une heure qu'elle veuille bien repartir."
+     }
+    },
+    {
+     "txt": "Dans un tunnel de ver, un éclat de cristal brun.",
+     "gains": "objet Éclat de grès"
+    },
+    {
+     "txt": "Écho et Ardoise se disputent le même perchoir.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Les départager"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Un perchoir chacun ; la paix revient."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Un coup d'aile de pierre vous ouvre la joue."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-39",
+   "titre": "Un non-éveillé — Chapitre 39 : La main",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Les sentinelles de bronze se réveillent et gardent le dôme. Caché la nuit sous le dôme, Thomas voit enfin le joueur : une main immense qui pose sur le plateau une reine couronnée près des citernes. À Kourou, Amanda passe au rang B.",
+   "notes": "Chapitre 39 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang C ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "La main",
+    "accroche": "Jours 677 à 694 : Thomas affronte les automates de bronze des géants, puis se cache la nuit sous le dôme pour voir qui déplace les pièces.",
+    "enjeu": "Voir le joueur, et savoir quel monstre il prépare pour l'épreuve de rang.",
+    "antagoniste": "Les sentinelles de bronze (rang C, pv 46), automates des géants, hauts comme deux hommes, qui gardent le dôme la nuit.",
+    "fils": "Les sentinelles de bronze : rang C ; automates des géants ; capacités : bouclier de bronze, marche lourde ; point faible : la clé de remontage dans le dos (la tourner à l'envers les arrête ; Agilité 14, un artisan réussit d'office). Pas de chair : comme pour le gardien de pierre, la chaleur vient du cristal. La main : la nuit, par l'ouverture du dôme, descend une main immense et transparente, comme faite de lumière froide. L'Œil : « Joueur. Rang : ??? » Elle pose sur le plateau une nouvelle pièce, une reine couronnée à corps de serpent, près des citernes (la Reine des citernes, épreuve de rang du chapitre 40) ; puis elle pousse d'un doigt une toute petite pièce devant la porte scellée (chapitre 8) : la porte s'ouvrira avec l'arc B. Si un héros bouge, la main s'arrête, comme si elle écoutait, puis repart. Dehors : Amanda passe au rang B à Kourou ; la cheffe des Sans Noms : « Tu me dépasses. » Thomas : niveau 11 à 13.",
+    "denouements": "Victoire : sentinelle arrêtée, capacité choisie (bouclier de bronze ou marche lourde), la main vue, niveau 13. Fin mitigée : la sentinelle repousse les héros hors du dôme ; niveau 12 ; ils voient la main de loin, par l'ouverture, sans voir où elle pose la reine.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros ne trouvent pas la clé, Voile se pose sur le dos de la sentinelle et s'accroche à la clé, qui tourne d'un cran sous son poids : l'automate ralentit.",
+    "scenes": [
+     {
+      "titre": "Les statues qui bougent",
+      "type": "Exploration",
+      "lieu": "Les niches de bronze",
+      "objectif": "Comprendre pourquoi des pièces bougent la nuit",
+      "obstacles": "",
+      "aLire": "Une niche vide, au matin.",
+      "indices": "Des traces de pas lourdes sur les dalles",
+      "issues": "Les sentinelles gardent le dôme la nuit",
+      "recompense": ""
+     },
+     {
+      "titre": "Les sentinelles de bronze",
+      "type": "Combat",
+      "lieu": "Le dôme du plateau, la nuit",
+      "objectif": "Arrêter une sentinelle",
+      "obstacles": "Agilité 14 pour tourner la clé ; combat (pv 46 ; 32 clé tournée)",
+      "aLire": "Un cliquetis d'horloge dans le noir.",
+      "indices": "Point faible : la clé de remontage",
+      "issues": "Choix : bouclier de bronze ou marche lourde",
+      "recompense": "Cristal de sentinelle"
+     },
+     {
+      "titre": "La main",
+      "type": "Exploration",
+      "lieu": "Le dôme du plateau, la nuit",
+      "objectif": "Voir le joueur",
+      "obstacles": "Esprit 14 pour rester immobile",
+      "aLire": "Une main de lumière froide descend par l'ouverture du dôme.",
+      "indices": "« Joueur. Rang : ??? »",
+      "issues": "La reine des citernes est posée ; une pièce devant la porte scellée",
+      "recompense": ""
+     },
+     {
+      "titre": "La reine",
+      "type": "Exploration",
+      "lieu": "Le dôme du plateau, la nuit",
+      "objectif": "Lire la nouvelle pièce",
+      "obstacles": "",
+      "aLire": "Une reine couronnée à corps de serpent, près des citernes.",
+      "indices": "« Rang B. »",
+      "issues": "L'épreuve de rang est annoncée",
+      "recompense": ""
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Salle de l'Association, Kourou",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« Rang B. »",
+      "indices": "« Tu me dépasses. »",
+      "issues": "Amanda passe rang B",
+      "recompense": ""
+     },
+     {
+      "titre": "Jour 694",
+      "type": "Repos",
+      "lieu": "Le campement du puits",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Thomas dessine la main sur la paroi.",
+      "indices": "",
+      "issues": "Le chapitre 40 est l'épreuve de rang de l'arc C",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Les sentinelles de bronze",
+      "role": "Automates des géants, rang C",
+      "apparence": "Statues de bronze verdi, hautes comme deux hommes, un bouclier rond au bras, une clé de remontage dans le dos",
+      "veut": "Garder le dôme la nuit",
+      "sait": "",
+      "secret": "Point faible : la clé de remontage",
+      "reactions": "S'éveillent quand la lumière baisse",
+      "voix": "Cliquetis d'horloge",
+      "combat": "Rang C, pv 46 ; capacités : bouclier de bronze, marche lourde",
+      "repliques": ""
+     },
+     {
+      "nom": "La main",
+      "role": "Le joueur",
+      "apparence": "Une main immense et transparente, comme faite de lumière froide, qui descend par l'ouverture du dôme",
+      "veut": "Jouer",
+      "sait": "Tout ce qui se passe sur le plateau",
+      "secret": "À qui elle appartient",
+      "reactions": "S'arrête quand quelqu'un bouge, comme si elle écoutait",
+      "voix": "Aucune",
+      "combat": "Rang : ???",
+      "repliques": ""
+     },
+     {
+      "nom": "La cheffe des Sans Noms",
+      "role": "Cheffe de guilde, rang C",
+      "apparence": "Une quarantaine d'années, visage marqué de brûlures",
+      "veut": "Voir Amanda réussir",
+      "sait": "",
+      "secret": "",
+      "reactions": "Applaudit la première",
+      "voix": "Rauque",
+      "combat": "Rang C",
+      "repliques": "« Tu me dépasses. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "Le dôme du plateau, la nuit",
+      "details": "Les sentinelles s'éveillent ; la main descend",
+      "aLire": "Le dôme dans le noir, une ouverture ronde au sommet, et les pièces de pierre qui brillent un peu.",
+      "dangers": "Sentinelles de bronze, le joueur"
+     },
+     {
+      "nom": "Les niches de bronze",
+      "details": "Où dorment les sentinelles le jour",
+      "aLire": "Le long du mur du dôme, des niches hautes comme deux hommes, et dans chacune, une statue de bronze verdi.",
+      "dangers": "Sentinelles de bronze"
+     },
+     {
+      "nom": "Salle de l'Association, Kourou",
+      "details": "Amanda passe rang B",
+      "aLire": "La sphère de verre, la lumière qui monte, orange.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal de sentinelle",
+      "description": "Cristal vert-de-gris qui tictaque doucement",
+      "effet": "Énergie de rang C",
+      "ou": "Au cœur d'une sentinelle",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Plaque de bronze",
+      "description": "Plaque de bronze verdi, gravée de rouages",
+      "effet": "Future pièce d'armure",
+      "ou": "Sur une sentinelle",
+      "valeur": "Élevée"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [
+      {
+       "l": "Monter la garde sous le dôme, la nuit",
+       "to": 2
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 677. Chaque matin, des pièces ont bougé sur le plateau. Pas la vôtre : des monstres debout, déplacés d'une rue à l'autre. Et ce matin, le long du mur du dôme, une des grandes niches de bronze est vide. Sur les dalles, des traces de pas lourdes, comme celles d'une statue qui marcherait."
+    },
+    {
+     "choix": [
+      {
+       "l": "L'affronter de face",
+       "to": 3
+      },
+      {
+       "l": "Tourner autour pour voir son dos",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La nuit tombe sur la cité. Dans les niches, les statues de bronze verdi, hautes comme deux hommes, se mettent à cliqueter comme des horloges. Une à une, elles sortent. « Sentinelle de bronze. Rang C. Capacités : bouclier de bronze, marche lourde. Point faible : ??? » L'une d'elles marche droit sur vous."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Sentinelle de bronze pv 46",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 3,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Votre lance-gemme rebondit sur le bouclier. Chaque pas de la sentinelle fait trembler les dalles. Elle ne se fatigue pas."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "test",
+     "test": {
+      "dd": 14,
+      "ko": 3,
+      "l": "Grimper dans son dos et tourner la clé",
+      "ok": 5,
+      "stat": "agilite"
+     },
+     "txt": "Dans son dos, une clé de remontage, grande comme votre bras, tourne lentement. « Point faible : la clé de remontage. » Si vous la tourniez à l'envers…"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Sentinelle de bronze pv 32",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 5,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La clé grince, résiste, puis tourne à l'envers. La sentinelle ralentit, chancelle. Braise et Cendre la renversent. Ardoise pique sur sa tête."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir le bouclier de bronze",
+       "to": 8
+      },
+      {
+       "l": "Choisir la marche lourde",
+       "to": 9
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Cristal de sentinelle (rang C), objet Plaque de bronze, xp 150",
+     "lieu": "",
+     "n": 6,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La sentinelle s'effondre dans un fracas de cloche. Il n'y a pas de chair, mais un cristal vert-de-gris qui tictaque, au fond de sa poitrine. Vous posez l'Œil dessus, et la chaleur vient quand même. « Sentinelle de bronze. Capacités : bouclier de bronze, marche lourde. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 13. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Regarder le dôme de loin",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -3, xp 40",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La sentinelle vous repousse hors du dôme et se plante devant l'entrée. Vous passerez la nuit dehors. « Niveau 12. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Attendre sous le dôme",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : bouclier de bronze (faible). » Votre avant-bras se couvre d'une plaque de bronze ronde, le temps de parer un coup."
+    },
+    {
+     "choix": [
+      {
+       "l": "Attendre sous le dôme",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : marche lourde (faible). » Chacun de vos pas peut faire trembler le sol, assez pour déséquilibrer un monstre."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "test",
+     "test": {
+      "dd": 14,
+      "ko": 13,
+      "l": "Rester parfaitement immobile",
+      "ok": 12,
+      "stat": "esprit"
+     },
+     "txt": "Vous rangez la ménagerie et vous vous cachez sous la table, immobile. Très tard, au sommet du dôme, l'ouverture ronde s'éclaire. Une main descend. Immense, transparente, comme faite de lumière froide. « Joueur. Rang : ??? » Vous retenez votre souffle."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "De loin, par l'ouverture du dôme, vous voyez une lueur froide descendre, s'attarder sur la table, puis remonter. Quelqu'un est venu jouer. Vous ne voyez pas ce qu'il a fait."
+    },
+    {
+     "choix": [
+      {
+       "l": "Regarder la nouvelle pièce",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La main se pose au-dessus des citernes. Entre deux doigts, une pièce neuve : une reine couronnée à corps de serpent. Elle la pose. Puis, du bout d'un doigt, elle pousse une toute petite pièce jusque devant la porte scellée, celle aux trois cercles, tout au fond du plateau. Et elle remonte, sans hâte."
+    },
+    {
+     "choix": [
+      {
+       "l": "Regarder la nouvelle pièce",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -1",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Votre genou craque. La main s'arrête net, au-dessus de vous, comme si elle écoutait. Une longue seconde. Puis elle pose une pièce près des citernes, et remonte. Vous tremblez encore à l'aube."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Près des citernes, la reine couronnée à corps de serpent. Vous posez l'Œil sur elle. « Reine des citernes. Rang B. » Rang B. Un rang de plus que tout ce que vous avez combattu. Votre épreuve. Celui qui joue vient de la poser sur votre chemin."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 17
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 15,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Kourou, salle de l'Association. Amanda pose la main sur la sphère. La lumière monte, plus haut que la dernière fois, orange. « Rang B. » Les Sans Noms explosent. La cheffe la serre contre elle, puis la tient à bout de bras. « Tu me dépasses. » Amanda sourit. Ce soir-là, au camp du portail, elle s'assoit seule devant la porte éteinte. « Rang B, Thomas. Dépêche-toi de me rattraper. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 18
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 16,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Kourou. Amanda passe au rang B. La cheffe des Sans Noms : « Tu me dépasses. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 17,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 694. « Thomas De Chastes. Rang : D. Niveau 13. Dompteur (fort). Ménagerie : 7 sur 8. » Sur la paroi du campement, vous dessinez la main. Puis la reine. Puis la toute petite pièce devant la porte scellée, que vous n'avez pas oubliée. Deux niveaux encore, et ce sera l'épreuve. Fin du chapitre 39."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "mitigee",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 18,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 694. « Thomas De Chastes. Rang : D. Niveau 12. » Quelqu'un est venu jouer cette nuit. Il faudra retourner au dôme voir ce qui a changé. Fin du chapitre 39."
+    }
+   ],
+   "createdAt": 1797175552611,
+   "updatedAt": 1797175552611,
+   "carte": null,
+   "campagne": {
+    "chapitre": 39,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une sentinelle sort de sa niche en plein jour, détraquée.",
+     "ennemis": "Sentinelle de bronze pv 46",
+     "gains": "",
+     "ok": {
+      "gains": "xp 150",
+      "txt": "Voile tourne la clé, la lance-gemme fait le reste."
+     },
+     "ko": {
+      "gains": "pv -4",
+      "txt": "Son bouclier vous projette contre une colonne."
+     }
+    },
+    {
+     "txt": "La nuit, vous entendez un rire très loin, au-dessus du dôme.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Garder son sang-froid"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Vous notez l'heure. Il rit toujours au même moment."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Vous ne dormez plus de la nuit."
+     }
+    },
+    {
+     "txt": "Dans une niche vide, une petite clé de bronze, tombée d'un automate.",
+     "gains": "objet Clé de bronze"
+    },
+    {
+     "txt": "Cendre grogne vers l'ouverture du dôme, poils hérissés.",
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "Le calmer"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Une main sur sa cicatrice ; il se couche, sans quitter le ciel des yeux."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Il hurle, et vous devez le ranger dans la ménagerie."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-40",
+   "titre": "Un non-éveillé — Chapitre 40 : La Reine des citernes",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Thomas prépare l'épreuve : antidotes, potions de force, la lance-gemme qui éclaire sous l'eau. Dans la plus grande citerne, la Reine des vouivres, rang B. Épreuve réussie : « Rang : C ». Sur le plateau, la porte scellée s'entrouvre. À Cayenne, Rodrigue aperçoit un dossier « De Chastes » bien plus épais que celui de Thomas. Fin de l'arc C.",
+   "notes": "Chapitre 40 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang C ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "La Reine des citernes",
+    "accroche": "Jours 695 à 712 : Thomas prépare l'épreuve de rang, atteint le niveau 15 et affronte dans la grande citerne la Reine des vouivres, posée par le joueur.",
+    "enjeu": "Réussir l'épreuve de rang contre un monstre choisi par le joueur lui-même.",
+    "antagoniste": "La Reine des citernes (rang B, pv 56 ; 44 si les héros sont préparés), vouivre géante couronnée de trois gemmes, maîtresse de l'eau noire.",
+    "fils": "La Reine des citernes : rang B ; capacités : chant des profondeurs (appelle les vouivres), écailles de nacre (renvoient les coups) ; point faible : la couronne de trois gemmes (briser les trois la fait couler) ; son venin paralyse : l'antidote du chapitre 35 annule la paralysie. Préparation : antidotes, potions de force, la lance-gemme qui éclaire sous l'eau ; Remous plonge, Ardoise pique, Voile repère d'en haut. Épreuve réussie : « Épreuves réussies : 5 » ; « Thomas De Chastes. Rang : C. » ; Thomas repart au niveau 1 et compte désormais comme rang C. Sur le plateau, la miniature de la porte scellée est entrouverte (début de l'arc B, la porte et la piste des parents). Dehors : dans la voiture grise, Rodrigue aperçoit un second dossier marqué « De Chastes », bien plus épais que celui de Thomas, scellé ; l'homme en gris le reprend avant qu'il puisse l'ouvrir. Thomas : niveau 13 à 15, puis 1.",
+    "denouements": "Victoire : la Reine coule, capacité choisie (chant des profondeurs ou écailles de nacre), épreuve réussie, « Rang : C », niveau 1 ; la porte scellée s'entrouvre sur le plateau ; fin de l'arc C. Défaite : la Reine plonge au fond de la citerne, une gemme brisée ; Thomas reste au niveau 15 ; le chapitre 41 commence par la revanche.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros ne visent pas la couronne, Remous attrape la Reine par la queue et la tire sous l'eau : la lance-gemme éclaire ses trois gemmes, cibles évidentes. Si un héros est paralysé sans antidote, Dard le pique : son venin réveille au lieu d'endormir (une seule fois).",
+    "scenes": [
+     {
+      "titre": "La préparation",
+      "type": "Exploration",
+      "lieu": "La grande citerne",
+      "objectif": "Se préparer à l'épreuve",
+      "obstacles": "Esprit 13 pour tout préparer",
+      "aLire": "Antidotes, potions de force, la lance-gemme.",
+      "indices": "Le venin paralyse ; l'antidote l'annule",
+      "issues": "Héros préparés ou non",
+      "recompense": ""
+     },
+     {
+      "titre": "Niveau 15",
+      "type": "Exploration",
+      "lieu": "La grande citerne",
+      "objectif": "Atteindre le niveau 15",
+      "obstacles": "",
+      "aLire": "« Niveau 15. Épreuve de rang disponible. »",
+      "indices": "",
+      "issues": "La Reine sort de l'eau",
+      "recompense": ""
+     },
+     {
+      "titre": "La Reine des citernes",
+      "type": "Combat",
+      "lieu": "La grande citerne",
+      "objectif": "Vaincre la Reine (épreuve de rang)",
+      "obstacles": "Combat (pv 56 ; 44 préparés)",
+      "aLire": "Trois lueurs rouges montent de l'eau noire.",
+      "indices": "Point faible : la couronne de trois gemmes",
+      "issues": "Choix : chant des profondeurs ou écailles de nacre",
+      "recompense": "Cristal de la Reine"
+     },
+     {
+      "titre": "Rang C",
+      "type": "Repos",
+      "lieu": "La grande citerne",
+      "objectif": "",
+      "obstacles": "",
+      "aLire": "« Thomas De Chastes. Rang : C. »",
+      "indices": "Épreuves réussies : 5",
+      "issues": "Retour au niveau 1",
+      "recompense": "Un nouveau rang"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "La voiture grise, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "Un dossier « De Chastes », bien plus épais.",
+      "indices": "« Pas encore. »",
+      "issues": "Première piste vers les parents de Thomas",
+      "recompense": ""
+     },
+     {
+      "titre": "Jour 712",
+      "type": "Repos",
+      "lieu": "Le dôme du plateau",
+      "objectif": "Fin de chapitre et de l'arc C",
+      "obstacles": "",
+      "aLire": "La porte scellée, entrouverte sur le plateau.",
+      "indices": "",
+      "issues": "Le chapitre 41 ouvre l'arc B",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "La Reine des citernes",
+      "role": "Monstre de rang B, épreuve de rang",
+      "apparence": "Une vouivre géante, longue comme dix hommes, aux écailles de nacre, couronnée de trois gemmes rouges",
+      "veut": "Défendre l'eau noire",
+      "sait": "",
+      "secret": "Point faible : la couronne de trois gemmes",
+      "reactions": "Chante pour appeler ses vouivres dès qu'elle est blessée",
+      "voix": "Un chant grave sous l'eau, qui fait vibrer les colonnes",
+      "combat": "Rang B, pv 56 (44 si les héros sont préparés) ; capacités : chant des profondeurs, écailles de nacre ; venin paralysant",
+      "repliques": ""
+     },
+     {
+      "nom": "Rodrigue",
+      "role": "Ancien chef d'équipe de Thomas",
+      "apparence": "La cinquantaine, mains de récolteur",
+      "veut": "Savoir ce que le Cercle cache",
+      "sait": "Qu'il existe un dossier De Chastes plus épais que celui de Thomas",
+      "secret": "Il n'a pas dit à Amanda ce qu'il soupçonne",
+      "reactions": "Repose la sacoche trop tard",
+      "voix": "Grave",
+      "combat": "",
+      "repliques": "« Pourquoi deux dossiers ? »"
+     },
+     {
+      "nom": "L'homme en gris",
+      "role": "Membre du Cercle",
+      "apparence": "Costume gris, écusson au revers",
+      "veut": "Garder ses secrets",
+      "sait": "Ce que contient le dossier épais",
+      "secret": "Le dossier De Chastes",
+      "reactions": "Reprend le dossier sans un mot, avec un sourire poli",
+      "voix": "Calme et polie",
+      "combat": "",
+      "repliques": "« Celui-là ne vous concerne pas, monsieur Rodrigue. Pas encore. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La grande citerne",
+      "details": "Le domaine de la Reine",
+      "aLire": "Une citerne immense, un escalier qui descend dans l'eau noire, des colonnes à moitié noyées, et au fond, trois lueurs rouges.",
+      "dangers": "La Reine des citernes, vouivres"
+     },
+     {
+      "nom": "Le dôme du plateau",
+      "details": "La porte scellée s'entrouvre",
+      "aLire": "Au fond du plateau, la miniature de la porte aux trois cercles, entrouverte.",
+      "dangers": "Ceux qui jouent"
+     },
+     {
+      "nom": "La voiture grise, Cayenne",
+      "details": "Le dossier De Chastes",
+      "aLire": "Une sacoche, deux dossiers, l'un bien plus épais que l'autre.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal de la Reine",
+      "description": "Cristal rouge sombre, grand comme un poing, qui chante quand on le tient près de l'eau",
+      "effet": "Énergie de rang B",
+      "ou": "Dans la Reine des citernes",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Écaille de nacre",
+      "description": "Une écaille large comme un bouclier, irisée",
+      "effet": "Future pièce d'armure de rang B",
+      "ou": "Sur la Reine des citernes",
+      "valeur": "Immense"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 3,
+      "l": "Tout préparer avant de chasser",
+      "ok": 2,
+      "stat": "esprit"
+     },
+     "txt": "Jour 695. « Niveau 13. » Sur le plateau, la reine couronnée vous attend près des citernes. Vous savez où elle est. Vous savez son rang. Pour une fois, vous pouvez vous préparer comme un chasseur. Antidotes, potions de force, la lance-gemme qui éclaire sous l'eau."
+    },
+    {
+     "choix": [
+      {
+       "l": "Le jour de l'épreuve",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Antidote, objet Potion de force, xp 150",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Trois antidotes, deux potions de force, des fioles de feu, de la mousse dans les oreilles contre le chant. Vous chassez ensuite, prudemment, au bord des petites citernes. « Niveau 14. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Le jour de l'épreuve",
+       "to": 5
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Antidote, xp 150",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous chassez d'abord, et les jours filent. « Niveau 14. » Le soir où vous vous mettez enfin aux potions, il vous reste à peine de quoi en faire une."
+    },
+    {
+     "choix": [
+      {
+       "l": "Combattre",
+       "to": 6
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 706. Une vouivre tombe sous la lance-gemme. La chaleur monte : « Niveau 15. Épreuve de rang disponible. » Au fond de la grande citerne, trois lueurs rouges s'allument et montent. La Reine sort de l'eau noire : une vouivre longue comme dix hommes, aux écailles de nacre, couronnée de trois gemmes rouges. « Reine des citernes. Rang B. Capacités : chant des profondeurs, écailles de nacre. Point faible : la couronne. » Vous avez tout préparé."
+    },
+    {
+     "choix": [
+      {
+       "l": "Combattre",
+       "to": 7
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 5,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 706. « Niveau 15. Épreuve de rang disponible. » La Reine sort de la grande citerne avant que vous soyez prêt : une vouivre longue comme dix hommes, couronnée de trois gemmes rouges. Elle chante, et l'eau se met à bouillonner de vouivres. « Reine des citernes. Rang B. Point faible : la couronne. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Reine des citernes pv 44",
+      "ko": 9,
+      "ok": 8
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 6,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Deux notes descendantes : Remous plonge et la tire par la queue. La lance-gemme éclaire sous l'eau. Voile pique sur la couronne, Ardoise tombe d'une colonne. Le venin vous frôle ; l'antidote est déjà dans votre main. Visez les trois gemmes !"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Reine des citernes pv 56",
+      "ko": 9,
+      "ok": 8
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 7,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Les vouivres jaillissent de partout. Le chant vous fait vibrer les dents. Un croc vous effleure, votre bras se fige ; vous buvez votre seul antidote. Visez la couronne !"
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir le chant des profondeurs",
+       "to": 10
+      },
+      {
+       "l": "Choisir les écailles de nacre",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "objet Cristal de la Reine (rang B), objet Écaille de nacre, xp 300",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La troisième gemme éclate sous la lance-gemme. Le chant s'arrête d'un coup. La Reine se tord, puis coule lentement, et Remous la remonte jusqu'à l'escalier. Sa chair est froide comme l'eau des profondeurs. La chaleur monte, énorme. « Reine des citernes. Capacités : chant des profondeurs, écailles de nacre. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -5",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La Reine vous projette contre une colonne et plonge, une gemme brisée, tout au fond de la citerne. Remous vous traîne hors de l'eau. « Épreuve de rang : échouée. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "L'épreuve",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : chant des profondeurs (faible). » Un son grave sort de votre gorge ; sous l'eau, les monstres l'entendent et hésitent."
+    },
+    {
+     "choix": [
+      {
+       "l": "L'épreuve",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : écailles de nacre (faible). » Votre peau se couvre d'une nacre irisée, le temps de renvoyer un coup à celui qui frappe."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'écran tremble. « Épreuve de rang réussie. Épreuves réussies : 5. » La lettre change sous vos yeux : « Thomas De Chastes. Rang : C. Niveau 1. » Rang C. Le rang des chasseurs qui vous faisaient rêver, avant. Le rang d'Erik."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. L'homme en gris a encore laissé sa sacoche sur la banquette. Cette fois, Rodrigue voit deux dossiers. Le premier, mince : « De Chastes, Thomas. » Le second, scellé, épais comme un annuaire : « De Chastes. » Rien d'autre. Rodrigue tend la main. La portière s'ouvre. L'homme en gris reprend le dossier épais, sans un mot, avec un sourire poli. « Celui-là ne vous concerne pas, monsieur Rodrigue. Pas encore. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Dans la voiture grise, Rodrigue aperçoit un dossier scellé marqué « De Chastes », bien plus épais que celui de Thomas. L'homme en gris le reprend aussitôt."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 15,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 712. « Thomas De Chastes. Rang : C. Niveau 1. Dompteur (fort). Ménagerie : 7 sur 8. » Vous remontez au dôme pour regarder le plateau. La pièce de la reine est couchée. Et tout au fond, devant la toute petite pièce, la miniature de la porte scellée, celle aux trois cercles, est entrouverte. La vraie, quelque part sous vos pieds, l'est peut-être aussi. Fin du chapitre 40 et de l'arc C."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "defaite",
+     "gains": "",
+     "lieu": "",
+     "n": 16,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 712. « Thomas De Chastes. Rang : D. Niveau 15. » La Reine chante encore au fond de la grande citerne. L'épreuve est à refaire. Le prochain chapitre commencera par la revanche. Fin du chapitre 40."
+    }
+   ],
+   "createdAt": 1797175552612,
+   "updatedAt": 1797175552612,
+   "carte": null,
+   "campagne": {
+    "chapitre": 40,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une vouivre, appelée par le chant de la Reine, surgit d'une citerne voisine.",
+     "ennemis": "Vouivre des citernes pv 40",
+     "gains": "",
+     "ok": {
+      "gains": "xp 150",
+      "txt": "La lance-gemme frappe la gemme du front ; elle coule."
+     },
+     "ko": {
+      "gains": "pv -3",
+      "txt": "Son venin vous fige un bras ; un antidote vous sauve."
+     }
+    },
+    {
+     "txt": "Le chant de la Reine résonne la nuit dans toute la cité.",
+     "test": {
+      "stat": "esprit",
+      "dd": 14,
+      "l": "Ne pas aller vers l'eau"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Vous vous bouchez les oreilles de mousse ; vous restez."
+     },
+     "ko": {
+      "gains": "pv -2",
+      "txt": "Vous vous réveillez dans l'escalier, les pieds dans l'eau noire."
+     }
+    },
+    {
+     "txt": "Sur une marche de la grande citerne, une écaille de vouivre irisée.",
+     "gains": "objet Écaille irisée"
+    },
+    {
+     "txt": "Remous tourne en rond, nerveux, depuis que la Reine chante.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Le rassurer"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Deux notes descendantes, douces : il se colle à votre jambe."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Il refuse de sortir de la ménagerie jusqu'au soir."
+     }
+    }
+   ]
   }
  ],
  "textes": [
@@ -24050,6 +27300,11 @@
   "### chasseurs | Un non-éveillé — Chapitre 32 : La pierre qui compte | 1 h | La pierre du lac compte les niveaux de Thomas : « Mesure : 12 / 15 ». Une potion de vision montre les fils qui la relient à la fente, et à lui. Des guetteurs sortent de la fente pour l'observer. À Cayenne, Rodrigue accepte l'enveloppe du Cercle, pour mieux le surveiller.\n§1\nJour 551. La lance-sabre est réparée, la masse d'os pendue à votre ceinture. Chaque soir, vous descendez au lac regarder le quatrième cercle. Le jour 556, après une chasse, la chaleur monte : « Niveau 12. » Le soir même, le cercle a grandi. Vous plongez, posez l'Œil sur la pierre. « Pierre. Regard. Actif. Mesure : 12 / 15. »\n> Réfléchir à ce que ça veut dire => 2\n§2\nDouze. Votre niveau. Quinze, c'est le niveau de l'épreuve de rang. « They come when you're ready. » (Ils viennent quand tu es prêt.) La pierre ne vous regarde pas seulement : elle vous mesure. Et l'Œil ne vous en dira pas plus. Il faudrait voir ce qu'il ne voit pas.\n> Préparer une potion de vision => 3\n> Aller guetter la fente => 6\n§3\nChampignons-lanternes, poudre d'aile de sonneur, eau de la source, une nuit dans une coque de cocon à petit feu. Au matin, le liquide est vert pâle et brille faiblement.\n? esprit 14 | Réussir la potion de vision => 4 / 5\n§4\nVous buvez. La caverne s'emplit de fils de lumière verte, fins comme des cheveux. Ils sortent de la roche, courent vers le lac, vers la fente. Un fil part de la pierre et s'enfonce… dans votre poitrine. Un autre pend, coupé, au-dessus de Cendre. Vous êtes relié à la pierre. Cendre ne l'est plus.\n+ objet Potion de vision, xp 20\n> Suivre les fils jusqu'à la fente => 6\n§5\nLa potion vous brûle les yeux. Pendant une seconde, vous voyez un fil vert qui part du lac et file vers la fente. Puis plus rien que des larmes.\n+ pv -1\n> Aller voir la fente => 6\n§6\nDevant la fente, vous attendez dans l'ombre. Au bout d'une heure, des ailes grises en sortent sans un bruit : trois créatures de la taille d'un chat, des ailes autour d'un seul grand œil vert. Sur chaque paupière, trois cercles. « Guetteur. Rang D. Marqué. Capacités : regard paralysant, vol silencieux. Point faible : ??? » Ils ne vous attaquent pas. Ils vous regardent.\n> Les laisser repartir => 7\n> En attraper un avant qu'il ne repasse la fente => 8\n§7\nLes guetteurs tournent autour de vous, regardent la ménagerie, la lance, vos mains. Puis ils repassent la fente. Quelqu'un, de l'autre côté, sait maintenant tout de vous. La nuit suivante, ils reviennent à six, dans la caverne.\n+ xp 10\n> Se défendre => 9\n§8\nVous remarquez qu'ils évitent les zones sombres et volent toujours vers la lumière. « Point faible : le noir. » Retour à la caverne : vous préparez le piège. Quand ils viennent, il faudra éteindre toutes les pierres de clarté d'un coup.\n? agilite 13 | Éteindre la lumière à temps => 10 / 9\n§9\nLes grands yeux verts s'ouvrent dans la lumière. Leur regard vous fige, un battement de cœur, puis deux. Braise est paralysé à mi-bond.\n+ pv -2\n! Guetteur pv 30 => 11 / 12\n§10\nNoir total. Les guetteurs se cognent aux parois. Cendre les flaire, Voile les entend battre des ailes, Dard les voit à la chaleur. Vous, vous frappez.\n! Guetteur pv 22 => 11 / 12\n§11\nLe grand œil éclate comme du verre. La chair est froide, elle a un goût d'eau de pluie. La chaleur, puis l'écran : « Guetteur. Capacités : regard paralysant, vol silencieux. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 13. »\n+ objet Cristal de guetteur (rang D), objet Œil de guetteur, xp 80\n> Choisir le regard paralysant => 13\n> Choisir le vol silencieux => 14\n§12\nLe dernier guetteur file vers la fente et disparaît dedans. Ce qu'il a vu, d'autres le savent déjà. « Niveau 12. »\n+ pv -3, xp 30\n> Pendant ce temps, dehors… => 16\n§13\n« Capacité récoltée : regard paralysant (faible). » Vous fixez un rampeur dans les yeux : il se fige le temps d'un battement de cœur.\n> Pendant ce temps, dehors… => 15\n§14\n« Capacité récoltée : vol silencieux (faible). » Vos sauts et vos chutes ne font plus aucun bruit, et vous planez quelques mètres sans un souffle.\n> Pendant ce temps, dehors… => 15\n§15\nCayenne, un bar du port. Un homme en costume gris s'assoit en face de Rodrigue. Il ne transpire pas, malgré la chaleur. C'est la voix du téléphone. Il pousse une enveloppe épaisse sur la table. « Pour votre peine. Le jour où le portail tremblera plus fort, ou s'allumera, appelez-nous. Le garçon aura besoin d'amis. » Rodrigue prend l'enveloppe sans la compter. Dehors, il appelle Amanda. « Je l'ai prise. Comme ça, on saura ce qu'ils veulent savoir. » « Tu joues avec le feu. » « J'ai laissé un gamin derrière moi une fois. Pas deux. »\n> Retour dans le donjon => 17\n§16\nCayenne. Un homme en gris donne une enveloppe à Rodrigue pour qu'il appelle dès que le portail change. Rodrigue accepte, puis prévient Amanda : il joue double jeu.\n> Retour dans le donjon => 18\n§17\nJour 568. « Thomas De Chastes. Rang : —. Niveau 13. Dompteur (fort). Ménagerie : 6 sur 8. » Au lac, la pierre : « Mesure : 13 / 15. » Le quatrième cercle est presque fermé. Sur la paroi de la caverne, sous PAS TROP VITE, vous gravez une deuxième ligne : À 15, ILS VIENNENT. Cette fois, c'est vous qui choisirez où. Fin du chapitre 32.\n+ xp 20\n= victoire\n§18\nJour 568. « Thomas De Chastes. Rang : —. Niveau 12. » Au lac : « Mesure : 12 / 15. » Vous gravez sur la paroi : À 15, ILS VIENNENT. Fin du chapitre 32.\n+ xp 10\n= mitigee",
   "### chasseurs | Un non-éveillé — Chapitre 33 : L'Envoyé | 1 h | Au niveau 15, la pierre affiche « Prêt » et la fente s'ouvre : le Cercle envoie l'Envoyé, un monstre de rang C marqué de quatre cercles, qui commande les marqués. Cendre, libéré, lui résiste. Épreuve de rang : pour la première fois, l'écran de Thomas affiche un rang. À Cayenne, le portail s'allume. Fin de l'arc D.\n§1\nJour 569. « Mesure : 13 / 15. » Deux niveaux encore, et ils viendront. Pour la première fois, vous savez à l'avance que le danger arrive, et d'où : la fente. Vous pouvez choisir comment le recevoir.\n> Préparer un piège de lumière autour de la fente => 2\n> Ne rien changer et continuer à chasser => 3\n§2\nToutes vos pierres de clarté, posées en cercle autour de la fente, tournées vers l'ouverture et couvertes de toile. Les fioles de feu calées dans la roche. Il suffira de tirer les toiles.\n? esprit 14 | Réussir le piège de lumière => 4 / 5\n§3\nVous chassez, écorcheurs et sonneurs, avec toute la ménagerie. La chaleur monte : « Niveau 14. » Au lac : « Mesure : 14 / 15. » Rien n'est prêt autour de la fente.\n+ xp 80\n> Le jour où tout change => 7\n§4\nLe piège est prêt. Une cordelette de soie relie toutes les toiles : un geste, et la fente sera en plein jour. Vous chassez ensuite, prudemment. « Niveau 14. »\n+ objet Piège de lumière, xp 90\n> Le jour où tout change => 6\n§5\nEn tirant une toile pour l'essayer, vous faites rouler trois pierres de clarté dans la fente. Elles disparaissent. Le piège est trop faible pour servir. Vous chassez quand même. « Niveau 14. »\n+ pv -1, xp 80\n> Le jour où tout change => 7\n§6\nJour 581. Un sonneur tombe sous votre lance. La chaleur monte, plus fort que d'habitude : « Niveau 15. Épreuve de rang disponible. » Au même instant, tout au fond du lac, la pierre s'illumine. « Mesure : 15 / 15. Prêt. » La fente respire plus vite. Vous courez, vous tirez la cordelette. La lumière explose. Quelque chose de grand sort de la roche, aveuglé : un corps de lévrier noir dressé, deux fois plus haut que vous, sans visage. Quatre cercles brûlés sur la poitrine. « L'Envoyé. Rang C. Marqué (4). Capacités : passe-ombre, lien de marque. Point faible : la marque. »\n> Combattre => 8\n§7\nJour 581. « Niveau 15. Épreuve de rang disponible. » Au fond du lac, la pierre s'illumine : « Mesure : 15 / 15. Prêt. » Vous courez vers la fente. Trop tard : l'ombre derrière vous se plie, et quelque chose en sort. Un corps de lévrier noir dressé, deux fois plus haut que vous, sans visage. Quatre cercles brûlés sur la poitrine. « L'Envoyé. Rang C. Marqué (4). Capacités : passe-ombre, lien de marque. Point faible : la marque. »\n+ pv -3\n> Combattre => 9\n§8\nL'Envoyé lève la main. Les deux loups de suie sortent de la fente, des guetteurs derrière eux. Puis il tourne sa tête sans visage vers Cendre. Cendre fait un pas vers lui… et s'arrête. Il gronde. « Lien rompu. » Il se jette sur les loups avec Braise. Écho crie, Voile plonge sur les guetteurs. Le couteau d'Erik dans une main : visez les quatre cercles.\n! L'Envoyé pv 36 => 10 / 11\n§9\nL'Envoyé passe d'une ombre à l'autre, frappe et disparaît. Les loups vous encerclent. Il tend la main vers Cendre : Cendre tremble, puis se retourne contre lui. « Lien rompu. » Le couteau d'Erik dans une main : visez les quatre cercles.\n! L'Envoyé pv 46 => 10 / 11\n§10\nLe couteau d'Erik entre dans les quatre cercles. L'Envoyé se fige. La marque se fend, puis tout son corps s'effondre en suie. Les deux loups s'arrêtent net : sur leur front, les trois cercles s'éteignent, et ils s'enfuient. Dans la suie, un cristal noir veiné d'or bat comme un cœur. Il n'y a pas de chair : vous avalez une poignée de cendres tièdes. La chaleur monte, énorme. « L'Envoyé. Capacités : passe-ombre, lien de marque. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ objet Cristal de l'Envoyé (rang C), xp 150\n> Choisir le passe-ombre => 12\n> Choisir le lien de marque => 13\n§11\nL'Envoyé vous projette contre la paroi. Cendre vous traîne par le col jusqu'à la caverne. Derrière vous, l'ombre se referme sur l'Envoyé : il n'est pas mort, il attend. « Épreuve de rang : échouée. »\n+ pv -5\n> Pendant ce temps, dehors… => 16\n§12\n« Capacité récoltée : passe-ombre (faible). » Vous entrez dans l'ombre d'une colonne et ressortez de celle d'un rocher, trois mètres plus loin.\n> L'épreuve => 14\n§13\n« Capacité récoltée : lien de marque (faible). » Dans le noir, vous sentez les monstres marqués comme des nœuds. Vous pourrez desserrer une marque sans couteau.\n> L'épreuve => 14\n§14\nL'écran tremble. La ligne que vous lisez depuis si longtemps, « Rang : — », s'efface lettre par lettre. « Épreuve de rang réussie. Épreuves réussies : 4. » Puis une ligne que vous n'aviez jamais vue : « Thomas De Chastes. Rang : D. » Pour la première fois, le donjon vous donne un rang. « Niveau 1. » Derrière vous, la fente se referme avec un bruit de porte. Et loin sous vos pieds, tout le donjon gronde, comme si un étage entier venait de bouger.\n+ xp 20\n> Pendant ce temps, dehors… => 15\n§15\nCayenne, le même jour. Rodrigue est devant le portail éteint quand il s'allume. Quatre secondes de lumière blanche, et sur sa surface, quatre cercles. Puis plus rien. Son téléphone sonne aussitôt. « Vous l'avez vu, monsieur Rodrigue ? » Il raccroche et appelle Amanda. Une heure plus tard, deux voitures grises se garent au bout de la piste. Amanda arrive en moto au même moment. Ilse Varga descend, regarde le portail, puis Amanda. Elle sourit. « Rang D, déjà. Il est en avance. »\n> Retour dans le donjon => 17\n§16\nCayenne. Le portail éteint frémit, plus fort que jamais. Deux voitures grises arrivent au bout de la piste. Rodrigue et Amanda les regardent sans bouger.\n> Retour dans le donjon => 18\n§17\nJour 586. « Thomas De Chastes. Rang : D. Niveau 1. Dompteur (fort). Ménagerie : 6 sur 8. » Vous gravez votre rang sur la paroi, à côté des traits, et vous restez longtemps à le regarder. Au lac, la pierre s'est éteinte. Mais sous vos pieds, le grondement ne cesse pas. Le donjon est en train de changer. Fin du chapitre 33 et de l'arc D.\n+ xp 20\n= victoire\n§18\nJour 586. « Thomas De Chastes. Rang : —. Niveau 15. » L'épreuve est à refaire. L'Envoyé attend dans les ombres, la fente entrouverte. Le prochain chapitre commencera par la revanche. Fin du chapitre 33.\n= defaite",
   "### chasseurs | Un non-éveillé — Chapitre 34 : L'étage d'en dessous | 1 h | Le grondement ouvre un puits sous la forêt de pierre : en dessous, une cité taillée par quelqu'un, aux marches trop grandes pour des humains. Une fresque montre des géants qui jouent avec des portails. Les gargouilles d'ardoise, de rang C, éclosent. Yerlan envoie un message de Tbilissi.\n§1\nJour 587. Le grondement a duré toute la nuit. Au matin, au milieu de la forêt de pierre, le sol s'est ouvert : un puits rond, large comme une maison, d'où monte un vent tiède. Le long de la paroi, des marches taillées. Chacune est haute comme votre genou. Personne n'a taillé ces marches pour des humains.\n> Descendre tout de suite => 2\n> Tresser d'abord une échelle de soie => 3\n§2\nVous descendez marche après marche. À mi-hauteur, une marche s'effrite sous votre pied.\n? agilite 12 | Se rattraper => 4 / 5\n§3\nDeux jours de tressage, de la soie de tisseuse, trente mètres d'échelle. Vous descendez sans hâte, la ménagerie rangée sauf Voile, qui tourne au-dessus de vous.\n+ objet Échelle de soie, xp 10\n> En bas => 4\n§4\nEn bas, une rue. De vraies dalles, des arches, des colonnes, des portes trois fois trop hautes. Des pierres de clarté éteintes sont serties dans les murs, comme des réverbères. « Étage 2. ??? » Le donjon n'est pas une grotte. Quelqu'un l'a construit. Sur les places, des cocons gris battent lentement. « Cocon. Rang C. Éclosion : 3 jours. »\n> Explorer la cité avant l'éclosion => 6\n§5\nVous tombez de trois marches sur le dos. Le souffle coupé, vous restez allongé à regarder le ciel de pierre. Puis vous voyez la rue, en bas.\n+ pv -2\n> Se relever et regarder => 4\n§6\nAu bout de la plus grande rue, un mur entier est peint. Une fresque : des géants assis autour d'une table. Sur la table, de petits portails, et des toutes petites silhouettes, qui se battent. Un des géants rit, la tête renversée. Sous la fresque, gravés : trois cercles, et un quatrième. L'Œil : « ??? » Vous murmurez, sans savoir pourquoi : « Des jouets. »\n+ xp 20\n> Retourner vers les cocons => 7\n§7\nJour 590. Les cocons s'ouvrent tous en même temps. Des créatures ailées, en pierre grise feuilletée, un bec de pierre. Quand vous les regardez, elles se figent en statues. Quand vous tournez la tête, elles ont bougé. « Gargouille d'ardoise. Rang C. Capacités : statue, piqué. Point faible : ??? » Elles sont trop fortes pour vous. Vous êtes niveau 1.\n> Fuir vers une ruelle étroite => 8\n> Se battre ici => 9\n§8\nVous courez en regardant derrière vous, le plus longtemps possible, pour qu'elles restent figées.\n? agilite 14 | Atteindre la ruelle => 10 / 9\n§9\nElles piquent sur vous de partout. Vous ne pouvez pas toutes les regarder à la fois.\n+ pv -3\n! Gargouille d'ardoise pv 44 => 12 / 13\n§10\nDans la ruelle, vous reprenez votre souffle. Une gargouille se pose juste au-dessus d'Écho, qui hurle de peur. Sous vos yeux, l'ardoise de son aile se fend. « Point faible : le son aigu. » Vous avez une idée.\n+ xp 10\n> Préparer une embuscade sonore => 11\n§11\nUne gargouille seule, dans une rue étroite. Écho crie. Si vous avez le cri brisant, vous criez avec elle. Voile plonge, Braise bondit sur l'aile fendue.\n! Gargouille d'ardoise pv 32 => 12 / 13\n§12\nLa gargouille éclate en plaques d'ardoise. En son centre, un cœur de pierre tiède, et un peu de chair qui a un goût d'ardoise mouillée et de pluie. La chaleur, puis l'écran : « Gargouille d'ardoise. Capacités : statue, piqué. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 3. »\n+ objet Cristal de gargouille (rang C), xp 150\n> Choisir la statue => 14\n> Choisir le piqué => 15\n§13\nElles vous repoussent jusqu'au puits. Vous remontez, la ménagerie rangée en catastrophe. La cité est à elles, pour l'instant. « Niveau 2. »\n+ pv -4, xp 40\n> Pendant ce temps, dehors… => 17\n§14\n« Capacité récoltée : statue (faible). » Vous vous figez, la peau grise comme la pierre : un monstre passe à côté de vous sans vous voir.\n> Pendant ce temps, dehors… => 16\n§15\n« Capacité récoltée : piqué (faible). » D'une corniche, vous tombez sur un rampeur : le premier coup frappe deux fois plus fort.\n> Pendant ce temps, dehors… => 16\n§16\nKourou, local des Sans Noms. Une carte postale arrive, avec un timbre de Géorgie : une vue de Tbilissi. Au dos, l'écriture tremblante de Yerlan. « They want him strong. Then they want him. » (Ils le veulent fort. Ensuite, c'est lui qu'ils veulent.) Et dessous : « Don't look for me. » (Ne me cherchez pas.) La cheffe la lit par-dessus l'épaule d'Amanda. « Il est vivant. » « Et il a peur pour Thomas. »\n> Retour dans le donjon => 18\n§17\nKourou. Une carte postale de Tbilissi, de la main de Yerlan : « They want him strong. Then they want him. » (Ils le veulent fort. Ensuite, c'est lui qu'ils veulent.) Il est vivant.\n> Retour dans le donjon => 19\n§18\nJour 604. « Thomas De Chastes. Rang : D. Niveau 3. Ménagerie : 6 sur 8. » Vous installez un campement en haut du puits. Sur la paroi, vous recopiez la fresque : les géants, la table, les portails. Le soir, le livre s'ouvre seul. Sur la page, le même dessin : des géants autour d'une table. Fin du chapitre 34.\n+ xp 20\n= victoire\n§19\nJour 604. « Thomas De Chastes. Rang : D. Niveau 2. » En haut du puits, vous écoutez les gargouilles racler la pierre en bas. Le livre s'ouvre seul sur un dessin de géants autour d'une table. Fin du chapitre 34.\n+ xp 10\n= mitigee",
-  "### chasseurs | Un non-éveillé — Chapitre 35 : Le plateau | 1 h | Sous un dôme de la cité, une maquette du donjon : une petite pièce bouge quand Thomas bouge. Quelqu'un joue. Dans les citernes, les vouivres paralysent Dard ; Thomas fabrique un antidote avec son propre sang. À Cayenne, deux camps se font face autour du portail.\n§1\nJour 605. Au centre de la cité, un dôme immense. Les gargouilles tournent au-dessus, mais n'entrent jamais dessous. Au milieu, une table de pierre longue de dix mètres. Dessus, tout le donjon en miniature : les galeries, la forêt de pierre, le lac avec une vraie goutte d'eau, la caverne de la source, et la cité. « Plateau. ??? »\n> S'approcher => 2\n§2\nSur le plateau, des pièces de pierre. Un rampeur, des criardes, la Mère des toiles, le dévoreur : tous couchés. L'Envoyé, fendu en deux. Et sous le dôme miniature, une petite silhouette debout, entourée de bêtes minuscules. Vous faites un pas à gauche. Elle fait un pas à gauche.\n? esprit 14 | Comprendre ce qu'est le plateau => 3 / 4\n§3\nLes pièces couchées sont les monstres que vous avez tués. Les monstres encore vivants sont debout. Et cette petite silhouette, c'est vous. Vous essayez de la soulever : impossible, comme collée. Au bord de la table, un creux poli, de la forme d'une main énorme. Quelqu'un s'assoit là. Quelqu'un joue.\n+ xp 20\n> Décider quoi faire du plateau => 5\n§4\nVous touchez une pièce : elle est tiède. La tête vous tourne, le dôme tangue. Quand ça passe, vous savez une chose : cette petite silhouette, c'est vous.\n+ pv -1\n> Décider quoi faire du plateau => 5\n§5\nVous restez longtemps devant la table. Que faire ?\n> Laisser le plateau tel quel => 6\n> Renverser les pièces => 7\n§6\nVous ne touchez à rien. Mais vous dessinez le plateau sur un morceau de soie, avec toutes les pièces encore debout. C'est une carte des monstres vivants.\n+ objet Carte du plateau, xp 10\n> Descendre aux citernes => 8\n§7\nD'un revers de bras, vous balayez les pièces. Elles roulent, tombent… et se remettent en place toutes seules, une à une. Sous le dôme, loin, très loin, un rire roule, comme un orage. Puis le silence.\n+ pv -1\n> Descendre aux citernes => 8\n§8\nJour 610. Sous la cité, des citernes : des bassins carrés d'eau noire, des escaliers qui s'y enfoncent. Des reflets rouges bougent sous la surface. Une vouivre jaillit : un serpent long comme trois hommes, des ailes de chauve-souris, une gemme rouge au front. Son croc frôle Dard, qui s'effondre, raide. « Vouivre des citernes. Rang C. Capacités : venin paralysant, plongeon. Point faible : la gemme du front. » Elle replonge.\n> Sauver Dard => 9\n§9\nDard ne bouge plus, mais il respire. Vous avez recueilli le venin sur la roche. Mousse d'azur, venin, et une goutte de votre sang : depuis la chenille, votre corps résiste à tous les poisons. Peut-être que votre sang sait comment.\n? esprit 13 | Préparer l'antidote => 10 / 11\n§10\nLe liquide devient rouge sombre et sent le métal. Une gorgée, et Dard se relève en secouant la queue. « Antidote. Soigne : paralysie, poisons. » Vous en remplissez trois fioles.\n+ objet Antidote, xp 20\n> Chasser la vouivre => 12\n§11\nL'antidote tourne. Vous goûtez pour vérifier : rien, votre corps encaisse. Dard reste raide jusqu'au soir, puis se relève tout seul. Vous referez l'antidote plus tard.\n+ pv -2\n> Chasser la vouivre => 12\n§12\nVous rappelez Remous dans la citerne. Deux notes descendantes : il plonge et tire. La vouivre remonte en crachant, la gemme rouge à la surface. Voile pique d'en haut. Visez la gemme !\n! Vouivre des citernes pv 40 => 13 / 14\n§13\nLa gemme se fend. La vouivre se tord, puis coule. Remous la remonte jusqu'à la rive. Sa chair est froide et poivrée. La chaleur, puis l'écran : « Vouivre des citernes. Capacités : venin paralysant, plongeon. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 5. » Votre corps se renforce encore.\n+ objet Cristal de vouivre (rang C), objet Gemme de vouivre, xp 150\n> Choisir le venin paralysant => 15\n> Choisir le plongeon => 16\n§14\nLa vouivre plonge au fond de la citerne et ne remonte plus. Remous revient, une morsure au flanc. « Niveau 4. »\n+ pv -3, xp 40\n> Pendant ce temps, dehors… => 18\n§15\n« Capacité récoltée : venin paralysant (faible). » Une goutte claire perle à vos ongles quand vous serrez le poing ; frottée sur une lame, elle fige un monstre un instant.\n> Pendant ce temps, dehors… => 17\n§16\n« Capacité récoltée : plongeon (faible). » Vous retenez votre souffle deux fois plus longtemps et nagez presque aussi vite que Remous.\n> Pendant ce temps, dehors… => 17\n§17\nCayenne, la forêt, au bord du fleuve. Les Sans Noms montent un camp à cent mètres du portail : trois tentes, une bâche, un feu. Mathis installe une caméra sur un trépied, braquée sur le portail. « S'il sort, on le verra en premier. Pas eux. » Rodrigue apporte le café. De l'autre côté de la clairière, deux voitures grises sont garées, vitres teintées. Amanda les regarde sans baisser les yeux. « On attendra le temps qu'il faudra. »\n> Retour dans le donjon => 19\n§18\nCayenne. Les Sans Noms installent un camp près du portail, avec une caméra. En face, les voitures grises du Cercle. Deux camps attendent la même porte.\n> Retour dans le donjon => 20\n§19\nJour 622. « Thomas De Chastes. Rang : D. Niveau 5. Dompteur (fort). Ménagerie : 6 sur 8. » Vous remontez au dôme. Votre petite pièce est debout près des citernes. Et sur le bord de la table, juste à côté de la porte du donjon, une pièce nouvelle est apparue dans la nuit : une petite silhouette, un bâton à la main. Elle est en dehors du plateau. Quelqu'un attend dehors. Fin du chapitre 35.\n+ xp 20\n= victoire\n§20\nJour 622. « Thomas De Chastes. Rang : D. Niveau 4. » Au bord du plateau, à côté de la porte du donjon, une pièce nouvelle est apparue : une petite silhouette avec un bâton. Fin du chapitre 35.\n+ xp 10\n= mitigee"
+  "### chasseurs | Un non-éveillé — Chapitre 35 : Le plateau | 1 h | Sous un dôme de la cité, une maquette du donjon : une petite pièce bouge quand Thomas bouge. Quelqu'un joue. Dans les citernes, les vouivres paralysent Dard ; Thomas fabrique un antidote avec son propre sang. À Cayenne, deux camps se font face autour du portail.\n§1\nJour 605. Au centre de la cité, un dôme immense. Les gargouilles tournent au-dessus, mais n'entrent jamais dessous. Au milieu, une table de pierre longue de dix mètres. Dessus, tout le donjon en miniature : les galeries, la forêt de pierre, le lac avec une vraie goutte d'eau, la caverne de la source, et la cité. « Plateau. ??? »\n> S'approcher => 2\n§2\nSur le plateau, des pièces de pierre. Un rampeur, des criardes, la Mère des toiles, le dévoreur : tous couchés. L'Envoyé, fendu en deux. Et sous le dôme miniature, une petite silhouette debout, entourée de bêtes minuscules. Vous faites un pas à gauche. Elle fait un pas à gauche.\n? esprit 14 | Comprendre ce qu'est le plateau => 3 / 4\n§3\nLes pièces couchées sont les monstres que vous avez tués. Les monstres encore vivants sont debout. Et cette petite silhouette, c'est vous. Vous essayez de la soulever : impossible, comme collée. Au bord de la table, un creux poli, de la forme d'une main énorme. Quelqu'un s'assoit là. Quelqu'un joue.\n+ xp 20\n> Décider quoi faire du plateau => 5\n§4\nVous touchez une pièce : elle est tiède. La tête vous tourne, le dôme tangue. Quand ça passe, vous savez une chose : cette petite silhouette, c'est vous.\n+ pv -1\n> Décider quoi faire du plateau => 5\n§5\nVous restez longtemps devant la table. Que faire ?\n> Laisser le plateau tel quel => 6\n> Renverser les pièces => 7\n§6\nVous ne touchez à rien. Mais vous dessinez le plateau sur un morceau de soie, avec toutes les pièces encore debout. C'est une carte des monstres vivants.\n+ objet Carte du plateau, xp 10\n> Descendre aux citernes => 8\n§7\nD'un revers de bras, vous balayez les pièces. Elles roulent, tombent… et se remettent en place toutes seules, une à une. Sous le dôme, loin, très loin, un rire roule, comme un orage. Puis le silence.\n+ pv -1\n> Descendre aux citernes => 8\n§8\nJour 610. Sous la cité, des citernes : des bassins carrés d'eau noire, des escaliers qui s'y enfoncent. Des reflets rouges bougent sous la surface. Une vouivre jaillit : un serpent long comme trois hommes, des ailes de chauve-souris, une gemme rouge au front. Son croc frôle Dard, qui s'effondre, raide. « Vouivre des citernes. Rang C. Capacités : venin paralysant, plongeon. Point faible : la gemme du front. » Elle replonge.\n> Sauver Dard => 9\n§9\nDard ne bouge plus, mais il respire. Vous avez recueilli le venin sur la roche. Mousse d'azur, venin, et une goutte de votre sang : depuis la chenille, votre corps résiste à tous les poisons. Peut-être que votre sang sait comment.\n? esprit 13 | Préparer l'antidote => 10 / 11\n§10\nLe liquide devient rouge sombre et sent le métal. Une gorgée, et Dard se relève en secouant la queue. « Antidote. Soigne : paralysie, poisons. » Vous en remplissez trois fioles.\n+ objet Antidote, xp 20\n> Chasser la vouivre => 12\n§11\nL'antidote tourne. Vous goûtez pour vérifier : rien, votre corps encaisse. Dard reste raide jusqu'au soir, puis se relève tout seul. Vous referez l'antidote plus tard.\n+ pv -2\n> Chasser la vouivre => 12\n§12\nVous rappelez Remous dans la citerne. Deux notes descendantes : il plonge et tire. La vouivre remonte en crachant, la gemme rouge à la surface. Voile pique d'en haut. Visez la gemme !\n! Vouivre des citernes pv 40 => 13 / 14\n§13\nLa gemme se fend. La vouivre se tord, puis coule. Remous la remonte jusqu'à la rive. Sa chair est froide et poivrée. La chaleur, puis l'écran : « Vouivre des citernes. Capacités : venin paralysant, plongeon. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 5. » Votre corps se renforce encore.\n+ objet Cristal de vouivre (rang C), objet Gemme de vouivre, xp 150\n> Choisir le venin paralysant => 15\n> Choisir le plongeon => 16\n§14\nLa vouivre plonge au fond de la citerne et ne remonte plus. Remous revient, une morsure au flanc. « Niveau 4. »\n+ pv -3, xp 40\n> Pendant ce temps, dehors… => 18\n§15\n« Capacité récoltée : venin paralysant (faible). » Une goutte claire perle à vos ongles quand vous serrez le poing ; frottée sur une lame, elle fige un monstre un instant.\n> Pendant ce temps, dehors… => 17\n§16\n« Capacité récoltée : plongeon (faible). » Vous retenez votre souffle deux fois plus longtemps et nagez presque aussi vite que Remous.\n> Pendant ce temps, dehors… => 17\n§17\nCayenne, la forêt, au bord du fleuve. Les Sans Noms montent un camp à cent mètres du portail : trois tentes, une bâche, un feu. Mathis installe une caméra sur un trépied, braquée sur le portail. « S'il sort, on le verra en premier. Pas eux. » Rodrigue apporte le café. De l'autre côté de la clairière, deux voitures grises sont garées, vitres teintées. Amanda les regarde sans baisser les yeux. « On attendra le temps qu'il faudra. »\n> Retour dans le donjon => 19\n§18\nCayenne. Les Sans Noms installent un camp près du portail, avec une caméra. En face, les voitures grises du Cercle. Deux camps attendent la même porte.\n> Retour dans le donjon => 20\n§19\nJour 622. « Thomas De Chastes. Rang : D. Niveau 5. Dompteur (fort). Ménagerie : 6 sur 8. » Vous remontez au dôme. Votre petite pièce est debout près des citernes. Et sur le bord de la table, juste à côté de la porte du donjon, une pièce nouvelle est apparue dans la nuit : une petite silhouette, un bâton à la main. Elle est en dehors du plateau. Quelqu'un attend dehors. Fin du chapitre 35.\n+ xp 20\n= victoire\n§20\nJour 622. « Thomas De Chastes. Rang : D. Niveau 4. » Au bord du plateau, à côté de la porte du donjon, une pièce nouvelle est apparue : une petite silhouette avec un bâton. Fin du chapitre 35.\n+ xp 10\n= mitigee",
+  "### chasseurs | Un non-éveillé — Chapitre 36 : Le livre qui parle | 1 h | Une potion de vision forte permet enfin de lire une ligne du livre : c'est un livre de règles. Dans les archives de la cité, les araignées-scribes. À Cayenne, Rodrigue photographie une liste du Cercle où Thomas est noté « candidat spontané ».\n§1\nJour 623. Au campement en haut du puits, vous posez sur une pierre plate tout ce que vous avez : le livre, l'œil de guetteur, des champignons-lanternes, l'eau de la source. La potion de vision vous montrait ce que l'Œil ne voit pas. Une potion plus forte pourrait-elle lui apprendre à lire ?\n? esprit 14 | Préparer une potion de vision forte => 2 / 3\n§2\nL'œil de guetteur fond dans l'eau comme du sucre. Le liquide devient vert sombre ; un reflet d'œil y flotte. « Potion de vision (forte). » Vous buvez, et vous ouvrez le livre.\n+ objet Potion de vision forte, xp 20\n> Lire => 4\n§3\nLa potion mousse et noircit. Vous la buvez quand même. Les signes du livre bougent, se brouillent, et une douleur vous traverse le front. Il faudrait quelque chose pour fixer l'écriture. De l'encre, peut-être.\n+ pv -2\n> Chercher de l'encre dans la cité => 5\n§4\nPour la première fois en 623 jours, les signes deviennent des mots. L'écran traduit, lentement. En haut de la page, les trois cercles. Puis : « Règle trois. Une pièce qui grandit dans une boîte fermée devient un joueur. » Vous relisez dix fois. Une boîte fermée. Un donjon fermé. Une pièce. Vous. Ce n'est pas un livre d'histoire. C'est un livre de règles.\n+ xp 20\n> Chercher d'autres règles dans la cité => 5\n§5\nAu fond de la cité, une salle immense : des étagères de pierre hautes comme des maisons, chargées de milliers de tablettes. Les archives. D'une étagère à l'autre, des fils noirs sont tendus, fins comme des cheveux, luisants comme de l'encre fraîche.\n? agilite 13 | Avancer sans toucher un fil => 6 / 7\n§6\nVous passez sous les fils, entre les fils, jusqu'à une tablette gravée des trois cercles. Vous tendez la main. Au plafond, quelque chose bouge. Une araignée pâle, grande comme un cheval, aux pattes fines comme des plumes. « Araignée-scribe. Rang C. Capacités : encre aveuglante, fil de soie dure. Point faible : ??? »\n> Prendre la tablette et reculer => 8\n§7\nVotre épaule frôle un fil. Il vibre d'étagère en étagère comme une corde de guitare. Au plafond, trois formes pâles se déplient. Une goutte d'encre vous tombe dans l'œil et brûle. « Araignée-scribe. Rang C. Capacités : encre aveuglante, fil de soie dure. Point faible : ??? »\n+ pv -2\n> Se battre => 9\n§8\nL'araignée descend sur un fil. Les fils qu'elle tisse brillent à la lumière de votre torche, et reculent devant elle. Elles détestent le feu. Vous sortez une fiole de feu.\n+ xp 10\n! Araignée-scribe pv 30 => 10 / 11\n§9\nAveuglé d'un œil, vous frappez au jugé. Braise s'empêtre dans les fils. Écho crie, sans effet. Il faut trouver autre chose.\n! Araignée-scribe pv 40 => 10 / 11\n§10\nL'araignée se recroqueville dans les flammes et tombe. Sa chair a un goût d'encre et de papier brûlé. Sur sa carapace, une fiole naturelle pleine d'encre noire. La chaleur, puis l'écran : « Araignée-scribe. Capacités : encre aveuglante, fil de soie dure. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 7. »\n+ objet Cristal d'araignée-scribe (rang C), objet Encre de scribe, xp 150\n> Choisir l'encre aveuglante => 12\n> Choisir le fil de soie dure => 13\n§11\nL'araignée s'enfuit entre les étagères, emportant la tablette dans ses fils. Vous ressortez des archives, un œil fermé. « Niveau 6. »\n+ pv -3, xp 40\n> Pendant ce temps, dehors… => 16\n§12\n« Capacité récoltée : encre aveuglante (faible). » Une goutte noire au bout des doigts : jetée au visage d'un monstre, elle l'aveugle un instant.\n> Lire la tablette => 14\n§13\n« Capacité récoltée : fil de soie dure (faible). » De votre poignet sort un fil noir, assez solide pour grimper ou ligoter.\n> Lire la tablette => 14\n§14\nL'encre de scribe dans la potion, et l'écriture tient enfin. Sur la tablette, une seule ligne, sous les trois cercles : « Règle trois. Une pièce qui grandit dans une boîte fermée devient un joueur. » La même que dans le livre. Les règles sont écrites partout.\n+ xp 10\n> Pendant ce temps, dehors… => 15\n§15\nCayenne. L'homme en gris a fait monter Rodrigue dans sa voiture. « Rien de nouveau, monsieur Rodrigue ? Dommage. » Son téléphone sonne ; il sort pour répondre. Sur la banquette, une sacoche ouverte. Rodrigue la feuillette, le cœur battant, et photographie une page : une liste de donjons fermés, dans le monde entier, avec des noms. Kazakhstan : un nom barré. Norvège : Lund, Erik. Et tout en bas, Cayenne : « De Chastes, Thomas. Candidat spontané. »\n> Retour dans le donjon => 17\n§16\nCayenne. Dans la voiture de l'homme en gris, Rodrigue photographie en cachette une liste de donjons fermés. À la ligne de Cayenne : « De Chastes, Thomas. Candidat spontané. »\n> Retour dans le donjon => 18\n§17\nJour 640. « Thomas De Chastes. Rang : D. Niveau 7. Dompteur (fort). Ménagerie : 6 sur 8. » Sur la paroi du campement, sous le dessin des géants, vous gravez en grandes lettres : RÈGLE TROIS. UNE PIÈCE QUI GRANDIT DANS UNE BOÎTE FERMÉE DEVIENT UN JOUEUR. Si c'est vrai, quelqu'un, quelque part, a écrit les deux premières. Fin du chapitre 36.\n+ xp 20\n= victoire\n§18\nJour 640. « Thomas De Chastes. Rang : D. Niveau 6. » Vous n'avez lu qu'une demi-ligne : « Une pièce qui grandit… » Le reste attend dans les archives. Fin du chapitre 36.\n+ xp 10\n= mitigee",
+  "### chasseurs | Un non-éveillé — Chapitre 37 : La forge des géants | 1 h | Dans une forge géante de la cité, Thomas forge sa première arme de rang C, la lance-gemme, et invente une potion de force. Les salamandres de forge gardent le feu. À Cayenne, Ilse Varga vient au camp des Sans Noms et révèle qu'elle-même est sortie d'un donjon fermé.\n§1\nJour 641. Dans une rue de la cité que vous n'aviez pas encore prise, une porte trois fois trop haute s'ouvre sur une chaleur sèche. Une forge. Une enclume haute comme une table, des marteaux que personne ne pourrait soulever. Au fond, un foyer couvert de cendre, rouge en dessous. Un feu qui ne s'éteint jamais. « Forge. Rang C. Utilisable. »\n> Souffler sur la cendre => 2\n§2\nLa cendre s'envole, le feu monte. Et dans le feu, quelque chose bouge. Un lézard de braise, long comme un homme, sort du foyer en crépitant. Sa peau craque et rougeoie. « Salamandre de forge. Rang C. Capacités : peau ardente, crachat de lave. Point faible : ??? »\n> L'attaquer tout de suite => 3\n> Reculer vers le bac d'eau froide, au fond de la forge => 4\n§3\nVotre lance-sabre rougit à son contact. Un crachat de lave vous frôle. Le bouclier de braise absorbe le feu, mais pour combien de temps ?\n+ pv -3\n! Salamandre de forge pv 42 => 6 / 7\n§4\nAu fond de la forge, une cuve de pierre large comme une piscine, pleine d'une eau glacée : le bac de trempe. Vous y rappelez Remous. La salamandre vous suit. Remous s'ébroue, l'eau la touche : sa peau se fige en croûte noire, fragile. « Point faible : le froid. » Vous avez aussi un cristal de glace.\n+ xp 10\n? agilite 13 | Briser le cristal de glace sur son dos => 5 / 3\n§5\nLe cristal éclate sur son dos. La salamandre se fige, grise, raide. Braise et Cendre la renversent.\n! Salamandre de forge pv 30 => 6 / 7\n§6\nLa croûte noire se fend, et la salamandre s'éteint comme une bûche. Sa chair est chaude et fumée. La chaleur, puis l'écran : « Salamandre de forge. Capacités : peau ardente, crachat de lave. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ objet Cristal de salamandre (rang C), xp 150\n> Choisir la peau ardente => 8\n> Choisir le crachat de lave => 9\n§7\nLa salamandre replonge dans le foyer et n'en ressort plus. Le feu est à vous, mais pas tranquille. « Niveau 8. »\n+ pv -3, xp 40\n> Forger quand même => 11\n§8\n« Capacité récoltée : peau ardente (faible). » Votre peau chauffe quand vous le voulez : ce qui vous mord se brûle.\n> Forger => 10\n§9\n« Capacité récoltée : crachat de lave (faible). » Une boule de feu liquide, crachée à quelques pas. Elle laisse un goût de pierre brûlée.\n> Forger => 10\n§10\nUne hampe d'os de vouivre, la gemme rouge au bout, et tout autour, de l'éclat bleu chauffé au feu des géants. Vous frappez avec le plus petit marteau de la forge, qui pèse autant que vous. Puis la trempe, dans l'eau glacée : la gemme s'allume d'un coup. « Lance-gemme. Rang C. +2 aux dégâts. » Elle éclaire toute la forge. « Niveau 9. »\n> Profiter du feu pour essayer une potion => 12\n§11\nSans le calme de la forge, vous forgez vite, sans trempe. La lance-gemme est solide, mais la gemme reste terne. « Lance-gemme. Rang C. +1 aux dégâts. »\n+ objet Lance-gemme\n> Pendant ce temps, dehors… => 14\n§12\nAvec la chaleur de l'eau du foyer, un peu de mousse rouge, et la poudre d'un cristal de gargouille, vous inventez autre chose : un liquide rouge brique, épais. « Potion de force. +1 en Corps pendant un combat. »\n+ objet Lance-gemme, objet Potion de force, xp 20\n> Pendant ce temps, dehors… => 13\n§13\nCayenne, le camp des Sans Noms. Une femme en tailleur clair traverse la clairière, seule, un plateau de cafés dans les mains. Ilse Varga. Elle en pose un devant Amanda, qui n'y touche pas. « Qui êtes-vous, vraiment ? » Varga regarde le portail un long moment. « Quelqu'un qui était à la place de Thomas, il y a longtemps. » Elle relève sa manche. Sur son avant-bras, trois cercles pâles, comme ceux de Yerlan. Puis elle repart vers les voitures grises, sans se retourner.\n> Retour dans le donjon => 15\n§14\nCayenne. Ilse Varga vient seule au camp. À Amanda, elle montre son avant-bras : trois cercles pâles. « J'étais à la place de Thomas, il y a longtemps. »\n> Retour dans le donjon => 16\n§15\nJour 658. « Thomas De Chastes. Rang : D. Niveau 9. Dompteur (fort). Ménagerie : 6 sur 8. » La lance-gemme posée contre l'enclume éclaire la forge des géants. Pour la première fois, vous tenez une arme qui n'aurait pas honte devant un chasseur. Fin du chapitre 37.\n+ xp 20\n= victoire\n§16\nJour 658. « Thomas De Chastes. Rang : D. Niveau 8. » La salamandre dort dans le foyer. Vous forgez la nuit, quand elle ne bouge pas. Fin du chapitre 37.\n+ xp 10\n= mitigee",
+  "### chasseurs | Un non-éveillé — Chapitre 38 : Ardoise | 1 h | Des vers de pierre font s'effondrer les rues de la cité. Dans les décombres, une jeune gargouille blessée : Thomas l'apprivoise, et elle devient Ardoise. À Cayenne, le Cercle demande à Rodrigue de poser une pierre près du portail ; Mathis découvre ce que c'est.\n§1\nJour 659. Un grondement vous réveille. Dans la cité, une rue entière vient de s'effondrer : un trou fumant de poussière, des colonnes couchées. Sous les dalles, quelque chose continue de creuser. Puis, dans le silence, un petit raclement de pierre, tout près, sous les décombres.\n? agilite 13 | Traverser les dalles qui bougent => 2 / 3\n§2\nVous sautez de dalle en dalle jusqu'aux décombres. Sous une colonne tombée, une jeune gargouille grande comme un chien, l'aile gauche fendue. Elle se fige en statue quand vous la regardez, puis tremble, parce qu'elle a mal. « Gargouille d'ardoise (jeune). Rang C. Blessée. Apprivoisable. »\n> La dégager et l'apprivoiser => 4\n§3\nUne dalle bascule sous vos pieds ; vous tombez jusqu'aux genoux dans la poussière. Quand vous vous relevez, vous la voyez : une jeune gargouille sous une colonne, l'aile fendue. « Gargouille d'ardoise (jeune). Rang C. Blessée. Apprivoisable. »\n+ pv -2\n> La dégager et l'apprivoiser => 4\n§4\nBraise et Cendre poussent la colonne avec vous. La jeune gargouille ne bouge pas : elle vous regarde, figée, prête à mordre.\n? esprit 13 | L'apprivoiser => 5 / 6\n§5\nVous posez du baume de mousse sur son aile fendue. Elle cesse de trembler. Un geste de la main, un mot. Elle s'appelle Ardoise. « Ménagerie : 7 sur 8. » La chaleur monte : « Niveau 10. » Votre corps se renforce.\n+ xp 20\n> Retourner au dôme => 7\n§6\nElle vous mord la main, avec un bec de pierre. Vous ne la lâchez pas. Au bout d'une heure, elle se laisse soigner. Un geste, un mot : Ardoise. « Ménagerie : 7 sur 8. Niveau 10. »\n+ pv -2\n> Retourner au dôme => 7\n§7\nAu dôme, vous regardez le plateau. Votre pièce est près des rues effondrées, avec une minuscule gargouille de plus. Et au bord de la table, la petite silhouette au bâton a bougé : elle ne regarde plus la porte du donjon. Elle s'est tournée vers vous.\n+ xp 10\n> Chasser ce qui ronge la cité => 8\n§8\nJour 664. Les dalles tremblent. Un ver de pierre épais comme un tronc jaillit du sol, une bouche ronde pleine de dents de silex. « Dévore-mur. Rang C. Capacités : creuser la pierre, mâchoires broyeuses. Point faible : ??? » Il replonge aussitôt sous les dalles. Impossible de le frapper s'il reste dessous.\n> Le guetter et frapper quand il sort => 9\n> Frapper le sol pour le faire remonter => 10\n§9\nVous attendez. Il sort derrière vous, vous happe la jambe et replonge. Le combat se fait à l'aveugle.\n+ pv -3\n! Dévore-mur pv 44 => 11 / 12\n§10\nVous frappez la dalle de toutes vos forces, avec le poing sismique si vous l'avez, sinon avec la masse d'os. Le ver remonte d'un coup, sonné, aveuglé par la vibration. « Point faible : les vibrations. » Ardoise pique sur lui depuis une colonne.\n+ xp 10\n! Dévore-mur pv 34 => 11 / 12\n§11\nLa lance-gemme entre dans la bouche ronde. Le ver se tord et s'effondre dans son propre tunnel. Sa chair a un goût de terre et de pierre mouillée. La chaleur, puis l'écran : « Dévore-mur. Capacités : creuser la pierre, mâchoires broyeuses. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 11. »\n+ objet Cristal de dévore-mur (rang C), objet Dents de silex, xp 150\n> Choisir creuser => 13\n> Choisir les mâchoires broyeuses => 14\n§12\nLe ver s'enfonce sous la cité, et les rues continuent de trembler la nuit. « Niveau 10. »\n+ pv -3, xp 40\n> Pendant ce temps, dehors… => 16\n§13\n« Capacité récoltée : creuser (faible). » Vos mains entrent dans la roche tendre comme dans du sable mouillé.\n> Pendant ce temps, dehors… => 15\n§14\n« Capacité récoltée : mâchoires broyeuses (faible). » Vos dents cassent un os de rampeur comme du biscuit. Mieux vaut ne pas mordre un ami.\n> Pendant ce temps, dehors… => 15\n§15\nCayenne. L'homme en gris tend à Rodrigue une petite pierre noire, lisse, tiède. « Enterrez-la près du portail. Pour mesurer. » Le soir, au camp, Mathis la passe sous sa lampe frontale. Trois cercles, gravés, minuscules. « C'est la même que celle du lac. Celle dont parlait Yerlan. Ils veulent regarder de ce côté aussi. » Rodrigue la prend, marche jusqu'au fleuve, et la jette le plus loin possible dans l'eau brune.\n> Retour dans le donjon => 17\n§16\nCayenne. Le Cercle demande à Rodrigue d'enterrer une pierre près du portail. Mathis y trouve trois cercles gravés : une pierre de regard. Elle finit au fond du fleuve.\n> Retour dans le donjon => 18\n§17\nJour 676. « Thomas De Chastes. Rang : D. Niveau 11. Dompteur (fort). Ménagerie : 7 sur 8. » À l'entrée du campement, Ardoise se fige en statue pour monter la garde. Les rues ne tremblent plus. Fin du chapitre 38.\n+ xp 20\n= victoire\n§18\nJour 676. « Thomas De Chastes. Rang : D. Niveau 10. Ménagerie : 7 sur 8. » Ardoise garde le campement. Sous la cité, le ver creuse encore. Fin du chapitre 38.\n+ xp 10\n= mitigee",
+  "### chasseurs | Un non-éveillé — Chapitre 39 : La main | 1 h | Les sentinelles de bronze se réveillent et gardent le dôme. Caché la nuit sous le dôme, Thomas voit enfin le joueur : une main immense qui pose sur le plateau une reine couronnée près des citernes. À Kourou, Amanda passe au rang B.\n§1\nJour 677. Chaque matin, des pièces ont bougé sur le plateau. Pas la vôtre : des monstres debout, déplacés d'une rue à l'autre. Et ce matin, le long du mur du dôme, une des grandes niches de bronze est vide. Sur les dalles, des traces de pas lourdes, comme celles d'une statue qui marcherait.\n> Monter la garde sous le dôme, la nuit => 2\n§2\nLa nuit tombe sur la cité. Dans les niches, les statues de bronze verdi, hautes comme deux hommes, se mettent à cliqueter comme des horloges. Une à une, elles sortent. « Sentinelle de bronze. Rang C. Capacités : bouclier de bronze, marche lourde. Point faible : ??? » L'une d'elles marche droit sur vous.\n> L'affronter de face => 3\n> Tourner autour pour voir son dos => 4\n§3\nVotre lance-gemme rebondit sur le bouclier. Chaque pas de la sentinelle fait trembler les dalles. Elle ne se fatigue pas.\n+ pv -3\n! Sentinelle de bronze pv 46 => 6 / 7\n§4\nDans son dos, une clé de remontage, grande comme votre bras, tourne lentement. « Point faible : la clé de remontage. » Si vous la tourniez à l'envers…\n? agilite 14 | Grimper dans son dos et tourner la clé => 5 / 3\n§5\nLa clé grince, résiste, puis tourne à l'envers. La sentinelle ralentit, chancelle. Braise et Cendre la renversent. Ardoise pique sur sa tête.\n+ xp 10\n! Sentinelle de bronze pv 32 => 6 / 7\n§6\nLa sentinelle s'effondre dans un fracas de cloche. Il n'y a pas de chair, mais un cristal vert-de-gris qui tictaque, au fond de sa poitrine. Vous posez l'Œil dessus, et la chaleur vient quand même. « Sentinelle de bronze. Capacités : bouclier de bronze, marche lourde. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 13. »\n+ objet Cristal de sentinelle (rang C), objet Plaque de bronze, xp 150\n> Choisir le bouclier de bronze => 8\n> Choisir la marche lourde => 9\n§7\nLa sentinelle vous repousse hors du dôme et se plante devant l'entrée. Vous passerez la nuit dehors. « Niveau 12. »\n+ pv -3, xp 40\n> Regarder le dôme de loin => 11\n§8\n« Capacité récoltée : bouclier de bronze (faible). » Votre avant-bras se couvre d'une plaque de bronze ronde, le temps de parer un coup.\n> Attendre sous le dôme => 10\n§9\n« Capacité récoltée : marche lourde (faible). » Chacun de vos pas peut faire trembler le sol, assez pour déséquilibrer un monstre.\n> Attendre sous le dôme => 10\n§10\nVous rangez la ménagerie et vous vous cachez sous la table, immobile. Très tard, au sommet du dôme, l'ouverture ronde s'éclaire. Une main descend. Immense, transparente, comme faite de lumière froide. « Joueur. Rang : ??? » Vous retenez votre souffle.\n? esprit 14 | Rester parfaitement immobile => 12 / 13\n§11\nDe loin, par l'ouverture du dôme, vous voyez une lueur froide descendre, s'attarder sur la table, puis remonter. Quelqu'un est venu jouer. Vous ne voyez pas ce qu'il a fait.\n> Pendant ce temps, dehors… => 16\n§12\nLa main se pose au-dessus des citernes. Entre deux doigts, une pièce neuve : une reine couronnée à corps de serpent. Elle la pose. Puis, du bout d'un doigt, elle pousse une toute petite pièce jusque devant la porte scellée, celle aux trois cercles, tout au fond du plateau. Et elle remonte, sans hâte.\n+ xp 20\n> Regarder la nouvelle pièce => 14\n§13\nVotre genou craque. La main s'arrête net, au-dessus de vous, comme si elle écoutait. Une longue seconde. Puis elle pose une pièce près des citernes, et remonte. Vous tremblez encore à l'aube.\n+ pv -1\n> Regarder la nouvelle pièce => 14\n§14\nPrès des citernes, la reine couronnée à corps de serpent. Vous posez l'Œil sur elle. « Reine des citernes. Rang B. » Rang B. Un rang de plus que tout ce que vous avez combattu. Votre épreuve. Celui qui joue vient de la poser sur votre chemin.\n> Pendant ce temps, dehors… => 15\n§15\nKourou, salle de l'Association. Amanda pose la main sur la sphère. La lumière monte, plus haut que la dernière fois, orange. « Rang B. » Les Sans Noms explosent. La cheffe la serre contre elle, puis la tient à bout de bras. « Tu me dépasses. » Amanda sourit. Ce soir-là, au camp du portail, elle s'assoit seule devant la porte éteinte. « Rang B, Thomas. Dépêche-toi de me rattraper. »\n> Retour dans le donjon => 17\n§16\nKourou. Amanda passe au rang B. La cheffe des Sans Noms : « Tu me dépasses. »\n> Retour dans le donjon => 18\n§17\nJour 694. « Thomas De Chastes. Rang : D. Niveau 13. Dompteur (fort). Ménagerie : 7 sur 8. » Sur la paroi du campement, vous dessinez la main. Puis la reine. Puis la toute petite pièce devant la porte scellée, que vous n'avez pas oubliée. Deux niveaux encore, et ce sera l'épreuve. Fin du chapitre 39.\n+ xp 20\n= victoire\n§18\nJour 694. « Thomas De Chastes. Rang : D. Niveau 12. » Quelqu'un est venu jouer cette nuit. Il faudra retourner au dôme voir ce qui a changé. Fin du chapitre 39.\n+ xp 10\n= mitigee",
+  "### chasseurs | Un non-éveillé — Chapitre 40 : La Reine des citernes | 1 h | Thomas prépare l'épreuve : antidotes, potions de force, la lance-gemme qui éclaire sous l'eau. Dans la plus grande citerne, la Reine des vouivres, rang B. Épreuve réussie : « Rang : C ». Sur le plateau, la porte scellée s'entrouvre. À Cayenne, Rodrigue aperçoit un dossier « De Chastes » bien plus épais que celui de Thomas. Fin de l'arc C.\n§1\nJour 695. « Niveau 13. » Sur le plateau, la reine couronnée vous attend près des citernes. Vous savez où elle est. Vous savez son rang. Pour une fois, vous pouvez vous préparer comme un chasseur. Antidotes, potions de force, la lance-gemme qui éclaire sous l'eau.\n? esprit 13 | Tout préparer avant de chasser => 2 / 3\n§2\nTrois antidotes, deux potions de force, des fioles de feu, de la mousse dans les oreilles contre le chant. Vous chassez ensuite, prudemment, au bord des petites citernes. « Niveau 14. »\n+ objet Antidote, objet Potion de force, xp 150\n> Le jour de l'épreuve => 4\n§3\nVous chassez d'abord, et les jours filent. « Niveau 14. » Le soir où vous vous mettez enfin aux potions, il vous reste à peine de quoi en faire une.\n+ objet Antidote, xp 150\n> Le jour de l'épreuve => 5\n§4\nJour 706. Une vouivre tombe sous la lance-gemme. La chaleur monte : « Niveau 15. Épreuve de rang disponible. » Au fond de la grande citerne, trois lueurs rouges s'allument et montent. La Reine sort de l'eau noire : une vouivre longue comme dix hommes, aux écailles de nacre, couronnée de trois gemmes rouges. « Reine des citernes. Rang B. Capacités : chant des profondeurs, écailles de nacre. Point faible : la couronne. » Vous avez tout préparé.\n> Combattre => 6\n§5\nJour 706. « Niveau 15. Épreuve de rang disponible. » La Reine sort de la grande citerne avant que vous soyez prêt : une vouivre longue comme dix hommes, couronnée de trois gemmes rouges. Elle chante, et l'eau se met à bouillonner de vouivres. « Reine des citernes. Rang B. Point faible : la couronne. »\n+ pv -3\n> Combattre => 7\n§6\nDeux notes descendantes : Remous plonge et la tire par la queue. La lance-gemme éclaire sous l'eau. Voile pique sur la couronne, Ardoise tombe d'une colonne. Le venin vous frôle ; l'antidote est déjà dans votre main. Visez les trois gemmes !\n! Reine des citernes pv 44 => 8 / 9\n§7\nLes vouivres jaillissent de partout. Le chant vous fait vibrer les dents. Un croc vous effleure, votre bras se fige ; vous buvez votre seul antidote. Visez la couronne !\n! Reine des citernes pv 56 => 8 / 9\n§8\nLa troisième gemme éclate sous la lance-gemme. Le chant s'arrête d'un coup. La Reine se tord, puis coule lentement, et Remous la remonte jusqu'à l'escalier. Sa chair est froide comme l'eau des profondeurs. La chaleur monte, énorme. « Reine des citernes. Capacités : chant des profondeurs, écailles de nacre. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ objet Cristal de la Reine (rang B), objet Écaille de nacre, xp 300\n> Choisir le chant des profondeurs => 10\n> Choisir les écailles de nacre => 11\n§9\nLa Reine vous projette contre une colonne et plonge, une gemme brisée, tout au fond de la citerne. Remous vous traîne hors de l'eau. « Épreuve de rang : échouée. »\n+ pv -5\n> Pendant ce temps, dehors… => 14\n§10\n« Capacité récoltée : chant des profondeurs (faible). » Un son grave sort de votre gorge ; sous l'eau, les monstres l'entendent et hésitent.\n> L'épreuve => 12\n§11\n« Capacité récoltée : écailles de nacre (faible). » Votre peau se couvre d'une nacre irisée, le temps de renvoyer un coup à celui qui frappe.\n> L'épreuve => 12\n§12\nL'écran tremble. « Épreuve de rang réussie. Épreuves réussies : 5. » La lettre change sous vos yeux : « Thomas De Chastes. Rang : C. Niveau 1. » Rang C. Le rang des chasseurs qui vous faisaient rêver, avant. Le rang d'Erik.\n+ xp 20\n> Pendant ce temps, dehors… => 13\n§13\nCayenne. L'homme en gris a encore laissé sa sacoche sur la banquette. Cette fois, Rodrigue voit deux dossiers. Le premier, mince : « De Chastes, Thomas. » Le second, scellé, épais comme un annuaire : « De Chastes. » Rien d'autre. Rodrigue tend la main. La portière s'ouvre. L'homme en gris reprend le dossier épais, sans un mot, avec un sourire poli. « Celui-là ne vous concerne pas, monsieur Rodrigue. Pas encore. »\n> Retour dans le donjon => 15\n§14\nCayenne. Dans la voiture grise, Rodrigue aperçoit un dossier scellé marqué « De Chastes », bien plus épais que celui de Thomas. L'homme en gris le reprend aussitôt.\n> Retour dans le donjon => 16\n§15\nJour 712. « Thomas De Chastes. Rang : C. Niveau 1. Dompteur (fort). Ménagerie : 7 sur 8. » Vous remontez au dôme pour regarder le plateau. La pièce de la reine est couchée. Et tout au fond, devant la toute petite pièce, la miniature de la porte scellée, celle aux trois cercles, est entrouverte. La vraie, quelque part sous vos pieds, l'est peut-être aussi. Fin du chapitre 40 et de l'arc C.\n+ xp 20\n= victoire\n§16\nJour 712. « Thomas De Chastes. Rang : D. Niveau 15. » La Reine chante encore au fond de la grande citerne. L'épreuve est à refaire. Le prochain chapitre commencera par la revanche. Fin du chapitre 40.\n= defaite"
  ]
 }
