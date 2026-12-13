@@ -410,7 +410,21 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
       <h3>Comment utiliser La Table du Conteur</h3>
       <p class="muted">Trois onglets, dans l'ordre : <b>Préparer</b> (le monde, le ton, le point de départ), <b>Héros</b> (chaque joueur choisit ou crée son héros), <b>Jouer</b> (le MJ raconte, vous dites ce que vous faites). Les nouveautés sont expliquées ci-dessous ; cliquez sur un titre pour l'ouvrir.</p>
 
-      <details open><summary><b>Nouveau (version 106) : les campagnes avec le MJ Claude</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+      <details open><summary><b>Nouveau (version 107) : lancer une campagne depuis l'onglet Préparer</b></summary><div class="stack" style="gap:6px;margin-top:6px">
+        <p>Une campagne (par exemple « Un non-éveillé ») se lance maintenant comme une partie, depuis l'onglet <b>Préparer</b>, sans passer par l'onglet Sans IA.</p>
+        <ol style="margin:0">
+          <li><b>Préparer</b> : en haut, à la question <b>« Que veux-tu jouer ? »</b>, choisis <b>« 📜 Une campagne »</b> (« Une partie libre » marche comme avant).</li>
+          <li>Choisis la campagne et le <b>chapitre</b> : le chapitre à jouer est proposé (marqué « à jouer ») ; les chapitres déjà joués portent leur fin (✓ Victoire…). On peut en choisir un autre pour le rejouer.</li>
+          <li>Touche <b>« 🎙 Jouer ce chapitre avec le MJ Claude »</b> : le scénario du chapitre est chargé, le monde et le point de départ se remplissent tout seuls, et le MJ Claude suit la préparation. Si ta préparation de l'Atelier contient autre chose, la Table demande d'abord la permission de la remplacer.</li>
+          <li><b>Personnages</b> : il faut un héros. Donne-lui le même nom que dans le registre (par exemple Thomas) pour retrouver son rang et son niveau.</li>
+          <li><b>Jouer</b> : une bande rappelle la campagne et le chapitre en cours.</li>
+        </ol>
+        <p><b>La fin du chapitre se note toute seule.</b> Quand l'histoire arrive au dénouement, le MJ Claude écrit la fin et l'application la note dans le registre (victoire, fin mitigée ou défaite). Une bande apparaît alors dans l'onglet Jouer : « ✓ Chapitre 53 terminé : Victoire », avec le bouton <b>« ▶ Chapitre 54 : … »</b>. Touche-le : le chapitre suivant est chargé et le MJ Claude enchaîne aussitôt, dans la même partie.</p>
+        <p>Si le MJ s'est trompé de fin, touche <b>« Corriger la fin »</b>. S'il a oublié de la noter, touche <b>« Il a oublié ? Noter la fin »</b> dans la bande du chapitre en cours.</p>
+        <p class="muted">Les boutons « ▶ Le jouer sans IA » et « 📒 Registre » sont aussi dans la carte de Préparer. L'onglet Sans IA et le registre marchent comme avant.</p>
+      </div></details>
+
+      <details><summary><b>Version 106 : les campagnes avec le MJ Claude</b></summary><div class="stack" style="gap:6px;margin-top:6px">
         <p>Un chapitre de campagne se joue maintenant de deux façons : <b>« ▶ … (sans IA) »</b>, ou <b>« 🎙 Avec le MJ Claude »</b>.</p>
         <ol>
           <li>Touche <b>« 🎙 Avec le MJ Claude »</b> (dans la ligne de la campagne ou dans le registre) : le scénario du chapitre part dans l'Atelier du MJ. Relis-le, puis joue dans l'onglet Jouer.</li>
@@ -620,6 +634,7 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
       <h2>Préparer l'aventure</h2>
       <p class="muted">Tout est enregistré automatiquement dans ce navigateur.</p>
     </div>
+    <div id="campPrep"></div>
     <form id="prep" class="steps" onsubmit="return false">
       <div class="card step"><div class="num">I</div><div class="body">
         <h3>Qui est le Maître du Jeu ?</h3>
@@ -703,7 +718,7 @@ dialog::backdrop{background:rgba(10,14,20,.5)}
   <section class="tab" id="tab-biblio" hidden></section>
   <section class="tab" id="tab-sansia" hidden></section>
 </main>
-<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 106 du 10/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
+<footer class="cr" style="text-align:center;font-size:.8rem;color:var(--muted);padding:18px 16px 8px">© 2026 Thierry JACQUEMET (Uncaslemohican) · Tous droits réservés · Version 107 du 13/12/2026 · Version du site · <a href="index.html">Les Mondes d'Uncaslemohican</a></footer>
 
 <dialog id="dlgSaves">
   <div class="stack">
@@ -4917,8 +4932,8 @@ async function askJson(input, opts = {}) {
 }
 
 /* ---------- Texte du MJ ---------- */
-const TAG_RE = /\[(JET|PV|OBJET|XP|OR|NOTE|REPUTATION|FIL_RESOLU|PM|MANA|COMPETENCE|FIN_AVENTURE|ARGENT|FAMILIER|ESSENCE|DEGATS|ETAT|ATTAQUE|COMPAGNON_PV|COMPAGNON_PART|COMPAGNON|EVEIL|ASCENSION|FONCTION|RAID|ENNEMI_PV|ENNEMI|TOUR_SUIVANT|FIN_COMBAT|VOYAGE|DONJON|PASSAGE|ARMEE|SERVITEUR|SUPPRESSION|HORLOGE|AVANCE|LIEU)\s*(?::\s*([^\]]*))?\]/gi;
-function stripTags(t) { return t.replace(TAG_RE, '').replace(/\[(JET|PV|OBJET|XP|OR|NOTE|REPUTATION|FIL_RESOLU|PM|MANA|COMPETENCE|FIN_AVENTURE|ARGENT|FAMILIER|ESSENCE|DEGATS|ETAT|ATTAQUE|COMPAGNON_PV|COMPAGNON_PART|COMPAGNON|EVEIL|ASCENSION|FONCTION|RAID|ENNEMI_PV|ENNEMI|TOUR_SUIVANT|FIN_COMBAT|VOYAGE|DONJON)\b[^\]]*$/i, ''); }
+const TAG_RE = /\[(JET|PV|OBJET|XP|OR|NOTE|REPUTATION|FIL_RESOLU|PM|MANA|COMPETENCE|FIN_AVENTURE|FIN_CHAPITRE|ARGENT|FAMILIER|ESSENCE|DEGATS|ETAT|ATTAQUE|COMPAGNON_PV|COMPAGNON_PART|COMPAGNON|EVEIL|ASCENSION|FONCTION|RAID|ENNEMI_PV|ENNEMI|TOUR_SUIVANT|FIN_COMBAT|VOYAGE|DONJON|PASSAGE|ARMEE|SERVITEUR|SUPPRESSION|HORLOGE|AVANCE|LIEU)\s*(?::\s*([^\]]*))?\]/gi;
+function stripTags(t) { return t.replace(TAG_RE, '').replace(/\[(JET|PV|OBJET|XP|OR|NOTE|REPUTATION|FIL_RESOLU|PM|MANA|COMPETENCE|FIN_AVENTURE|FIN_CHAPITRE|ARGENT|FAMILIER|ESSENCE|DEGATS|ETAT|ATTAQUE|COMPAGNON_PV|COMPAGNON_PART|COMPAGNON|EVEIL|ASCENSION|FONCTION|RAID|ENNEMI_PV|ENNEMI|TOUR_SUIVANT|FIN_COMBAT|VOYAGE|DONJON)\b[^\]]*$/i, ''); }
 function fmt(t) {
   const clean = stripTags(t).replace(/^#+\s*/gm, '').trim();
   const paras = clean.split(/\n\s*\n|\n(?=Astuce\s*:)/).map(p => p.trim()).filter(Boolean);
@@ -5079,6 +5094,7 @@ function setTab(t) {
   ui.tab = t;
   $$('nav.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
   $$('section.tab').forEach(s => s.hidden = s.id !== 'tab-' + t);
+  if (t === 'preparer') renderCampPrep();
   if (t === 'persos') renderPersos();
   if (t === 'jouer') renderJouer();
   if (t === 'atelier') renderAtelier();
@@ -5161,6 +5177,7 @@ function fillPrep() {
   $('#pitchs').innerHTML = '';
   $('#upgradeMsg').hidden = true;
   save();
+  if (ui.tab === 'preparer') renderCampPrep();
 }
 function readPrep() {
   const c = S.config, f = $('#prep');
@@ -5718,7 +5735,7 @@ async function upgradeAll(msgEl) {
 function mjRules() {
   const c = S.config;
   const ps = persos();
-  return 'Tu es ' + c.mjNom + ', Maître du Jeu d\'une partie de jeu de rôle sur table, en français. Les joueurs sont assis devant le même écran et ' + (c.experience === 'habitues' ? 'ont l\'habitude du jeu de rôle.' : 'débutent.') + '\n\nMONDE : ' + worldText() + (RENCONTRES[c.saveur] ? '\nTABLE DE RENCONTRES DE CE MONDE (puise-y quand le récit s\'y prête, choisis selon la situation et adapte ; ne la suis pas à la lettre et ne la cite pas) :\n' + rencontresTexte(c.saveur, 3) : '') + (PNJ_TABLES[c.saveur] ? '\nPNJ TYPIQUES DE CE MONDE (rôle, trait dominant, accroche ; donne-leur un nom, une voix et un but, et combine-les avec les rencontres) :\n' + pnjTexte(c.saveur, 4) : '') + (BETES[c.saveur] && isDetail() ? '\nBESTIAIRE DE CE MONDE (utilise ces créatures et leurs stats exactes dans les balises ENNEMI ; applique leur particularité) :\n' + betesTexte(c.saveur, true) : BETES[c.saveur] ? '\nCRÉATURES TYPIQUES DE CE MONDE : ' + betesUtiles(c.saveur).map(b => b.nom + ' (' + b.danger + ', ' + b.part + ')').join(' ; ') : '') + '\nPOUR DONNER DE LA PROFONDEUR À UN PNJ, donne-lui une motivation et un secret, par exemple : motivations — ' + echant(MOTIVATIONS, 4).join(' ; ') + '. Secrets — ' + echant(SECRETS, 4).join(' ; ') + '. Le secret se découvre en jouant, jamais d\'emblée.' + (PNJ_NOMMES[c.saveur] ? '\nPNJ NOMMÉS DE CE MONDE (tu peux les faire apparaître et en faire des personnages récurrents, avec leur nom, leur apparence et leur accroche) :\n' + pnjNommesTexte(c.saveur, 2) : '') + (IDEES[c.saveur] ? '\nACCROCHES, RUMEURS ET REBONDISSEMENTS DE CE MONDE (si le contexte de départ est vide, inspire-toi d\'une accroche ; fais circuler des rumeurs par la bouche des PNJ, à la taverne ou au campement, sans jamais dire si elles sont vraies, et que la vérité se découvre en jouant ; quand l\'histoire s\'essouffle, glisse un rebondissement adapté à la situation ; quand les héros fouillent un lieu ou reçoivent une récompense, offre parfois un objet de la table, dont l\'accroche ou la malédiction se révèle en jouant ; adapte, ne cite pas) :\n' + ideesTexte(c.saveur, true) : '') + nomsPourMj() + mjOutilsTexte() + compagnonsRegles() + reglesSup() + prologueRegle() + factionsTexte(c.saveur) + filsTexte() + carnetRegles() + '\nTON : ' + tonsTexte(c.tons) + '\n' + limitsText() + '\n' + rulesText() + '\nCONTEXTE DE DÉPART : ' + (S.contexte.trim() || 'à toi de choisir un début d\'aventure accrocheur et adapté aux héros.') + '\n\nHÉROS :\n' + ps.map(ficheText).join('\n') + (S.combat.liste.length ? '\n\n' + combatTexte() : '') + (S.resume ? '\n\nRÉSUMÉ DE L\'HISTOIRE JUSQU\'ICI :\n' + S.resume : '') + '\n\nCOMMENT TU RÉPONDS :\n- ' + LONGUEUR_TXT[c.longueur || 'moyenne'] + ', au présent, vivant et concret. Fais parler les PNJ avec du caractère et une voix propre. Paragraphes courts, pas de titres.' + storyCraft() + '\n- Ne décide jamais à la place des joueurs de ce que font, disent ou ressentent leurs héros.\n- Donne la parole à tour de rôle à chaque héros, nomme-les, et termine par une question claire : que fait untel ?\n- Récompense les idées originales. Un échec fait bifurquer l\'histoire, il ne la bloque pas.\n- Quand une action est incertaine, demande UN seul jet avec cette balise exacte sur sa propre ligne, puis arrête-toi pour attendre le résultat :\n[JET: NomDuHéros | ' + stats().map(s => s[1]).join(' ou ') + ' | difficulté | compétence ou atout utilisé (facultatif) | avantage ou désavantage si besoin]\n  Difficulté : 8 facile, 10 ordinaire, 12 moyen, 16 difficile, 20 héroïque. Choisis-la selon la tâche, pas pour piéger : une action ordinaire d\'un héros compétent est à 10, une vraie difficulté à 12-14 ; garde 16 et plus pour l\'exceptionnel. Un héros à +2 dans la bonne caractéristique réussit une difficulté 12 un peu plus d\'une fois sur deux. Si une compétence de sa fiche ou une affinité d\'essence s\'applique, NOMME-LA dans le 4e champ : l\'application ajoute elle-même son bonus de rang et l\'avantage s\'il y a droit ; ne baisse donc pas la difficulté pour elle. Donne l\'avantage quand le héros a une très bonne idée ou une aide.\n- Quand un héros perd ou regagne des PV : [PV: NomDuHéros | -2]. Quand il gagne ou perd un objet : [OBJET: NomDuHéros | + corde] ou [OBJET: NomDuHéros | - potion].' + (isInter() ? ' Expérience : [XP: NomDuHéros | +20]. Or : [OR: NomDuHéros | +5].' : '') + (S.mjCamp ? ' Campagne « ' + S.mjCamp.nom + ' », chapitre ' + S.mjCamp.ch + ' : à chaque monstre vaincu, donne l\'expérience à chaque héros qui a combattu, selon le rang du monstre : [XP: NomDuHéros | +10] (rang G 10, F 20, E 40, D 80, C 150, B 300, A 600, S 1200) ; une belle réussite ou une bonne idée vaut 5 à 10 XP. L\'application compte le niveau (15 par rang) dans le registre de la campagne.' : '') + (isDetail() ? '\n- Combat : l\'application tient le suivi (ordre d\'initiative, PV, Défense, tour en cours) ; son état exact t\'est donné plus haut, fais-lui confiance. Quand un combat commence, déclare chaque adversaire sur sa propre ligne : [ENNEMI: Nom unique | PV 7 | Défense 12 | Init +2 | Attaque +3 | Dégâts 1d6] (noms distincts : Gobelin 1, Gobelin 2). L\'application lance alors l\'initiative. Suis l\'ordre : au tour d\'un héros, demande-lui ce qu\'il fait ; s\'il attaque avec une arme, écris [ATTAQUE: NomDuHéros | arme | cible] et arrête-toi : l\'application lance l\'attaque contre la Défense de la cible, les dégâts, et met à jour les PV. Pour un sort ou une action spéciale contre un adversaire, utilise [JET: …] puis [ENNEMI_PV: cible | -X]. Au tour d\'un adversaire, lance ses dés toi-même, annonce le résultat en mots et applique [PV: NomDuHéros | -X]. Chaque fois que tu as raconté la fin du tour de quelqu\'un (héros ou adversaire), ajoute [TOUR_SUIVANT]. Si les adversaires fuient ou se rendent : [FIN_COMBAT]. Un adversaire à 0 PV est vaincu ; le combat se termine tout seul quand ils le sont tous. États : [ETAT: NomDuHéros | + empoisonné] ou [ETAT: NomDuHéros | - empoisonné]. Consommables : [OBJET: NomDuHéros | - 1 torche], [OBJET: NomDuHéros | + 3 rations]. Tiens compte de l\'inventaire, de la charge et de l\'argent réels des héros : ils ne peuvent utiliser que ce qu\'ils possèdent.' : combatSimpleRegles()) + (S.config.tuto ? TUTO_TXT : '') + (S.config.suivreScenario && scHasContent() ? '\n\nPRÉPARATION DU MJ (suis cette trame mais adapte-toi aux choix des joueurs ; ne révèle jamais un secret ou un indice sans que les héros le découvrent) :\n' + cut(scenarioText(), 15000) : '') + '\n- Les balises sont lues par l\'application et cachées aux joueurs ; décris aussi l\'effet en mots.\n- Les messages commençant par « Jet de » sont des résultats de dés lancés par l\'application : raconte la conséquence.' + (c.pedagogie ? '\n- Mode découverte : quand c\'est utile (pas à chaque fois), ajoute une dernière ligne qui commence par « Astuce : » et explique en une phrase une règle ou une bonne pratique du jeu de rôle.' : '');
+  return 'Tu es ' + c.mjNom + ', Maître du Jeu d\'une partie de jeu de rôle sur table, en français. Les joueurs sont assis devant le même écran et ' + (c.experience === 'habitues' ? 'ont l\'habitude du jeu de rôle.' : 'débutent.') + '\n\nMONDE : ' + worldText() + (RENCONTRES[c.saveur] ? '\nTABLE DE RENCONTRES DE CE MONDE (puise-y quand le récit s\'y prête, choisis selon la situation et adapte ; ne la suis pas à la lettre et ne la cite pas) :\n' + rencontresTexte(c.saveur, 3) : '') + (PNJ_TABLES[c.saveur] ? '\nPNJ TYPIQUES DE CE MONDE (rôle, trait dominant, accroche ; donne-leur un nom, une voix et un but, et combine-les avec les rencontres) :\n' + pnjTexte(c.saveur, 4) : '') + (BETES[c.saveur] && isDetail() ? '\nBESTIAIRE DE CE MONDE (utilise ces créatures et leurs stats exactes dans les balises ENNEMI ; applique leur particularité) :\n' + betesTexte(c.saveur, true) : BETES[c.saveur] ? '\nCRÉATURES TYPIQUES DE CE MONDE : ' + betesUtiles(c.saveur).map(b => b.nom + ' (' + b.danger + ', ' + b.part + ')').join(' ; ') : '') + '\nPOUR DONNER DE LA PROFONDEUR À UN PNJ, donne-lui une motivation et un secret, par exemple : motivations — ' + echant(MOTIVATIONS, 4).join(' ; ') + '. Secrets — ' + echant(SECRETS, 4).join(' ; ') + '. Le secret se découvre en jouant, jamais d\'emblée.' + (PNJ_NOMMES[c.saveur] ? '\nPNJ NOMMÉS DE CE MONDE (tu peux les faire apparaître et en faire des personnages récurrents, avec leur nom, leur apparence et leur accroche) :\n' + pnjNommesTexte(c.saveur, 2) : '') + (IDEES[c.saveur] ? '\nACCROCHES, RUMEURS ET REBONDISSEMENTS DE CE MONDE (si le contexte de départ est vide, inspire-toi d\'une accroche ; fais circuler des rumeurs par la bouche des PNJ, à la taverne ou au campement, sans jamais dire si elles sont vraies, et que la vérité se découvre en jouant ; quand l\'histoire s\'essouffle, glisse un rebondissement adapté à la situation ; quand les héros fouillent un lieu ou reçoivent une récompense, offre parfois un objet de la table, dont l\'accroche ou la malédiction se révèle en jouant ; adapte, ne cite pas) :\n' + ideesTexte(c.saveur, true) : '') + nomsPourMj() + mjOutilsTexte() + compagnonsRegles() + reglesSup() + prologueRegle() + factionsTexte(c.saveur) + filsTexte() + carnetRegles() + '\nTON : ' + tonsTexte(c.tons) + '\n' + limitsText() + '\n' + rulesText() + '\nCONTEXTE DE DÉPART : ' + (S.contexte.trim() || 'à toi de choisir un début d\'aventure accrocheur et adapté aux héros.') + '\n\nHÉROS :\n' + ps.map(ficheText).join('\n') + (S.combat.liste.length ? '\n\n' + combatTexte() : '') + (S.resume ? '\n\nRÉSUMÉ DE L\'HISTOIRE JUSQU\'ICI :\n' + S.resume : '') + '\n\nCOMMENT TU RÉPONDS :\n- ' + LONGUEUR_TXT[c.longueur || 'moyenne'] + ', au présent, vivant et concret. Fais parler les PNJ avec du caractère et une voix propre. Paragraphes courts, pas de titres.' + storyCraft() + '\n- Ne décide jamais à la place des joueurs de ce que font, disent ou ressentent leurs héros.\n- Donne la parole à tour de rôle à chaque héros, nomme-les, et termine par une question claire : que fait untel ?\n- Récompense les idées originales. Un échec fait bifurquer l\'histoire, il ne la bloque pas.\n- Quand une action est incertaine, demande UN seul jet avec cette balise exacte sur sa propre ligne, puis arrête-toi pour attendre le résultat :\n[JET: NomDuHéros | ' + stats().map(s => s[1]).join(' ou ') + ' | difficulté | compétence ou atout utilisé (facultatif) | avantage ou désavantage si besoin]\n  Difficulté : 8 facile, 10 ordinaire, 12 moyen, 16 difficile, 20 héroïque. Choisis-la selon la tâche, pas pour piéger : une action ordinaire d\'un héros compétent est à 10, une vraie difficulté à 12-14 ; garde 16 et plus pour l\'exceptionnel. Un héros à +2 dans la bonne caractéristique réussit une difficulté 12 un peu plus d\'une fois sur deux. Si une compétence de sa fiche ou une affinité d\'essence s\'applique, NOMME-LA dans le 4e champ : l\'application ajoute elle-même son bonus de rang et l\'avantage s\'il y a droit ; ne baisse donc pas la difficulté pour elle. Donne l\'avantage quand le héros a une très bonne idée ou une aide.\n- Quand un héros perd ou regagne des PV : [PV: NomDuHéros | -2]. Quand il gagne ou perd un objet : [OBJET: NomDuHéros | + corde] ou [OBJET: NomDuHéros | - potion].' + (isInter() ? ' Expérience : [XP: NomDuHéros | +20]. Or : [OR: NomDuHéros | +5].' : '') + (S.mjCamp ? ' Campagne « ' + S.mjCamp.nom + ' », chapitre ' + S.mjCamp.ch + ' : à chaque monstre vaincu, donne l\'expérience à chaque héros qui a combattu, selon le rang du monstre : [XP: NomDuHéros | +10] (rang G 10, F 20, E 40, D 80, C 150, B 300, A 600, S 1200) ; une belle réussite ou une bonne idée vaut 5 à 10 XP. L\'application compte le niveau (15 par rang) dans le registre de la campagne. Quand le dénouement du chapitre est atteint (victoire, fin mitigée ou défaite, comme prévu dans la préparation), raconte-le, puis termine ta réponse par la balise [FIN_CHAPITRE: victoire] (ou [FIN_CHAPITRE: mitigee], ou [FIN_CHAPITRE: defaite]) : l\'application note la fin dans le registre et propose le chapitre suivant. Une seule fois, et jamais avant la vraie fin du chapitre.' : '') + (isDetail() ? '\n- Combat : l\'application tient le suivi (ordre d\'initiative, PV, Défense, tour en cours) ; son état exact t\'est donné plus haut, fais-lui confiance. Quand un combat commence, déclare chaque adversaire sur sa propre ligne : [ENNEMI: Nom unique | PV 7 | Défense 12 | Init +2 | Attaque +3 | Dégâts 1d6] (noms distincts : Gobelin 1, Gobelin 2). L\'application lance alors l\'initiative. Suis l\'ordre : au tour d\'un héros, demande-lui ce qu\'il fait ; s\'il attaque avec une arme, écris [ATTAQUE: NomDuHéros | arme | cible] et arrête-toi : l\'application lance l\'attaque contre la Défense de la cible, les dégâts, et met à jour les PV. Pour un sort ou une action spéciale contre un adversaire, utilise [JET: …] puis [ENNEMI_PV: cible | -X]. Au tour d\'un adversaire, lance ses dés toi-même, annonce le résultat en mots et applique [PV: NomDuHéros | -X]. Chaque fois que tu as raconté la fin du tour de quelqu\'un (héros ou adversaire), ajoute [TOUR_SUIVANT]. Si les adversaires fuient ou se rendent : [FIN_COMBAT]. Un adversaire à 0 PV est vaincu ; le combat se termine tout seul quand ils le sont tous. États : [ETAT: NomDuHéros | + empoisonné] ou [ETAT: NomDuHéros | - empoisonné]. Consommables : [OBJET: NomDuHéros | - 1 torche], [OBJET: NomDuHéros | + 3 rations]. Tiens compte de l\'inventaire, de la charge et de l\'argent réels des héros : ils ne peuvent utiliser que ce qu\'ils possèdent.' : combatSimpleRegles()) + (S.config.tuto ? TUTO_TXT : '') + (S.config.suivreScenario && scHasContent() ? '\n\nPRÉPARATION DU MJ (suis cette trame mais adapte-toi aux choix des joueurs ; ne révèle jamais un secret ou un indice sans que les héros le découvrent) :\n' + cut(scenarioText(), 15000) : '') + '\n- Les balises sont lues par l\'application et cachées aux joueurs ; décris aussi l\'effet en mots.\n- Les messages commençant par « Jet de » sont des résultats de dés lancés par l\'application : raconte la conséquence.' + (c.pedagogie ? '\n- Mode découverte : quand c\'est utile (pas à chaque fois), ajoute une dernière ligne qui commence par « Astuce : » et explique en une phrase une règle ou une bonne pratique du jeu de rôle.' : '');
 }
 function logToTurns() {
   const turns = [];
@@ -5747,6 +5764,7 @@ function applyTags(text) {
     if (kind === 'ENNEMI' && rangTag(parts) === 'inoffensif') { S.log.push({ t: 'note', text: (parts[0] || 'Une créature') + ' : inoffensive, sans rang ; elle reste hors du combat.' }); continue; }
     if (kind === 'ENNEMI') { const s = cbParse(parts.slice(1).join(' ')); const e = cbAjouter(parts[0], s.pv, s.def, s.mod, { degats: s.degats, attaque: s.attaque, rang: rangTag(parts) }); S.log.push({ t: 'note', text: 'Adversaire : ' + e.nom + ' (' + rangTxt(e.rang) + ')' }); nouveaux++; continue; }
     if (kind === 'REPUTATION') { repChange(parts[0], parseInt((parts[1] || '').replace(/\s/g, ''), 10) || 0, parts[2] || ''); continue; }
+    if (kind === 'FIN_CHAPITRE') { campFinMJ(parts[0]); continue; }
     if (kind === 'FIN_AVENTURE') { finAventure(/mal|difficile|discutable|echec|échec|lourd|sombre/i.test(parts.join(' '))); continue; }
     if (kind === 'FIL_RESOLU') { const l = filsActifs(), n = parseInt(parts[0], 10); filResolu(l[n - 1] || l.find(f => norm(f.texte).includes(norm(parts[0] || '')))); continue; }
     if (kind === 'ESSENCE') { deposerEssence(parts[0] || 'créature', rangTag(parts), true); continue; }
@@ -5954,6 +5972,7 @@ function renderJouer() {
   }
   h += sauvegardeBanner();
   if (S.prologue && (S.prologue.etat === 'passe' || (S.prologue.etat === 'terre' && (S.log.length || human || libre || entr)))) h += prologueCard();
+  h += campJouerHTML('haut');
   h += '<div class="play"><div class="stack" style="min-width:0">';
   h += entr ? entrPanel(ps) : libre ? librePanel() : human ? aidePanel() : storyPanel(ps);
   h += '</div><aside class="stack">' + sidePanel(ps) + '</aside></div>';
@@ -5993,7 +6012,7 @@ function storyPanel(ps) {
     else h += '<div class="entry note" style="white-space:pre-line">' + esc(e.text) + '</div>';
   });
   if (ui.busy) h += '<div class="entry mj" id="streamEl"><div class="who">' + esc(S.config.mjNom) + '</div><p class="thinking">Le MJ réfléchit…</p></div>';
-  h += '<div id="feedEnd"></div></div>';
+  h += '<div id="feedEnd"></div></div>' + campJouerHTML('bas');
   if (ui.err) h += '<p class="err">' + esc(ui.err) + ' <button class="btn small" data-act="retry">Réessayer</button></p>';
   if (S.pending && !ui.busy) {
     const p = S.pending;
@@ -8843,15 +8862,16 @@ function bibImporter(f) {
   };
   rd.readAsText(f);
 }
-function bibCharger(id) {
+function bibCharger(id, rester) {
   const e = bibGet(id); if (!e || !e.scenario) return;
   S.scenario = bibVersAtelier(e.scenario, e.titre);
+  if (e.campagne) S.scenario.campagne = e.campagne.id;
   // Version 106 : un chapitre de campagne joué avec le MJ Claude compte dans le registre (chapitre en cours, XP).
   const cp = e.campagne; S.mjCamp = cp ? { id: cp.id, ch: cp.chapitre, nom: cp.nom, total: cp.total } : null;
   if (cp) { const R = regEnsure(cp.id); if (R) { R.cur = cp.chapitre; const x = R.chapitres[cp.chapitre] = R.chapitres[cp.chapitre] || {}; x.titre = e.titre; x.debut = Date.now(); x.mode = 'mj'; x.partie = S.config.titre || ''; R.maj = Date.now(); regSauver(); } }
   if (SAVEURS[e.monde] && S.config.saveur !== e.monde) { S.config.saveur = e.monde; fillPrep(); }
   ui.atOpen = {}; ui.bibConf = ''; ui.bibMsg = ''; ui.atStatus = 'Scénario « ' + e.titre + ' » importé de la Bibliothèque d\'aventures. Relis-le, modifie ce que tu veux, puis joue.';
-  save(); setTab('atelier');
+  save(); if (!rester) setTab('atelier');
 }
 function bibRerender(versTab) {
   if (versTab && ui.tab !== 'sansia' && ui.tab !== 'atelier') { setTab(versTab); }
@@ -9130,6 +9150,132 @@ function regCard() {
   h += '<p class="muted" style="font-size:.85rem;margin:0">Le registre s\'enregistre tout seul (dans ce navigateur et, avec Claude, en ligne : il te suit du téléphone au PC). Il part aussi dans « Exporter la partie » et « Exporter toutes les parties ».</p>';
   return h + '</div>';
 }
+/* ---------- Version 107 : la campagne se prépare dans l'onglet Préparer, et le MJ Claude signale lui-même la fin du chapitre ----------
+   Préparer → « Que veux-tu jouer ? » : une partie libre (comme avant) ou une campagne. Pour une campagne, on choisit la campagne
+   et le chapitre (le chapitre à jouer est proposé) : le scénario du chapitre est chargé, le monde et le point de départ se
+   remplissent, et le MJ Claude suit la préparation. À la fin du chapitre, le MJ écrit [FIN_CHAPITRE: victoire|mitigee|defaite] :
+   la fin est notée dans le registre et un bouton propose le chapitre suivant (avec « Corriger » si besoin). */
+const campFinCle = x => { const t = norm(String(x || '')); return /mitig/.test(t) ? 'mitigee' : /defait|echec|perdu/.test(t) ? 'defaite' : 'victoire'; };
+function campListe() {
+  return Object.values(campGroupes(AVENTURES)).map(g => { g.mj = g.ch.filter(a => { const e = bibGet(a.id); return e && e.scenario; }); return g; }).filter(g => g.ch.length).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+}
+function campFinMJ(x) {
+  const M = S.mjCamp; if (!M) return;
+  const fin = campFinCle(x), R = regEnsure(M.id);
+  if (R) { const c = R.chapitres[M.ch] = R.chapitres[M.ch] || {}; c.fin = fin; c.date = Date.now(); c.mode = 'mj'; R.cur = M.ch; R.maj = Date.now(); regSauver(); }
+  S.campFin = { id: M.id, ch: M.ch, nom: M.nom, total: M.total, fin };
+  S.mjCamp = null; ui.campCorr = false; ui.campNoter = false;
+  S.log.push({ t: 'note', text: '✓ ' + M.nom + ' : chapitre ' + M.ch + ' terminé (' + FIN_COURT[fin] + '), noté dans le registre.' });
+}
+function campCorriger(x) {
+  const F = S.campFin; if (!F) return;
+  const fin = campFinCle(x), R = reg[F.id], c = R && R.chapitres[F.ch];
+  F.fin = fin; if (c) { c.fin = fin; R.maj = Date.now(); regSauver(); }
+  S.log.push({ t: 'note', text: 'Fin du chapitre ' + F.ch + ' corrigée : ' + FIN_COURT[fin] + '.' });
+}
+function campLancerMJ(id, suite) {
+  const e = bibGet(id); if (!e || !e.scenario || !e.campagne) return;
+  const enCours = S.log.length > 0, c = S.config;
+  bibCharger(id, true);
+  c.mode = 'ia'; c.suivreScenario = true; c.jeu = 'campagne'; c.campChoix = e.campagne.id;
+  if (!c.titre) c.titre = e.campagne.nom;
+  if (e.scenario.accroche) S.contexte = String(e.scenario.accroche);
+  S.campFin = null; ui.campConf = ''; ui.campCh = 0; ui.campCorr = false; ui.campNoter = false;
+  ui.campMsg = 'Chapitre ' + e.campagne.chapitre + ' « ' + campTitreCourt(e) + ' » prêt pour le MJ Claude.';
+  fillPrep(); aiBanner(); save();
+  if (!persos().length) { ui.campMsg += ' Il manque un héros : crée-le dans l\'onglet Personnages, puis va dans Jouer.'; if (ui.tab === 'preparer') renderCampPrep(); else setTab('preparer'); return; }
+  ui.campMsg = '';
+  setTab('jouer');
+  if (enCours && sampleFn) mjTurn('Nouveau chapitre de la campagne « ' + e.campagne.nom + ' » : chapitre ' + e.campagne.chapitre + ', « ' + campTitreCourt(e) + ' ». ' + (suite ? 'Le chapitre précédent est terminé. ' : '') + 'Suis maintenant la nouvelle préparation (son accroche et ses scènes) : fais une courte transition depuis ce qui vient de se passer, puis plante la première scène du chapitre.');
+}
+function campSuivant() {
+  const F = S.campFin; if (!F) return;
+  const nx = campChapitre(F.id, F.ch + 1); if (nx) campLancerMJ(nx.id, true);
+}
+function renderCampPrep() {
+  const el = $('#campPrep'); if (!el) return;
+  try {
+    const c = S.config, jeu = c.jeu === 'campagne' ? 'campagne' : 'libre';
+    let h = '<div class="card stack" style="gap:10px;margin-bottom:14px"><span class="eyebrow">Avant tout</span><h3>Que veux-tu jouer ?</h3><div class="choice">'
+      + '<label class="opt"><input type="radio" name="jeuType" value="libre"' + (jeu === 'libre' ? ' checked' : '') + '><b>Une partie libre</b><span class="muted">Tu choisis le monde, le ton et le point de départ ci-dessous, comme d\'habitude.</span></label>'
+      + '<label class="opt"><input type="radio" name="jeuType" value="campagne"' + (jeu === 'campagne' ? ' checked' : '') + '><b>📜 Une campagne</b><span class="muted">Une longue histoire en chapitres (par exemple « Un non-éveillé »), jouée avec le MJ Claude. Le monde et le point de départ se remplissent tout seuls.</span></label></div>';
+    if (jeu === 'campagne') {
+      const L = campListe();
+      if (!L.length) h += '<p class="muted" style="margin:0">Aucune campagne dans la Table pour l\'instant : importe ses chapitres avec « 📥 Importer une aventure ».</p>';
+      else {
+        const g = L.find(x => x.id === c.campChoix) || L[0], R = regVoir(g.id), dispo = g.mj, prochain = regProchain(R);
+        if (L.length > 1) h += '<label class="field">Campagne<select data-cp="camp">' + L.map(x => '<option value="' + esc(x.id) + '"' + (x.id === g.id ? ' selected' : '') + '>' + esc(x.nom) + '</option>').join('') + '</select></label>';
+        else h += '<p style="margin:0"><b>' + esc(g.nom) + '</b> <span class="badge">📜 Campagne · ' + g.total + ' chapitres</span></p>';
+        if (!dispo.length) h += '<p class="muted" style="margin:0">Les chapitres de cette campagne n\'ont pas de scénario pour le MJ Claude : joue-les dans l\'onglet Sans IA.</p>';
+        else {
+          let n = ui.campCh && g.par[ui.campCh] && dispo.includes(g.par[ui.campCh]) ? ui.campCh : prochain;
+          if (!(g.par[n] && dispo.includes(g.par[n]))) n = (dispo.find(a => a.campagne.chapitre >= n) || dispo[dispo.length - 1]).campagne.chapitre;
+          const a = g.par[n];
+          h += '<label class="field">Chapitre<select data-cp="ch">' + dispo.map(x => { const k = x.campagne.chapitre, r = (R.chapitres || {})[k] || {}; return '<option value="' + k + '"' + (k === n ? ' selected' : '') + '>Chapitre ' + k + ' · ' + esc(campTitreCourt(x)) + (r.fin ? ' ✓ ' + esc(FIN_COURT[r.fin] || r.fin) : '') + (k === prochain ? ' (à jouer)' : '') + '</option>'; }).join('') + '</select></label>';
+          h += '<p style="margin:0;font-size:.95rem"><b>' + esc((SAVEURS[a.monde] || [a.monde])[0]) + '</b> · ' + esc(a.resume || '') + '</p>';
+          const joues = Object.keys(R.chapitres || {}).filter(k => R.chapitres[k].fin).length;
+          h += '<p class="muted" style="margin:0;font-size:.9rem">Registre : ' + (R.cur ? 'chapitre en cours ' + R.cur + ', ' + joues + ' joué' + (joues > 1 ? 's' : '') : 'aucun chapitre joué pour l\'instant') + '.</p>';
+          if (!sampleFn) h += '<p class="banner" style="font-size:.95rem">Le MJ Claude ne fonctionne qu\'avec Claude (version en ligne). Ici, joue le chapitre sans IA.</p>';
+          if (S.log.length) h += '<p class="muted" style="margin:0;font-size:.9rem">Une histoire est déjà en cours dans cette partie' + (c.titre ? ' (« ' + esc(c.titre) + ' »)' : '') + ' : le chapitre s\'enchaînera à la suite. Pour repartir de zéro, crée d\'abord une nouvelle partie (bouton Parties).</p>';
+          if (!persos().length) h += '<p class="muted" style="margin:0;font-size:.9rem">Il faut aussi un héros : crée-le dans l\'onglet Personnages (avec le même nom que dans le registre, par exemple Thomas, pour retrouver son rang et son niveau).</p>';
+          if (ui.campConf === a.id) h += '<div class="row banner"><span>Ta préparation de l\'Atelier « ' + esc(S.scenario.titre || 'sans titre') + ' » sera remplacée par ce chapitre. Continuer ?</span><button class="btn small danger" data-cp="mjok:' + esc(a.id) + '">Remplacer et jouer</button><button class="btn small" data-cp="non">Annuler</button></div>';
+          h += '<div class="row"><button class="btn primary" data-cp="mj:' + esc(a.id) + '"' + (sampleFn ? '' : ' disabled') + '>🎙 Jouer ce chapitre avec le MJ Claude</button>'
+            + (a.texte ? '<button class="btn" data-cp="sansia:' + esc(a.id) + '"' + (persos().length ? '' : ' disabled') + '>▶ Le jouer sans IA</button>' : '')
+            + '<button class="btn small ghost" data-cp="reg:' + esc(g.id) + '">📒 Registre</button></div>';
+        }
+      }
+      if (ui.campMsg) h += '<div class="row banner"><span>' + esc(ui.campMsg) + '</span><button class="btn small" data-goto="persos">Personnages</button><button class="btn small primary" data-goto="jouer">Jouer</button></div>';
+      h += '<p class="muted" style="margin:0;font-size:.88rem">Les réglages ci-dessous (ton, niveau du récit, longueur des réponses…) restent les tiens : le MJ Claude les suit aussi pendant la campagne.</p>';
+    }
+    el.innerHTML = h + '</div>';
+  } catch (err) { el.innerHTML = ''; }
+}
+function campJouerHTML(ou) {
+  if (S.config.mode !== 'ia') return '';
+  const F = S.campFin, M = S.mjCamp, dis = ui.busy ? ' disabled' : '';
+  if (F && ou === 'bas') {
+    const der = F.ch >= F.total, nx = der ? null : campChapitre(F.id, F.ch + 1), nxe = nx && bibGet(nx.id), ok = !!(nxe && nxe.scenario);
+    let h = '<div class="banner stack" style="gap:6px;margin:12px 0"><b>✓ ' + esc(F.nom) + ' · chapitre ' + F.ch + ' terminé : ' + esc(FIN_COURT[F.fin] || F.fin) + '</b>';
+    h += '<span>' + (der ? 'C\'est la fin de la campagne ! Tout est noté dans le registre.' : 'C\'est noté dans le registre.' + (ok ? '' : ' Le chapitre ' + (F.ch + 1) + ' n\'est pas encore dans la Table : importe-le, puis reviens ici.')) + '</span><div class="row">';
+    if (ok) h += '<button class="btn primary" data-cpj="suite"' + dis + '>▶ Chapitre ' + (F.ch + 1) + ' : ' + esc(campTitreCourt(nx)) + '</button>';
+    h += '<button class="btn small ghost" data-cpj="corr">Corriger la fin</button><button class="btn small ghost" data-cpj="ok">Fermer</button></div>';
+    if (ui.campCorr) h += '<div class="row"><span class="muted">La bonne fin :</span>' + ['victoire', 'mitigee', 'defaite'].map(k => '<button class="btn small' + (k === F.fin ? ' primary' : '') + '" data-cpj="fin:' + k + '">' + FIN_COURT[k] + '</button>').join('') + '</div>';
+    return h + '</div>';
+  }
+  if (M && ou === 'haut') {
+    let h = '<div class="banner stack" style="gap:6px;margin-bottom:12px;font-size:.95rem"><div class="row" style="justify-content:space-between"><span>🎙 ' + esc(M.nom) + ' · chapitre ' + M.ch + ' en cours. Le MJ Claude notera la fin tout seul.</span><button class="btn small ghost" data-cpj="noter">Il a oublié ? Noter la fin</button></div>';
+    if (ui.campNoter) h += '<div class="row">' + ['victoire', 'mitigee', 'defaite'].map(k => '<button class="btn small" data-cpj="finm:' + k + '">' + FIN_COURT[k] + '</button>').join('') + '</div>';
+    return h + '</div>';
+  }
+  return '';
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest || !t.closest('#campPrep')) return;
+  if (t.name === 'jeuType') { S.config.jeu = t.value; ui.campMsg = ''; save(); renderCampPrep(); }
+  else if (t.dataset.cp === 'camp') { S.config.campChoix = t.value; ui.campCh = 0; ui.campConf = ''; save(); renderCampPrep(); }
+  else if (t.dataset.cp === 'ch') { ui.campCh = parseInt(t.value, 10) || 0; ui.campConf = ''; renderCampPrep(); }
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button[data-cp], button[data-cpj]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.cp) {
+    const a = b.dataset.cp, act = a.split(':')[0], id = a.slice(a.indexOf(':') + 1);
+    if (act === 'mj') { if (scHasContent() && !S.scenario.campagne && ui.campConf !== id) { ui.campConf = id; renderCampPrep(); return; } campLancerMJ(id); return; }
+    if (act === 'mjok') { campLancerMJ(id); return; }
+    if (act === 'non') { ui.campConf = ''; renderCampPrep(); return; }
+    if (act === 'sansia') { regClick('jouer:' + id); return; }
+    if (act === 'reg') { regClick('ouvrir:' + id); return; }
+    return;
+  }
+  const a = b.dataset.cpj, act = a.split(':')[0], v = a.slice(a.indexOf(':') + 1);
+  if (act === 'suite') { if (!ui.busy) campSuivant(); return; }
+  if (act === 'corr') ui.campCorr = !ui.campCorr;
+  if (act === 'fin') { campCorriger(v); ui.campCorr = false; }
+  if (act === 'ok') S.campFin = null;
+  if (act === 'noter') ui.campNoter = !ui.campNoter;
+  if (act === 'finm') campFinMJ(v);
+  save(); renderJouer();
+}, true);
 function regRerender() {
   if (ui.tab === 'jouer') renderJouer(); else if (ui.tab === 'sansia') renderSansIA(); else if (ui.tab === 'atelier') renderAtelier();
 }
@@ -9145,7 +9291,7 @@ function regClick(a) {
   if (act === 'fermer') { ui.reg = ''; ui.regConf = ''; }
   if (act === 'non') { ui.regConf = ''; ui.regReset = ''; }
   if (act === 'mj') { const a2 = AVENTURES.find(x => x.id === id); if (a2) { bibCharger(id); ui.reg = a2.campagne ? a2.campagne.id : ui.reg; ui.atStatus = 'Chapitre ' + (a2.campagne ? a2.campagne.chapitre : '') + ' chargé pour le MJ Claude : relis le scénario, puis lance la partie dans l\'onglet Jouer. L\'XP donnée par le MJ s\'ajoutera au registre.'; } return; }
-  if (act === 'finmj') { const M = S.mjCamp, R = M && reg[M.id]; if (R) { const x = R.chapitres[M.ch] = R.chapitres[M.ch] || {}; x.fin = id; x.date = Date.now(); x.mode = 'mj'; R.cur = M.ch; R.maj = Date.now(); regSauver(); } S.mjCamp = null; save(); }
+  if (act === 'finmj') { campFinMJ(id); save(); }
   if (act === 'rangup') { const R = reg[ui.reg]; const P = R && R.prog && R.prog[id]; if (P) { const s = RG_ORDRE[RG_ORDRE.indexOf(P.rang) + 1]; if (s) { P.rang = s; P.xp = 0; R.maj = Date.now(); regSauver(); } } }
   if (act === 'reset') { ui.regReset = id; regRerender(); regVoirCarte(); return; }
   if (act === 'resetok') { const R = reg[id]; ui.regReset = ''; if (R) { R.archives = (R.archives || []).concat([{ date: Date.now(), cur: R.cur, jour: R.jour, rang: R.rang, notes: R.notes, chapitres: R.chapitres, prog: R.prog }]).slice(-10); R.cur = 0; R.jour = ''; R.rang = ''; R.notes = ''; R.chapitres = {}; R.prog = {}; R.maj = Date.now(); regSauver(); } }
