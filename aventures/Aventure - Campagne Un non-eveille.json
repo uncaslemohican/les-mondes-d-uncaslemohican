@@ -1,7 +1,7 @@
 {
  "app": "bibliotheque-aventures",
  "version": 1,
- "exportedAt": "2026-12-13T16:09:25+00:00",
+ "exportedAt": "2026-12-13T18:16:16+00:00",
  "aventures": [
   {
    "id": "av-mxi4gxsgg4tk2",
@@ -32034,6 +32034,2437 @@
      }
     }
    ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-48",
+   "titre": "Un non-éveillé — Chapitre 48 : La criarde reine",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Au lendemain du rang B, le donjon se tait : des monstres de rang A, les étouffeurs, mangent tous les sons de la forêt de pierre. Sur le plateau, le joueur a posé trois grandes pièces autour de celle de Thomas. Écho crie plus fort que le silence et devient criarde reine, rang B. Dehors, le Cercle chasse Rodrigue du camp ; Ilse Varga le garde sous son nom. Début de l'arc A.",
+   "notes": "Chapitre 48 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang A ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "La criarde reine",
+    "accroche": "Jours 839 à 856 : au début de l'arc A, des étouffeurs de rang A mangent tous les sons de la forêt de pierre ; Écho se dépasse et devient criarde reine.",
+    "enjeu": "Rendre sa voix au donjon, et voir Écho devenir reine.",
+    "antagoniste": "Les étouffeurs (rang A, pv 40 ; 50 si les héros n'ont pas compris), formes pâles sans bouche collées aux troncs de pierre, qui mangent les sons.",
+    "fils": "Début de l'arc A (les monstres rattrapent les héros). Au dôme, le joueur a posé trois pièces de rang A autour de celle de Thomas : un oiseau sans bouche, un serpent, un loup enchaîné ; elles visent ses bêtes. Nouvelle page du livre : « Règle. Quand une pièce monte d'un rang, la table monte avec elle. » Les étouffeurs : rang A ; capacités : silence (plus aucun son dans une zone), étreinte ; point faible : le cri trop fort (un son qu'ils ne peuvent pas avaler les fait crever). Écho, criarde hurleuse de rang C depuis le chapitre 41, crie sans voix jusqu'à saigner du bec et mue : « Criarde reine. Rang B » (plumes blanches et argent, crête droite). Son cri brise le silence, et les criardes sauvages de la forêt de pierre lui obéissent : elles deviennent des sentinelles autour du campement. Dehors : le Cercle retire Rodrigue du camp du portail ; Ilse Varga le prend dans sa propre équipe (« Vous restez. Sous mon nom. »). Thomas compte comme rang B : les monstres de rang A rapportent 600 XP et permettent de choisir une capacité. Thomas : niveau 1 à 3.",
+    "denouements": "Victoire : les étouffeurs crèvent, capacité choisie (silence ou étreinte), Écho devient criarde reine (rang B), les sons reviennent ; sur le plateau, l'oiseau sans bouche est couché. Défaite : Écho évolue quand même, mais la forêt reste muette et le silence avance ; le chapitre 49 commence avec des poches de silence dans le donjon.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros ne trouvent pas le point faible, Écho mue au premier danger mortel pour Thomas et son nouveau cri fait crever les étouffeurs proches.",
+    "scenes": [
+     {
+      "titre": "Le silence",
+      "type": "Exploration",
+      "lieu": "Le campement",
+      "objectif": "Comprendre ce qui se passe",
+      "obstacles": "",
+      "aLire": "Plus une goutte qui tombe, plus de vent dans les galeries.",
+      "indices": "Même Écho est muette",
+      "issues": "Suivre Écho ou monter au dôme",
+      "recompense": ""
+     },
+     {
+      "titre": "Trois pièces",
+      "type": "Exploration",
+      "lieu": "Le dôme",
+      "objectif": "Lire le plateau",
+      "obstacles": "",
+      "aLire": "« Règle. Quand une pièce monte d'un rang, la table monte avec elle. »",
+      "indices": "Les pièces visent les bêtes",
+      "issues": "Début de l'arc A",
+      "recompense": ""
+     },
+     {
+      "titre": "Les étouffeurs",
+      "type": "Combat",
+      "lieu": "La forêt de pierre",
+      "objectif": "Trouver le point faible",
+      "obstacles": "Esprit 14, puis combat (pv 40 ; 50 sans le point faible)",
+      "aLire": "Des formes pâles et sans bouche, collées à la pierre, qui respirent le bruit.",
+      "indices": "Point faible : le cri trop fort",
+      "issues": "Choix : silence ou étreinte",
+      "recompense": "Cristal d'étouffeur"
+     },
+     {
+      "titre": "La criarde reine",
+      "type": "Combat",
+      "lieu": "La forêt de pierre",
+      "objectif": "",
+      "obstacles": "",
+      "aLire": "« Criarde reine. Rang B. »",
+      "indices": "",
+      "issues": "Écho évolue",
+      "recompense": "Écho, rang B"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le camp du portail, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« Vous restez. Sous mon nom. »",
+      "indices": "",
+      "issues": "Rodrigue rejoint l'équipe de Varga",
+      "recompense": ""
+     },
+     {
+      "titre": "Les sentinelles",
+      "type": "Repos",
+      "lieu": "Le campement",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Les criardes sauvages se perchent autour du campement et ne repartent plus.",
+      "indices": "",
+      "issues": "Restent le serpent et le loup enchaîné",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Écho",
+      "role": "Criarde apprivoisée",
+      "apparence": "Après sa mue, une grande criarde aux plumes blanches et argent, une crête de plumes droites sur la tête",
+      "veut": "Que Thomas ne soit jamais seul dans le silence",
+      "sait": "",
+      "secret": "",
+      "reactions": "Crie dès que le danger approche ; les criardes sauvages lui obéissent",
+      "voix": "Un cri qui fait vibrer la pierre",
+      "combat": "Rang B (criarde reine) ; cri brise-silence, appel des criardes",
+      "repliques": ""
+     },
+     {
+      "nom": "Les étouffeurs",
+      "role": "Monstres de rang A",
+      "apparence": "Formes pâles, sans bouche ni yeux, collées aux troncs de pierre ; elles gonflent en mangeant les sons",
+      "veut": "Le silence",
+      "sait": "",
+      "secret": "Point faible : le cri trop fort",
+      "reactions": "Enlacent tout ce qui fait du bruit",
+      "voix": "Aucune",
+      "combat": "Rang A, pv 40 ; capacités : silence, étreinte",
+      "repliques": ""
+     },
+     {
+      "nom": "Ilse Varga",
+      "role": "Chasseuse du Cercle, sortie d'un donjon fermé",
+      "apparence": "La quarantaine, cheveux gris coupés court",
+      "veut": "Protéger ceux qui attendent",
+      "sait": "Ce que c'est d'attendre trois ans",
+      "secret": "Un récolteur l'a attendue à Debrecen",
+      "reactions": "Pose une carte sur la table",
+      "voix": "Sèche, avec un accent",
+      "combat": "",
+      "repliques": "« Vous restez. Sous mon nom. »"
+     },
+     {
+      "nom": "Rodrigue",
+      "role": "Ancien chef d'équipe de Thomas",
+      "apparence": "La cinquantaine, un carton dans les bras",
+      "veut": "Rester près du portail",
+      "sait": "",
+      "secret": "",
+      "reactions": "Regarde le portail avant de répondre",
+      "voix": "Grave",
+      "combat": "",
+      "repliques": ""
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La forêt de pierre",
+      "details": "Envahie par les étouffeurs",
+      "aLire": "Le silence s'y étend comme une brume ; sur les troncs, des formes pâles qui respirent le bruit.",
+      "dangers": "Étouffeurs"
+     },
+     {
+      "nom": "Le dôme",
+      "details": "Le plateau",
+      "aLire": "Trois grandes pièces autour de la vôtre : un oiseau sans bouche, un serpent, un loup enchaîné.",
+      "dangers": ""
+     },
+     {
+      "nom": "Le camp du portail, Cayenne",
+      "details": "Rodrigue chassé, puis gardé",
+      "aLire": "Un badge qui ne passe plus, un carton, une carte posée sur la table.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal d'étouffeur",
+      "description": "Cristal pâle et mat ; quand on le tient, on n'entend plus rien",
+      "effet": "Énergie de rang A",
+      "ou": "Dans le grand étouffeur",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Plume de criarde reine",
+      "description": "Une plume blanche et argent tombée pendant la mue",
+      "effet": "Glissée dans une potion, elle protège un moment du silence",
+      "ou": "Au pied de l'arbre de pierre",
+      "valeur": "Rare"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [
+      {
+       "l": "Suivre Écho",
+       "to": 2
+      },
+      {
+       "l": "Monter d'abord au dôme",
+       "to": 3
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 839. Vous vous réveillez dans un silence complet. Plus une goutte qui tombe, plus de vent dans les galeries. Vous appelez Écho : aucun son ne sort de votre gorge. Écho tourne au-dessus du campement, le bec grand ouvert, muette elle aussi. La veille, au dôme, la main du joueur a posé trois grandes pièces autour de la vôtre. Des pièces de rang A."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 2,
+     "suite": "test",
+     "test": {
+      "dd": 14,
+      "ko": 5,
+      "l": "Comprendre de quoi ils se nourrissent",
+      "ok": 4,
+      "stat": "esprit"
+     },
+     "txt": "Écho vous mène à la forêt de pierre. Le silence s'y étend comme une brume. Sur les troncs, des formes pâles et sans bouche, collées à la pierre, qui gonflent doucement. Elles respirent le bruit. « Étouffeurs. Rang A. Capacités : silence, étreinte. Point faible : ??? »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Suivre Écho",
+       "to": 2
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Au dôme. Trois pièces nouvelles entourent la vôtre : un oiseau sans bouche, un serpent, un loup enchaîné. Elles ne regardent pas votre pièce. Elles regardent les petites pièces de vos bêtes. Sur le livre, une page s'est écrite cette nuit : « Règle. Quand une pièce monte d'un rang, la table monte avec elle. » Ce que vous avez laissé derrière vous aux rangs d'avant vous rattrape."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Étouffeur pv 40",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 4,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Un caillou tombe : l'étouffeur le plus proche gonfle. Écho ouvre le bec, et cette fois un cri passe, minuscule : l'étouffeur tremble, comme trop plein. Ils mangent les sons, mais un son trop fort, ils ne peuvent pas l'avaler. « Point faible : le cri trop fort. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Étouffeur pv 50",
+      "ko": 7,
+      "ok": 6
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 5,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous frappez sans comprendre. La Lame De Chastes s'enfonce dans la chair pâle sans un bruit. Un bras sans os s'enroule autour de votre poitrine. Vous ne respirez plus. Vous ne criez pas."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir le silence",
+       "to": 8
+      },
+      {
+       "l": "Choisir l'étreinte",
+       "to": 9
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 600, objet Cristal d'étouffeur (rang A)",
+     "lieu": "",
+     "n": 6,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'étouffeur se dégonfle et tombe. Mais derrière lui, le plus grand de tous se détache d'un tronc et vous enlace. Tout devient silence, même votre cœur. Écho plonge. Elle crie : rien. Elle crie encore, plus fort, jusqu'à ce que son bec saigne. Puis ses plumes grises tombent par poignées et repoussent, blanches et argent, une crête de plumes droites sur la tête. Son cri éclate, si fort que la pierre vibre. L'étouffeur crève comme une bulle. « Criarde reine. Rang B. » Écho a évolué. Vous mangez ce qui reste : ça n'a aucun goût, aucun bruit. « Étouffeur. Capacités : silence, étreinte. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -4",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Les étouffeurs vous traînent vers les troncs. Écho crie sans voix, encore et encore, et mue au-dessus de vous : « Criarde reine. Rang B. » Son premier cri vous libère. Vous fuyez, sourd, à moitié étouffé. La forêt reste muette derrière vous."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : silence (faible). » Quelques instants, plus aucun son autour de vous : ni vos pas, ni votre souffle."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : étreinte (faible). » Une fois par combat, vous immobilisez un ennemi le temps d'un coup."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Le badge de Rodrigue ne passe plus au camp du portail. Un soldat lui dit qu'il est « retiré de l'équipe ». Ordre du Cercle. Il range ses affaires dans un carton quand Ilse Varga entre. Elle pose une carte sur la table. « À Debrecen, j'avais un récolteur comme vous. Il m'a attendue trois ans. Vous restez. Sous mon nom. » Rodrigue regarde le portail. Il reste."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Le Cercle retire Rodrigue du camp du portail. Ilse Varga le reprend aussitôt dans son équipe. « Vous restez. Sous mon nom. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 12,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 856. « Niveau 3. » Écho trône sur le dôme, blanche et argent. Quand elle appelle, les criardes sauvages de la forêt de pierre viennent se percher autour du campement et ne repartent plus : des sentinelles partout. Les sons sont revenus. Sur le plateau, la pièce de l'oiseau sans bouche est couchée. Restent le serpent, près des citernes, et le loup enchaîné. Fin du chapitre 48."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "defaite",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 856. « Niveau 2. » Écho a évolué, mais la forêt de pierre est toujours muette, et le silence gagne une galerie par jour. Sur le plateau, l'oiseau sans bouche est toujours debout. Fin du chapitre 48."
+    }
+   ],
+   "createdAt": 1797185776748,
+   "updatedAt": 1797185776748,
+   "carte": null,
+   "campagne": {
+    "chapitre": 48,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une poche de silence vous tombe dessus dans une galerie : un petit étouffeur au plafond.",
+     "ennemis": "Petit étouffeur pv 30",
+     "gains": "",
+     "ok": {
+      "gains": "xp 300",
+      "txt": "Écho crie ; il éclate comme une bulle."
+     },
+     "ko": {
+      "gains": "pv -3",
+      "txt": "Il vous serre la gorge jusqu'à ce que vous l'arrachiez."
+     }
+    },
+    {
+     "txt": "Les criardes sauvages crient toutes en même temps, en pleine nuit.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Comprendre l'alerte"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 10",
+      "txt": "Elles montrent un étouffeur qui rampe vers le campement ; Écho le fait crever."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Vous ne comprenez pas ; il vous enlace dans votre sommeil, un instant."
+     }
+    },
+    {
+     "txt": "Au pied d'un arbre de pierre, une plume blanche et argent tombée pendant la mue d'Écho.",
+     "gains": "objet Plume de criarde reine"
+    },
+    {
+     "txt": "Écho, depuis sa mue, veut dormir sur votre épaule comme avant. Elle est trois fois plus lourde.",
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "La porter quand même"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Vous tenez debout ; elle gronde de plaisir."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Vous tombez à la renverse ; elle a l'air vexée."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-49",
+   "titre": "Un non-éveillé — Chapitre 49 : Nacre",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Dans la grande citerne où la Reine est morte, Thomas trouve un œuf de vouivre. L'anguille-tonnerre, monstre de rang A, veut le dévorer. Remous la tire hors de l'eau sous les éclairs et devient happeur abyssal, rang B. L'œuf éclôt : Nacre, une jeune vouivre, entre dans la ménagerie (8 sur 12). Dehors, Amanda prépare son épreuve de rang A.",
+   "notes": "Chapitre 49 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang A ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "Nacre",
+    "accroche": "Jours 857 à 874 : Thomas trouve un œuf de vouivre dans la grande citerne ; l'anguille-tonnerre, rang A, veut le dévorer ; Remous évolue et l'œuf éclôt.",
+    "enjeu": "Sauver l'œuf de la Reine, et que Remous devienne assez fort pour la foudre.",
+    "antagoniste": "L'anguille-tonnerre (rang A, pv 44 ; 60 si on la combat dans l'eau), anguille longue comme un pont, couverte d'étincelles bleues.",
+    "fils": "Sur le plateau, la pièce du serpent a glissé vers les citernes. Dans la grande citerne (chapitre 40), un œuf de vouivre nacré, laissé par la Reine. L'anguille-tonnerre : rang A ; capacités : décharge, tourbillon ; point faible : hors de l'eau (sa foudre faiblit dès qu'elle quitte l'eau). Remous, happeur des profondeurs de rang C depuis le chapitre 42, la tire par la queue jusqu'à l'escalier malgré les décharges et mue : « Happeur abyssal. Rang B » (peau bleu nuit, nageoires longues, gueule large comme une porte ; il garde sa poche d'air). L'œuf éclôt au jour 868 : une jeune vouivre blanche à la gemme rose, rang C, qui se lie d'elle-même à Thomas : Nacre, 8e bête (« Ménagerie : 8 sur 12 »). Elle adopte Remous. Au niveau 5, +1 à une caractéristique. Dehors : Amanda s'entraîne pour son épreuve de rang A au portail de Kourou ; Varga : « Au rang A, ils commencent à vous regarder, vous aussi. » Thomas : niveau 3 à 5.",
+    "denouements": "Victoire : l'anguille meurt hors de l'eau, capacité choisie (décharge ou tourbillon), Remous devient happeur abyssal (rang B), Nacre rejoint la ménagerie ; le serpent est couché sur le plateau. Défaite : l'anguille replonge, blessée ; Remous a évolué et Nacre est née quand même ; l'anguille reviendra.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si les héros combattent dans l'eau sans comprendre, Remous les sort de la citerne et tire l'anguille derrière lui : sur les marches, ses éclairs s'éteignent.",
+    "scenes": [
+     {
+      "titre": "L'œuf",
+      "type": "Exploration",
+      "lieu": "La grande citerne",
+      "objectif": "Trouver ce qui inquiète Remous",
+      "obstacles": "",
+      "aLire": "Un œuf large comme un bouclier, nacré, encore tiède.",
+      "indices": "« Œuf de vouivre. Rang : ??? »",
+      "issues": "Prendre l'œuf ou guetter",
+      "recompense": ""
+     },
+     {
+      "titre": "L'anguille-tonnerre",
+      "type": "Combat",
+      "lieu": "La grande citerne",
+      "objectif": "Protéger l'œuf",
+      "obstacles": "Esprit 14, puis combat (pv 44 ; 60 dans l'eau)",
+      "aLire": "Des étincelles courent sur sa peau.",
+      "indices": "Point faible : hors de l'eau",
+      "issues": "Choix : décharge ou tourbillon",
+      "recompense": "Cristal de l'anguille"
+     },
+     {
+      "titre": "Le happeur abyssal",
+      "type": "Combat",
+      "lieu": "L'escalier de la citerne",
+      "objectif": "",
+      "obstacles": "",
+      "aLire": "« Happeur abyssal. Rang B. »",
+      "indices": "",
+      "issues": "Remous évolue",
+      "recompense": "Remous, rang B"
+     },
+     {
+      "titre": "Nacre",
+      "type": "Repos",
+      "lieu": "Le campement",
+      "objectif": "L'éclosion",
+      "obstacles": "",
+      "aLire": "Une petite vouivre blanche, une minuscule gemme rose sur le front.",
+      "indices": "",
+      "issues": "Ménagerie : 8 sur 12",
+      "recompense": "Nacre"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le camp du portail, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« Au rang A, ils commencent à vous regarder, vous aussi. »",
+      "indices": "",
+      "issues": "Amanda prête pour Kourou",
+      "recompense": ""
+     },
+     {
+      "titre": "Le berceau",
+      "type": "Repos",
+      "lieu": "Le dôme",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Nacre dort dans la poche d'air de Remous.",
+      "indices": "",
+      "issues": "Reste le loup enchaîné",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Remous",
+      "role": "Happeur apprivoisé",
+      "apparence": "Après sa mue, un happeur bleu nuit aux longues nageoires, une gueule large comme une porte, une poche d'air sous la gorge",
+      "veut": "Protéger Thomas et Nacre",
+      "sait": "",
+      "secret": "",
+      "reactions": "Deux notes descendantes avant de plonger",
+      "voix": "Deux notes descendantes",
+      "combat": "Rang B (happeur abyssal) ; traîne, plonge, résiste à la foudre",
+      "repliques": ""
+     },
+     {
+      "nom": "Nacre",
+      "role": "Jeune vouivre, 8e bête de la ménagerie",
+      "apparence": "Une petite vouivre blanche et nacrée, longue comme un bras, une gemme rose sur le front",
+      "veut": "Dormir contre Remous et mordre les doigts",
+      "sait": "",
+      "secret": "Fille de la Reine des citernes",
+      "reactions": "Mord d'abord, se roule en boule ensuite",
+      "voix": "Un sifflement aigu",
+      "combat": "Rang C (jeune vouivre) ; morsure engourdissante, nage",
+      "repliques": ""
+     },
+     {
+      "nom": "L'anguille-tonnerre",
+      "role": "Monstre de rang A",
+      "apparence": "Une anguille longue comme un pont, couverte d'étincelles bleues, gueule ronde",
+      "veut": "Dévorer l'œuf",
+      "sait": "",
+      "secret": "Point faible : hors de l'eau",
+      "reactions": "Plonge dès qu'elle est blessée",
+      "voix": "Un crépitement",
+      "combat": "Rang A, pv 44 ; capacités : décharge, tourbillon",
+      "repliques": ""
+     },
+     {
+      "nom": "Amanda Furlong",
+      "role": "Meilleure amie de Thomas, prêtresse de rang B",
+      "apparence": "Jeune femme, regard dur, bâton de prêtresse",
+      "veut": "Passer rang A",
+      "sait": "",
+      "secret": "",
+      "reactions": "S'entraîne jusqu'à la nuit",
+      "voix": "Brève",
+      "combat": "",
+      "repliques": "« Qu'ils regardent. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La grande citerne",
+      "details": "L'ancien domaine de la Reine",
+      "aLire": "Au fond, dans un nid d'os noyés, quelque chose brille.",
+      "dangers": "L'anguille-tonnerre"
+     },
+     {
+      "nom": "Le campement",
+      "details": "L'éclosion",
+      "aLire": "L'œuf posé près du feu se fend d'un coup.",
+      "dangers": ""
+     },
+     {
+      "nom": "Le camp du portail, Cayenne",
+      "details": "Amanda s'entraîne",
+      "aLire": "Au fond du camp, à la nuit tombée, le bâton d'Amanda qui siffle dans l'air.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal de l'anguille",
+      "description": "Cristal bleu où dansent encore des étincelles",
+      "effet": "Énergie de rang A",
+      "ou": "Dans la gorge de l'anguille-tonnerre",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Coquille de nacre",
+      "description": "Les morceaux de l'œuf de Nacre, durs comme de la pierre",
+      "effet": "Avec l'écaille de nacre, de quoi faire une armure de rang B",
+      "ou": "Au campement",
+      "valeur": "Rare"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [
+      {
+       "l": "Prendre l'œuf",
+       "to": 2
+      },
+      {
+       "l": "Le laisser et guetter",
+       "to": 3
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 857. Sur le plateau, la pièce du serpent a glissé vers les citernes. Remous tourne en rond dans sa ménagerie et refuse de manger. Vous descendez à la grande citerne, là où la Reine est morte. Au fond, dans un nid d'os noyés, quelque chose brille : un œuf large comme un bouclier, nacré, encore tiède. « Œuf de vouivre. Rang : ??? »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Faire face",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous soulevez l'œuf. Il est lourd et chaud contre votre poitrine. Derrière vous, l'eau noire se met à crépiter, comme de la graisse dans une poêle. Quelque chose d'énorme s'est réveillé parce que l'œuf a bougé."
+    },
+    {
+     "choix": [
+      {
+       "l": "Faire face",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous vous cachez derrière une colonne, Remous à vos pieds. À la nuit, une forme longue tourne autour du nid. Son corps lance des éclairs bleus dans l'eau. Elle ouvre une gueule ronde au-dessus de l'œuf."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "test",
+     "test": {
+      "dd": 14,
+      "ko": 6,
+      "l": "Trouver son point faible",
+      "ok": 5,
+      "stat": "esprit"
+     },
+     "txt": "Une anguille longue comme un pont sort la tête de l'eau. Des étincelles courent sur sa peau. « Anguille-tonnerre. Rang A. Capacités : décharge, tourbillon. Point faible : ??? » Remous gronde, deux notes descendantes. Dans l'eau, il est chez lui. Mais l'eau, c'est là où frappe la foudre."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Anguille-tonnerre pv 44",
+      "ko": 8,
+      "ok": 7
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 5,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Chaque fois qu'elle sort la tête de l'eau, ses étincelles faiblissent. Elle a besoin de l'eau pour tenir sa foudre. « Point faible : hors de l'eau. » Il faut la sortir de la citerne. Remous a compris aussi. Il plonge, attrape sa queue et tire vers l'escalier. Les décharges le frappent encore et encore. Il ne lâche pas. Ses nageoires s'allongent, sa peau devient bleu nuit, sa gueule s'élargit. « Happeur abyssal. Rang B. » Remous a évolué. Il traîne l'anguille sur les marches."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Anguille-tonnerre pv 60",
+      "ko": 8,
+      "ok": 7
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 6,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous attaquez dans l'eau. La décharge vous traverse les jambes. L'anguille vise l'œuf ; Remous se jette entre eux et prend la foudre à votre place, une fois, deux fois. À la troisième, il grandit d'un coup, bleu nuit, la gueule large comme une porte. « Happeur abyssal. Rang B. » Remous a évolué."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir la décharge",
+       "to": 9
+      },
+      {
+       "l": "Choisir le tourbillon",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 600, objet Cristal de l'anguille (rang A)",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Sur les marches, hors de l'eau, l'anguille se tord et s'éteint. Au fond de sa gorge, un cristal bleu où dansent encore des étincelles. Vous mangez sa chair ; elle vous pique la langue. « Anguille-tonnerre. Capacités : décharge, tourbillon. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "L'éclosion",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -5",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "L'anguille vous projette contre une colonne et replonge tout au fond de la citerne, blessée. Remous vous ramène sur l'escalier. L'œuf est là, dans sa gueule, intact."
+    },
+    {
+     "choix": [
+      {
+       "l": "L'éclosion",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : décharge (faible). » Une étincelle court sur votre arme et sonne l'ennemi touché."
+    },
+    {
+     "choix": [
+      {
+       "l": "L'éclosion",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : tourbillon (faible). » Vous faites tourner l'eau ou l'air autour de vous et repoussez ce qui approche."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 868. L'œuf, posé près du feu, se fend. Une petite vouivre en sort, blanche et nacrée, une minuscule gemme rose sur le front. Elle vous mord le doigt, puis va se rouler en boule contre Remous, qui ne bouge plus d'un pouce. « Jeune vouivre. Rang C. Dompter ? » Le lien se fait tout seul. Vous l'appelez Nacre. « Ménagerie : 8 sur 12. » Quelques jours plus tard : « Niveau 5. +1 à une caractéristique. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 868. L'œuf se fend près du feu. Une petite vouivre nacrée en sort et se colle à Remous. « Jeune vouivre. Rang C. » Vous l'appelez Nacre. « Ménagerie : 8 sur 12. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Amanda s'entraîne au fond du camp, tous les soirs, jusqu'à la nuit. Dans une semaine, le portail de Kourou, rang A : son épreuve. Rodrigue lui apporte des biscuits au coco ; elle n'y touche pas. Ilse Varga s'assoit à côté d'elle. « Au rang A, ils commencent à vous regarder, vous aussi. » Amanda serre son bâton. « Qu'ils regardent. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Amanda prépare son épreuve de rang A, au portail de Kourou. Varga la prévient : « Au rang A, ils commencent à vous regarder, vous aussi. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 15,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 874. « Niveau 5. » Nacre dort dans la poche d'air de Remous, sous l'eau, comme dans un berceau. Sur le plateau, la pièce du serpent est couchée. Il reste le loup enchaîné, tourné vers la petite pièce de Cendre. Fin du chapitre 49."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "defaite",
+     "gains": "",
+     "lieu": "",
+     "n": 16,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 874. « Niveau 4. » Nacre dort contre Remous. Mais la nuit, au fond de la grande citerne, l'eau crépite encore : l'anguille-tonnerre guérit. Sur le plateau, le serpent est toujours debout. Fin du chapitre 49."
+    }
+   ],
+   "createdAt": 1797185776749,
+   "updatedAt": 1797185776749,
+   "carte": null,
+   "campagne": {
+    "chapitre": 49,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une petite anguille à étincelles remonte un canal jusqu'au campement.",
+     "ennemis": "Anguille à étincelles pv 30",
+     "gains": "",
+     "ok": {
+      "gains": "xp 300",
+      "txt": "Remous la sort de l'eau d'un coup de gueule."
+     },
+     "ko": {
+      "gains": "pv -2",
+      "txt": "Elle vous électrise la main."
+     }
+    },
+    {
+     "txt": "Nacre a disparu. On l'entend siffler quelque part dans les galeries.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "La retrouver par le lien"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 10",
+      "txt": "Elle s'est coincée dans un tuyau, très contente d'elle."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Remous la ramène dans sa gueule, deux heures plus tard."
+     }
+    },
+    {
+     "txt": "Les morceaux de l'œuf, près du feu, sont durs comme de la pierre.",
+     "gains": "objet Coquille de nacre"
+    },
+    {
+     "txt": "Nacre vous mord le doigt pour avoir à manger. Le doigt s'engourdit.",
+     "test": {
+      "stat": "corps",
+      "dd": 12,
+      "l": "Ne pas lâcher la poêle"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Vous finissez le repas d'une main."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Le repas finit dans le feu."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-50",
+   "titre": "Un non-éveillé — Chapitre 50 : La chaîne",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Un bruit de chaînes résonne la nuit : le Meneur de chaînes, rang A, veut reprendre Cendre et remettre sa marque sur lui. Par le lien partagé, Thomas tient Cendre ; le loup brise la chaîne et devient loup d'éclipse, rang B. Dehors, au portail de Kourou, Amanda passe rang A ; l'homme en gris l'applaudit : « Vous voilà sur la table. »",
+   "notes": "Chapitre 50 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang A ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "La chaîne",
+    "accroche": "Jours 875 à 892 : le Meneur de chaînes, rang A, veut remettre sa marque sur Cendre ; Thomas le retient par le lien partagé et Cendre évolue. Dehors, Amanda passe rang A.",
+    "enjeu": "Garder Cendre, que le Cercle avait marqué, et le voir choisir Thomas.",
+    "antagoniste": "Le Meneur de chaînes (rang A, pv 46 ; 60 si le lien s'est cassé), géant voûté qui tient des dizaines de loups de suie marqués au bout de ses chaînes, une marque à trois cercles sur la poitrine.",
+    "fils": "Sur le plateau, le loup enchaîné s'approche de la pièce de Cendre ; la vieille cicatrice de marque de Cendre (chapitre 31) noircit. Le Meneur de chaînes : rang A ; capacités : marque (remet la marque sur une bête), chaîne de meute ; point faible : les chaînes (chaque chaîne cassée l'affaiblit, chaque loup libéré le fait reculer). Il porte la marque à trois cercles : celle du Cercle et du livre. Cendre, loup d'ombre de rang C depuis le chapitre 44, est repris par la chaîne ; Thomas le tient par le lien partagé (Esprit 15) ; Cendre plonge dans sa propre ombre, casse la chaîne et mue : « Loup d'éclipse. Rang B » (noir au contour d'argent, la marque effacée pour de bon). Dehors : au portail de Kourou (rang A), Amanda passe son épreuve avec l'équipe de Mathis : « Amanda Furlong. Rang : A. » L'homme en gris l'applaudit : « Vous voilà sur la table. » Sur le plateau, une petite pièce nouvelle apparaît au bord de la table, hors du plateau : une femme avec un bâton. Thomas : niveau 5 à 7.",
+    "denouements": "Victoire : le Meneur meurt, les loups de suie sont libres, capacité choisie (marque ou chaîne de meute), Cendre devient loup d'éclipse (rang B) ; le loup enchaîné est couché sur le plateau. Défaite : le Meneur recule dans l'ombre avec ses loups ; Cendre a évolué quand même et reste avec Thomas. Dans les deux cas, Amanda passe rang A.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si le lien se casse et qu'aucun héros ne retient Cendre, Braise se met entre eux ; Cendre se souvient et casse lui-même la chaîne.",
+    "scenes": [
+     {
+      "titre": "Les chaînes",
+      "type": "Exploration",
+      "lieu": "Les galeries",
+      "objectif": "Trouver d'où vient le bruit",
+      "obstacles": "",
+      "aLire": "Au fond des galeries, un bruit de chaînes qu'on traîne.",
+      "indices": "La cicatrice de Cendre fume",
+      "issues": "Suivre par le lien ou attendre",
+      "recompense": ""
+     },
+     {
+      "titre": "Le Meneur de chaînes",
+      "type": "Exploration",
+      "lieu": "La salle des piliers",
+      "objectif": "Voir l'ennemi",
+      "obstacles": "",
+      "aLire": "Des dizaines de chaînes partent de ses poings.",
+      "indices": "Une marque à trois cercles sur sa poitrine",
+      "issues": "Le Meneur attaque",
+      "recompense": ""
+     },
+     {
+      "titre": "Tenir le lien",
+      "type": "Combat",
+      "lieu": "La salle des piliers",
+      "objectif": "Garder Cendre",
+      "obstacles": "Esprit 15",
+      "aLire": "« Loup d'éclipse. Rang B. »",
+      "indices": "Point faible : les chaînes",
+      "issues": "Cendre évolue",
+      "recompense": "Cendre, rang B"
+     },
+     {
+      "titre": "Les loups libres",
+      "type": "Combat",
+      "lieu": "La salle des piliers",
+      "objectif": "Vaincre le Meneur",
+      "obstacles": "Combat (pv 46 ; 60 si le lien a cassé)",
+      "aLire": "Cendre coupe les chaînes une à une.",
+      "indices": "",
+      "issues": "Choix : marque ou chaîne de meute",
+      "recompense": "Cristal du Meneur"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le portail de Kourou",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« Félicitations, mademoiselle Furlong. Vous voilà sur la table. »",
+      "indices": "",
+      "issues": "Amanda rang A",
+      "recompense": ""
+     },
+     {
+      "titre": "Une pièce nouvelle",
+      "type": "Repos",
+      "lieu": "Le dôme",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "Au bord de la table, une femme avec un bâton.",
+      "indices": "",
+      "issues": "Amanda est dans la partie",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "Cendre",
+      "role": "Loup apprivoisé, autrefois marqué par le Cercle",
+      "apparence": "Après sa mue, un grand loup noir au contour bordé d'argent, comme une éclipse",
+      "veut": "Rester avec Thomas, libre",
+      "sait": "L'odeur de son ancienne meute",
+      "secret": "",
+      "reactions": "Grogne contre ce que les autres ne sentent pas",
+      "voix": "Un grondement très bas",
+      "combat": "Rang B (loup d'éclipse) ; marche d'ombre en ombre, coupe les chaînes, flair",
+      "repliques": ""
+     },
+     {
+      "nom": "Le Meneur de chaînes",
+      "role": "Monstre de rang A",
+      "apparence": "Un géant voûté, des dizaines de chaînes aux poings, une marque à trois cercles sur la poitrine",
+      "veut": "Reprendre ses loups",
+      "sait": "Que Cendre lui a appartenu",
+      "secret": "Point faible : les chaînes",
+      "reactions": "Lance une chaîne vers chaque bête domptée",
+      "voix": "Un bruit de maillons traînés",
+      "combat": "Rang A, pv 46 ; capacités : marque, chaîne de meute",
+      "repliques": ""
+     },
+     {
+      "nom": "Amanda Furlong",
+      "role": "Meilleure amie de Thomas, prêtresse",
+      "apparence": "Jeune femme, regard dur, armure fendue après l'épreuve",
+      "veut": "Être devant le portail quand il s'ouvrira",
+      "sait": "",
+      "secret": "",
+      "reactions": "Ne sourit pas devant l'homme en gris",
+      "voix": "Brève",
+      "combat": "Rang A",
+      "repliques": ""
+     },
+     {
+      "nom": "L'homme en gris",
+      "role": "Observateur du Cercle",
+      "apparence": "Costume gris, sourire poli",
+      "veut": "Voir la partie",
+      "sait": "Tout",
+      "secret": "",
+      "reactions": "Applaudit doucement",
+      "voix": "Douce",
+      "combat": "",
+      "repliques": "« Félicitations, mademoiselle Furlong. Vous voilà sur la table. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La salle des piliers",
+      "details": "Le repaire du Meneur",
+      "aLire": "Des piliers noirs de suie, des chaînes tendues entre eux, des yeux de loups dans l'ombre.",
+      "dangers": "Le Meneur de chaînes, loups de suie marqués"
+     },
+     {
+      "nom": "Le portail de Kourou",
+      "details": "L'épreuve d'Amanda",
+      "aLire": "Une plaie violette au milieu de la piste.",
+      "dangers": ""
+     },
+     {
+      "nom": "Le dôme",
+      "details": "Le plateau",
+      "aLire": "Au bord de la table, hors du plateau, une petite pièce nouvelle.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal du Meneur",
+      "description": "Cristal gris enroulé de petits maillons",
+      "effet": "Énergie de rang A",
+      "ou": "Dans la poitrine du Meneur",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Maillon brisé",
+      "description": "Un maillon de la chaîne que Cendre a cassée",
+      "effet": "Porté au cou d'une bête, il la protège d'une marque",
+      "ou": "Dans la salle des piliers",
+      "valeur": "Rare"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [
+      {
+       "l": "Suivre le bruit par les sens de Cendre",
+       "to": 2
+      },
+      {
+       "l": "Attendre au campement, en garde",
+       "to": 3
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 875. Depuis trois nuits, Cendre grogne contre rien. Puis, au fond des galeries, un bruit de chaînes qu'on traîne. La vieille cicatrice de Cendre, là où le Cercle l'avait marqué, noircit et fume. Sur le plateau, le loup enchaîné s'est approché de la petite pièce de Cendre."
+    },
+    {
+     "choix": [
+      {
+       "l": "Faire face",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 10",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous fermez les yeux. Lien partagé. Par le nez de Cendre : de la suie, du fer, et une odeur qu'il connaît, celle de son ancienne meute. Dans une salle de piliers, des loups de suie marqués, enchaînés à un géant voûté. Des dizaines de chaînes partent de ses poings. Sur sa poitrine, une marque à trois cercles. « Meneur de chaînes. Rang A. Capacités : marque, chaîne de meute. Point faible : ??? »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Faire face",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Ils viennent à vous. Les loups de suie marqués encerclent le campement. Ardoise bloque l'entrée, Braise crache le feu. Derrière eux, un géant voûté traîne des dizaines de chaînes. « Meneur de chaînes. Rang A. Capacités : marque, chaîne de meute. Point faible : ??? »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "test",
+     "test": {
+      "dd": 15,
+      "ko": 6,
+      "l": "Tenir le lien avec Cendre",
+      "ok": 5,
+      "stat": "esprit"
+     },
+     "txt": "Le Meneur lance une chaîne. Elle s'enroule autour du cou de Cendre. La marque se rallume sur son épaule. Cendre se tourne vers vous, les crocs à nu, les yeux vides."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Meneur de chaînes pv 46",
+      "ko": 8,
+      "ok": 7
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 5,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous ne lâchez pas le lien. Vous lui montrez tout : le feu du campement, Écho qui crie, Braise contre qui il dort, les 875 jours. Cendre hurle. Il plonge dans sa propre ombre et la chaîne se casse. Quand il ressort, il est plus grand, noir, le contour bordé d'argent, comme la lune quand elle se cache. La marque a disparu. « Loup d'éclipse. Rang B. » Cendre a évolué. Les loups de suie hésitent. Chaque chaîne qui casse fait reculer le Meneur. « Point faible : les chaînes. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Meneur de chaînes pv 60",
+      "ko": 8,
+      "ok": 7
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 6,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le lien se casse. Cendre vous mord le bras. Puis Braise se met entre vous, et Cendre s'arrête, le museau contre la fourrure brûlante de Braise. Il se souvient. Il plonge dans son ombre ; la chaîne casse. « Loup d'éclipse. Rang B. » Cendre a évolué. Mais le Meneur est encore entier."
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir la marque",
+       "to": 9
+      },
+      {
+       "l": "Choisir la chaîne de meute",
+       "to": 10
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 600, objet Cristal du Meneur (rang A)",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cendre passe d'une ombre à l'autre et coupe les chaînes une à une. Les loups de suie, libres, s'enfuient dans le noir. Le Meneur tombe à genoux, les poings vides. La Lame De Chastes finit le travail. Dans sa poitrine, un cristal gris enroulé de petits maillons. Vous mangez ; ça a un goût de fer froid. « Meneur de chaînes. Capacités : marque, chaîne de meute. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 12
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -5",
+     "lieu": "",
+     "n": 8,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le Meneur vous écrase sous ses chaînes, puis recule dans l'ombre en tirant ses loups derrière lui. Cendre reste avec vous, libre, et grogne vers le noir."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 9,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : marque (faible). » Vous marquez un ennemi touché : vous le sentez partout où il va, quelques heures."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 11
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : chaîne de meute (faible). » Quand vous et une de vos bêtes frappez la même cible, le coup fait 1 dégât de plus."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Kourou. Le portail de rang A ressemble à une plaie violette au milieu de la piste. Amanda y entre avec l'équipe de Mathis. Varga attend dehors, les bras croisés ; Rodrigue tient les biscuits au coco. Six heures. Puis Amanda ressort, l'armure fendue, un cristal noir dans la main. Sur sa lettre : « Amanda Furlong. Rang : A. » Rodrigue pleure. Derrière eux, quelqu'un applaudit doucement. L'homme en gris. « Félicitations, mademoiselle Furlong. Vous voilà sur la table. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Kourou. Amanda passe son épreuve et sort du portail de rang A. « Amanda Furlong. Rang : A. » L'homme en gris l'applaudit : « Vous voilà sur la table. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 13,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 892. « Niveau 7. » Cendre dort contre Braise, et son ombre a la forme d'un très grand loup. Sur le plateau, le loup enchaîné est couché. Et au bord de la table, hors du plateau, une petite pièce que vous n'aviez jamais vue : une femme avec un bâton. Fin du chapitre 50."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "defaite",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 892. « Niveau 6. » Cendre a évolué, mais la nuit, on entend encore les chaînes au fond des galeries. Sur le plateau, le loup enchaîné est toujours debout. Au bord de la table, une petite pièce nouvelle : une femme avec un bâton. Fin du chapitre 50."
+    }
+   ],
+   "createdAt": 1797185776750,
+   "updatedAt": 1797185776750,
+   "carte": null,
+   "campagne": {
+    "chapitre": 50,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Un loup de suie encore marqué rôde autour du campement.",
+     "ennemis": "Loup de suie marqué pv 32",
+     "gains": "",
+     "ok": {
+      "gains": "xp 300",
+      "txt": "Cendre lui arrache sa marque ; il s'enfuit, libre."
+     },
+     "ko": {
+      "gains": "pv -2",
+      "txt": "Il vous mord avant de s'enfuir."
+     }
+    },
+    {
+     "txt": "La nuit, Cendre disparaît dans son ombre et ne revient pas.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Le retrouver par le lien partagé"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 10",
+      "txt": "Il garde l'entrée d'une galerie où rôdent des chaînes ; il revient au matin."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Il revient à l'aube, les crocs pleins de rouille."
+     }
+    },
+    {
+     "txt": "Par terre, dans la salle des piliers, un maillon cassé, encore tiède.",
+     "gains": "objet Maillon brisé"
+    },
+    {
+     "txt": "Nacre essaie de dormir dans l'ombre de Cendre et tombe dedans.",
+     "test": {
+      "stat": "agilite",
+      "dd": 12,
+      "l": "La rattraper"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Vous l'attrapez par la queue ; elle vous mord."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Elle ressort de l'ombre d'Ardoise, de l'autre côté du campement, ravie."
+     }
+    }
+   ]
+  },
+  {
+   "id": "av-camp-un-non-eveille-51",
+   "titre": "Un non-éveillé — Chapitre 51 : Ensemble",
+   "monde": "chasseurs",
+   "duree": "1 h",
+   "resume": "Thomas apprend à ses huit bêtes à combattre ensemble. Sur le plateau, le joueur pose une seule grande pièce : le Dévoreur de meutes, rang A, qui casse le lien entre un dompteur et ses bêtes. Toute la ménagerie se bat d'un seul cœur, et Thomas gagne le lien de meute. Dehors, Ilse Varga emmène Amanda devant le portail fermé.",
+   "notes": "Chapitre 51 sur 60. Campagne « Un non-éveillé » (60 chapitres), arc « Rang A ». Monde : Portails et Chasseurs, en Guyane. Le héros de l'histoire est Thomas De Chastes, 17 ans, récolteur non éveillé : un joueur peut l'incarner ; les autres joueurs sont des récolteurs perdus avec lui. À enchaîner dans l'ordre des chapitres. © 2026 Thierry JACQUEMET (Uncaslemohican). Tous droits réservés.",
+   "etat": "tester",
+   "scenario": {
+    "titre": "Ensemble",
+    "accroche": "Jours 893 à 910 : Thomas entraîne ses huit bêtes à combattre ensemble ; le joueur pose le Dévoreur de meutes, rang A, qui casse les liens ; toute la ménagerie se bat comme une seule bête.",
+    "enjeu": "Ne perdre aucune bête, et devenir une vraie meute.",
+    "antagoniste": "Le Dévoreur de meutes (rang A, pv 50 ; 66 si le lien a cassé), un corps énorme fait des bêtes des parties perdues, soudées ensemble, les yeux encore ouverts.",
+    "fils": "Les trois pièces de rang A (chapitres 48 à 50) sont couchées. Entraînement de la ménagerie (Esprit 13) : Écho et ses criardes en haut, Voile au plafond, Cendre dans les ombres, Braise et Dard sur les flancs, Ardoise devant, Remous dans l'eau, Nacre sur les épaules. Le joueur pose une seule pièce. Nouvelle page du livre : « Règle. Une pièce qui a des pièces peut les perdre. » Le Dévoreur de meutes sort d'une porte « Perdue » de la salle des portes (chapitre 41) : rang A ; capacités : rupture (casse le lien entre un dompteur et une bête), dévorer ; point faible : les bêtes qu'il a avalées (elles écoutent encore et peuvent le déchirer de l'intérieur). En gardant toutes ses bêtes dans le lien (Esprit 15, ou de justesse après une rupture) : « Dompteur (maître). Nouveau : lien de meute » (voir par les sens de toute la ménagerie à la fois). Les bêtes avalées sont libérées. Dehors : Varga emmène Amanda devant le portail fermé : il ne s'ouvrira qu'à la fin de la partie, de l'intérieur, et il faudra quelqu'un de rang A devant ; « Ce sera moi. » Au dôme, une voix lointaine : « Bien joué. » Thomas : niveau 7 à 9.",
+    "denouements": "Victoire : le Dévoreur s'ouvre, les bêtes avalées sont libres, capacité choisie (rupture ou dévorer), lien de meute ; plus aucune pièce autour de Thomas sur le plateau. Défaite : le Dévoreur se replie derrière la porte « Perdue » ; aucune bête n'est perdue et Thomas a quand même le lien de meute.",
+    "secours": "Consignes au MJ Claude : la trame est un guide, pas un rail. Fixe : les grands événements (fermeture, fièvre et éveil, éclosion au jour 76, montée des rangs de G à S, sortie par un portail intérieur après 3 ans), les règles (limite d'âge, éveil après la fermeture, Œil du récolteur, règle du rang de plus) et l'histoire d'Amanda et de Rodrigue. Libre : les capacités récoltées (si la règle du rang de plus le permet, le joueur choisit et tu respectes son choix), les chemins, plans, pièges, dialogues, l'ordre des scènes, les monstres du rang de l'arc, les détails. Si les joueurs s'éloignent de la trame, suis-les puis ramène doucement l'histoire vers le prochain rendez-vous fixe ; ne bloque jamais une bonne idée. Secours : si le Dévoreur attrape une bête, l'autre bête la plus proche d'elle (Remous pour Nacre, Braise pour Cendre, Écho pour Voile) la reprend. Aucune bête de la ménagerie ne meurt dans ce chapitre.",
+    "scenes": [
+     {
+      "titre": "Chacun à sa place",
+      "type": "Repos",
+      "lieu": "Le campement",
+      "objectif": "Entraîner la ménagerie",
+      "obstacles": "Esprit 13",
+      "aLire": "Huit bêtes, huit caractères.",
+      "indices": "",
+      "issues": "Formation prête ou chaos",
+      "recompense": ""
+     },
+     {
+      "titre": "Une seule pièce",
+      "type": "Exploration",
+      "lieu": "Le dôme",
+      "objectif": "Lire le plateau",
+      "obstacles": "",
+      "aLire": "« Règle. Une pièce qui a des pièces peut les perdre. »",
+      "indices": "",
+      "issues": "Alerte des criardes",
+      "recompense": ""
+     },
+     {
+      "titre": "Le Dévoreur de meutes",
+      "type": "Combat",
+      "lieu": "La salle des portes",
+      "objectif": "Garder le lien",
+      "obstacles": "Esprit 15",
+      "aLire": "Un corps fait de bêtes, les yeux encore ouverts.",
+      "indices": "Point faible : les bêtes qu'il a avalées",
+      "issues": "Lien de meute",
+      "recompense": "Lien de meute"
+     },
+     {
+      "titre": "Tous ensemble",
+      "type": "Combat",
+      "lieu": "La salle des portes",
+      "objectif": "Vaincre le Dévoreur",
+      "obstacles": "Combat (pv 50 ; 66 si le lien a cassé)",
+      "aLire": "De l'intérieur, les bêtes avalées répondent au cri d'Écho.",
+      "indices": "",
+      "issues": "Choix : rupture ou dévorer",
+      "recompense": "Cristal du Dévoreur"
+     },
+     {
+      "titre": "Pendant ce temps, dehors",
+      "type": "Rencontre sociale",
+      "lieu": "Le portail fermé, Cayenne",
+      "objectif": "Scène lue par le MJ",
+      "obstacles": "",
+      "aLire": "« Ce sera moi. »",
+      "indices": "Le portail s'ouvrira de l'intérieur",
+      "issues": "Amanda gardera le portail",
+      "recompense": ""
+     },
+     {
+      "titre": "Huit cœurs",
+      "type": "Repos",
+      "lieu": "Le campement",
+      "objectif": "Fin de chapitre",
+      "obstacles": "",
+      "aLire": "« Bien joué. »",
+      "indices": "",
+      "issues": "Le chapitre 52 continue l'arc A",
+      "recompense": ""
+     }
+    ],
+    "pnjs": [
+     {
+      "nom": "La ménagerie",
+      "role": "Les huit bêtes de Thomas",
+      "apparence": "Écho (criarde reine, B), Remous (happeur abyssal, B), Braise (rôdeur de feu, C), Voile (grand planeur, C), Dard (écorcheur ancien, C), Cendre (loup d'éclipse, B), Ardoise (gargouille de basalte, B), Nacre (jeune vouivre, C)",
+      "veut": "Rester ensemble",
+      "sait": "",
+      "secret": "",
+      "reactions": "Se serrent les unes contre les autres quand une bête est menacée",
+      "voix": "",
+      "combat": "En formation : chaque bête à sa place ; avec le lien de meute, elles agissent comme une seule",
+      "repliques": ""
+     },
+     {
+      "nom": "Le Dévoreur de meutes",
+      "role": "Monstre de rang A",
+      "apparence": "Une masse énorme faite de bêtes soudées, loups, oiseaux, serpents, les yeux encore ouverts",
+      "veut": "Avaler les bêtes de Thomas",
+      "sait": "",
+      "secret": "Point faible : les bêtes qu'il a avalées",
+      "reactions": "Vise d'abord la plus petite bête",
+      "voix": "Mille cris étouffés",
+      "combat": "Rang A, pv 50 ; capacités : rupture, dévorer",
+      "repliques": ""
+     },
+     {
+      "nom": "Ilse Varga",
+      "role": "Chasseuse du Cercle, sortie d'un donjon fermé",
+      "apparence": "La quarantaine, cheveux gris coupés court",
+      "veut": "Préparer Amanda",
+      "sait": "Comment s'ouvre un donjon fermé",
+      "secret": "",
+      "reactions": "Parle sans regarder Amanda, les yeux sur le portail",
+      "voix": "Sèche",
+      "combat": "",
+      "repliques": "« Il faudra quelqu'un de rang A devant. »"
+     },
+     {
+      "nom": "Amanda Furlong",
+      "role": "Prêtresse de rang A",
+      "apparence": "Jeune femme, regard dur",
+      "veut": "Être devant le portail",
+      "sait": "",
+      "secret": "",
+      "reactions": "Pose la main sur la clôture",
+      "voix": "Brève",
+      "combat": "Rang A",
+      "repliques": "« Ce sera moi. »"
+     }
+    ],
+    "lieux": [
+     {
+      "nom": "La salle des portes",
+      "details": "La porte « Perdue »",
+      "aLire": "Une chose énorme sort d'une porte marquée « Perdue ».",
+      "dangers": "Le Dévoreur de meutes"
+     },
+     {
+      "nom": "Le campement",
+      "details": "L'entraînement",
+      "aLire": "Chaque matin, toute la ménagerie dehors, chacun à sa place.",
+      "dangers": ""
+     },
+     {
+      "nom": "Le portail fermé, Cayenne",
+      "details": "Amanda et Varga",
+      "aLire": "Le portail frémit derrière la clôture.",
+      "dangers": ""
+     }
+    ],
+    "tresors": [
+     {
+      "nom": "Cristal du Dévoreur",
+      "description": "Un cristal où l'on voit passer des couleurs de pelages et de plumes",
+      "effet": "Énergie de rang A",
+      "ou": "Au cœur du Dévoreur",
+      "valeur": "Immense"
+     },
+     {
+      "nom": "Collier de pièce",
+      "description": "Une toute petite pièce de bois tombée du plateau, en forme de bête",
+      "effet": "Inconnu",
+      "ou": "Au pied du plateau",
+      "valeur": "Inconnue"
+     }
+    ]
+   },
+   "secs": [
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 1,
+     "suite": "test",
+     "test": {
+      "dd": 13,
+      "ko": 3,
+      "l": "Les faire travailler ensemble",
+      "ok": 2,
+      "stat": "esprit"
+     },
+     "txt": "Jour 893. Les trois pièces sont couchées. Pour la première fois depuis longtemps, rien ne vous attaque. Vous en profitez : chaque matin, toute la ménagerie dehors, et chacun à sa place. Huit bêtes, huit caractères."
+    },
+    {
+     "choix": [
+      {
+       "l": "Monter au dôme",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 2,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Au bout de dix jours, ça marche. Écho en haut, ses criardes partout. Voile au plafond. Cendre dans les ombres. Braise et Dard sur les flancs. Ardoise devant vous. Remous dans l'eau. Nacre sur vos épaules, la tête contre votre cou. Au signal, ils bougent ensemble, comme une seule bête."
+    },
+    {
+     "choix": [
+      {
+       "l": "Monter au dôme",
+       "to": 4
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -1",
+     "lieu": "",
+     "n": 3,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "C'est le chaos. Nacre mord Dard, Dard pique Braise, Braise brûle une aile de Voile, Ardoise s'assoit sur tout le monde. Vous finissez au milieu, une brûlure au bras. Ça viendra."
+    },
+    {
+     "choix": [
+      {
+       "l": "Descendre",
+       "to": 5
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 4,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Au dôme. La main du joueur a posé une seule pièce, au milieu du plateau. Une grande pièce faite de petites bêtes collées les unes aux autres. Sur le livre, une page nouvelle : « Règle. Une pièce qui a des pièces peut les perdre. » En bas, toutes les criardes d'Écho hurlent en même temps. Ça vient de la salle des portes."
+    },
+    {
+     "choix": [
+      {
+       "l": "Attaquer tous ensemble",
+       "to": 6
+      },
+      {
+       "l": "Envoyer les bêtes une par une",
+       "to": 7
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 5,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "La salle des portes. Une chose énorme sort d'une porte marquée « Perdue ». Son corps est fait de bêtes : des loups, des oiseaux, des serpents, soudés ensemble, les yeux encore ouverts. Les bêtes des parties perdues. « Dévoreur de meutes. Rang A. Capacités : rupture, dévorer. Point faible : ??? » Il vous regarde, puis il regarde vos bêtes. Il a faim."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 6,
+     "suite": "test",
+     "test": {
+      "dd": 15,
+      "ko": 9,
+      "l": "Garder toutes les bêtes dans le lien",
+      "ok": 8,
+      "stat": "esprit"
+     },
+     "txt": "Vous donnez le signal. Les huit bougent d'un seul coup. Le Dévoreur tend vers vous quelque chose d'invisible, comme des ciseaux : la rupture. Vous sentez le lien avec vos bêtes se tendre à se rompre."
+    },
+    {
+     "choix": [
+      {
+       "l": "Rappeler tout le monde",
+       "to": 6
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -2",
+     "lieu": "",
+     "n": 7,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Voile part le premier. Le Dévoreur coupe le lien d'un geste ; Voile tombe du plafond, perdu, et ne vous reconnaît plus un instant. Ensemble, il faut y aller ensemble."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Dévoreur de meutes pv 50",
+      "ko": 11,
+      "ok": 10
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 8,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Vous fermez les yeux et vous ne lâchez personne. Pour la première fois, vous voyez par huit paires d'yeux à la fois. « Dompteur (maître). Nouveau : lien de meute. » Et dans le corps du Dévoreur, vous les sentez aussi : les bêtes avalées. Elles écoutent encore. Écho crie, et de l'intérieur, elles répondent et tirent. « Point faible : les bêtes qu'il a avalées. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "Dévoreur de meutes pv 66",
+      "ko": 11,
+      "ok": 10
+     },
+     "fin": "victoire",
+     "gains": "pv -3",
+     "lieu": "",
+     "n": 9,
+     "suite": "combat",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le lien casse avec Remous et Nacre. Le Dévoreur attrape Nacre ; elle siffle de peur. Remous le frappe de toute sa gueule et la reprend. Vous rattrapez le lien de justesse, un fil à chaque bête, et vous serrez tous les fils à la fois. « Dompteur (maître). Nouveau : lien de meute. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Choisir la rupture",
+       "to": 12
+      },
+      {
+       "l": "Choisir dévorer",
+       "to": 13
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 600, objet Cristal du Dévoreur (rang A)",
+     "lieu": "",
+     "n": 10,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le Dévoreur s'ouvre de l'intérieur. Les bêtes avalées en sortent, maigres, étonnées, libres, et s'enfuient dans les galeries. Au milieu, un cristal multicolore. Vous mangez ce qui reste ; ça a le goût de tous les monstres que vous avez mangés depuis trois ans. « Dévoreur de meutes. Capacités : rupture, dévorer. Le monstre avait au moins 1 rang de plus que toi : choisis. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 15
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "pv -5",
+     "lieu": "",
+     "n": 11,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Le Dévoreur vous jette contre une porte. Ardoise se met devant, Remous emporte Nacre. Le monstre recule dans la porte « Perdue » et la referme derrière lui."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 12,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : rupture (faible). » Une fois par combat, vous cassez un instant le lien entre un ennemi et ce qui le commande : une bête et son dompteur, un monstre et sa marque."
+    },
+    {
+     "choix": [
+      {
+       "l": "Pendant ce temps, dehors…",
+       "to": 14
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 13,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "« Capacité récoltée : dévorer (faible). » Une fois par combat, en mordant un ennemi, vous reprenez 3 pv."
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 16
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 14,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne, la nuit. Ilse Varga emmène Amanda devant le portail fermé. Il frémit. « Il ne s'ouvrira pas avant la fin de la partie. Et quand il s'ouvrira, ce sera de l'intérieur. Il faudra quelqu'un de rang A devant, pour tenir ce qui sortira avec lui. » Amanda pose la main sur la clôture. « Ce sera moi. »"
+    },
+    {
+     "choix": [
+      {
+       "l": "Retour dans le donjon",
+       "to": 17
+      }
+     ],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "",
+     "lieu": "",
+     "n": 15,
+     "suite": "choix",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Cayenne. Varga montre le portail fermé à Amanda : quand il s'ouvrira, de l'intérieur, il faudra quelqu'un de rang A devant. « Ce sera moi. »"
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "victoire",
+     "gains": "xp 20",
+     "lieu": "",
+     "n": 16,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 910. « Niveau 9. » Le soir, les huit dorment autour du feu, les uns contre les autres. Par le lien de meute, vous sentez huit cœurs battre. Au dôme, plus aucune pièce ne vous entoure. Et pour la première fois, de très loin, comme derrière une porte, une voix : « Bien joué. » Fin du chapitre 51."
+    },
+    {
+     "choix": [],
+     "combat": {
+      "ennemis": "",
+      "ko": 0,
+      "ok": 0
+     },
+     "fin": "defaite",
+     "gains": "",
+     "lieu": "",
+     "n": 17,
+     "suite": "fin",
+     "test": {
+      "dd": 12,
+      "ko": 0,
+      "l": "",
+      "ok": 0,
+      "stat": "corps"
+     },
+     "txt": "Jour 910. « Niveau 8. » La porte « Perdue » est refermée. Derrière, quelque chose gratte. Vos huit bêtes dorment collées les unes aux autres, comme si elles avaient peur de se perdre. Fin du chapitre 51."
+    }
+   ],
+   "createdAt": 1797185776751,
+   "updatedAt": 1797185776751,
+   "carte": null,
+   "campagne": {
+    "chapitre": 51,
+    "id": "un-non-eveille",
+    "nom": "Un non-éveillé",
+    "total": 60
+   },
+   "imprevus": [
+    {
+     "txt": "Une bête libérée du Dévoreur, affolée, attaque tout ce qui bouge.",
+     "ennemis": "Bête affolée pv 30",
+     "gains": "",
+     "ok": {
+      "gains": "xp 300",
+      "txt": "Cendre la plaque au sol ; elle se calme et s'en va."
+     },
+     "ko": {
+      "gains": "pv -2",
+      "txt": "Elle vous griffe avant de s'enfuir."
+     }
+    },
+    {
+     "txt": "Pendant l'entraînement, Braise et Dard se battent pour la même place.",
+     "test": {
+      "stat": "esprit",
+      "dd": 13,
+      "l": "Leur donner chacun un rôle"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 10",
+      "txt": "Braise à gauche, Dard à droite : ils se surveillent, et c'est parfait."
+     },
+     "ko": {
+      "gains": "pv -1",
+      "txt": "Vous les séparez à mains nues."
+     }
+    },
+    {
+     "txt": "Au pied du plateau, une toute petite pièce de bois, en forme de bête, tombée de la table.",
+     "gains": "objet Collier de pièce"
+    },
+    {
+     "txt": "Ardoise veut faire la formation, mais elle cache tout le monde.",
+     "test": {
+      "stat": "esprit",
+      "dd": 12,
+      "l": "La convaincre de se baisser"
+     },
+     "gains": "",
+     "ok": {
+      "gains": "xp 5",
+      "txt": "Elle s'accroupit, digne."
+     },
+     "ko": {
+      "gains": "",
+      "txt": "Elle s'assoit sur Dard."
+     }
+    }
+   ]
   }
  ],
  "textes": [
@@ -32083,6 +34514,10 @@
   "### chasseurs | Un non-éveillé — Chapitre 44 : Le lien partagé | 1 h | Le Dompteur de Thomas passe au niveau maître : douze places, et le lien partagé, qui lui permet de voir par les yeux d'une bête. Cendre, son loup de suie, s'enfonce dans l'ombre pour le sauver des traqueurs d'ombre et devient un loup d'ombre. Dehors, Amanda lit le dossier épais : les parents De Chastes étaient des chasseurs de rang A, et leur partie à Saül portait la mention « difficulté augmentée ».\n§1\nJour 767. Vous nourrissez toute la ménagerie dans la salle de Saül, à la lumière de la pierre de regard. Écho, Remous, Braise, Voile, Dard, Cendre, Ardoise. Quand vous posez la main sur le dos de Cendre, la compétence change. « Dompteur (maître). Ménagerie : 7 sur 12. Nouveau : lien partagé. »\n> Essayer le lien partagé => 2\n> Lire la description d'abord => 3\n§2\nVous fermez les yeux. Et vous voyez. Le monde en gris, très net, et des odeurs comme des couleurs. Vous vous voyez vous-même, de dos, plus petit que vous ne le pensiez. Vous êtes dans les yeux de Cendre.\n+ xp 10\n> Rouvrir les yeux => 4\n§3\n« Lien partagé : voir et entendre par les sens d'une bête de la ménagerie, quelques minutes, les yeux fermés. Attention : le dompteur ne voit plus par ses propres yeux. » Vous essayez avec Cendre : le monde en gris, et des odeurs comme des couleurs.\n+ xp 10\n> Rouvrir les yeux => 4\n§4\nDerrière la salle des portes, un couloir de colonnes serrées. Vous le traversez avec Cendre. Les ombres des colonnes sont longues. L'une d'elles ne bouge pas quand vous levez la lance-gemme. Une ombre de trop.\n> La frapper => 5\n> Reculer => 6\n§5\nVotre lance traverse l'ombre sans rien toucher. Une griffe froide sort d'une autre ombre et vous ouvre le dos. « Traqueur d'ombre. Rang B. Capacités : pas d'ombre, griffe froide. Point faible : ??? »\n+ pv -4\n> Chercher une idée => 7\n§6\nVous reculez. Une ombre glisse de colonne en colonne, plus vite que vous. Une griffe froide vous effleure. « Traqueur d'ombre. Rang B. Point faible : ??? »\n+ pv -2\n> Chercher une idée => 7\n§7\nCendre grogne vers une ombre, puis vers une autre. Il les sent. Vous ne les voyez pas, mais lui, si. Vous fermez les yeux.\n? esprit 14 | Voir par les yeux de Cendre en plein combat => 8 / 9\n§8\nLe monde en gris. Et dans le gris, trois formes tordues, tapies dans les ombres, qui sentent le froid et le métal. Vous dites à voix haute : « Colonne de gauche. » Vous lancez, les yeux fermés. Touché. Un traqueur hurle et fuit d'ombre en ombre. Cendre bondit derrière lui. Il plonge dans l'ombre d'une colonne, et il n'en ressort pas.\n+ xp 20\n> Attendre => 10\n§9\nLe lien vous donne le vertige ; vous ne savez plus où est votre propre corps. Cendre, lui, ne vous attend pas. Il bondit sur une ombre, plonge dedans, et disparaît.\n+ pv -1\n> Attendre => 10\n§10\nUne seconde. Deux. Puis Cendre jaillit d'une autre ombre, à l'autre bout du couloir, le traqueur dans la gueule. Son corps a changé : un loup noir aux contours flous, comme une ombre qui aurait des yeux. « Loup d'ombre. Rang C. » Cendre a évolué. Il peut marcher d'ombre en ombre, comme eux. « Point faible : la lumière franche, le flair. »\n+ xp 20\n> Achever le traqueur => 11\n§11\nLe traqueur se débat dans la gueule de Cendre, à moitié sorti de l'ombre. Il faut le tenir dans la lumière.\n! Traqueur d'ombre pv 44 => 12 / 13\n§12\nLe traqueur se défait dans la lumière de la lance-gemme. Il laisse un cristal noir qui ne reflète rien. Vous mangez ce qui reste ; ça n'a pas de goût du tout. « Traqueur d'ombre. Capacités : pas d'ombre, griffe froide. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 9. »\n+ objet Cristal d'ombre (rang B), objet Griffe de traqueur, xp 300\n> Choisir le pas d'ombre => 14\n> Choisir la griffe froide => 15\n§13\nLe traqueur glisse hors de la gueule de Cendre et s'enfuit dans les ombres. Les autres reculent avec lui. « Niveau 8. »\n+ pv -4, xp 60\n> Pendant ce temps, dehors… => 17\n§14\n« Capacité récoltée : pas d'ombre (faible). » Une fois par combat, vous passez d'une ombre à une autre, à quelques pas.\n> Pendant ce temps, dehors… => 16\n§15\n« Capacité récoltée : griffe froide (faible). » Votre main gauche peut frapper d'un coup glacé.\n> Pendant ce temps, dehors… => 16\n§16\nCayenne, la nuit. Amanda lit les photos du dossier épais, deux fois. « Famille De Chastes. Deux chasseurs de rang A. Partie : Saül. Difficulté augmentée. Résultat : perdue. Héritier : Thomas, non éveillé. Observation : recommandée. » Sur la dernière page, un tampon : « Joueur. Rang : ??? » Elle tend le téléphone à Rodrigue. « Observation recommandée. Ils l'ont mis sur une liste, Rodrigue. Ils ont rendu la partie de ses parents plus difficile. » Rodrigue lit longtemps. Puis il dit : « Je continue de parler à l'homme en gris. Mais maintenant, je travaille pour toi. »\n> Retour dans le donjon => 18\n§17\nCayenne. Amanda lit le dossier épais : les parents De Chastes étaient des chasseurs de rang A ; leur partie à Saül était « difficulté augmentée ». Thomas était « en observation ». Rodrigue décide de travailler pour elle.\n> Retour dans le donjon => 19\n§18\nJour 784. « Thomas De Chastes. Rang : C. Niveau 9. Dompteur (maître). Ménagerie : 7 sur 12. » Cinq places de plus. Vous regardez la ménagerie dormir autour de la pierre de regard. Cendre n'est plus couché à côté de vous : il est couché dans votre ombre. Fin du chapitre 44.\n+ xp 20\n= victoire\n§19\nJour 784. « Thomas De Chastes. Rang : C. Niveau 8. Dompteur (maître). » Les traqueurs rôdent encore dans le couloir. Mais Cendre, qui a évolué, marche maintenant dans leurs ombres. Fin du chapitre 44.\n+ xp 10\n= mitigee",
   "### chasseurs | Un non-éveillé — Chapitre 45 : La salle des trophées | 1 h | Par le lien partagé avec Voile, Thomas découvre une salle haute, au sommet d'un puits : la salle des trophées. Sur un mur, l'épée brisée de son père et le pendentif de sa mère. Les harpies de cristal gardent la salle ; Voile, le planeur, monte plus haut qu'il n'a jamais volé et devient un grand planeur. Dehors, l'homme en gris rend visite à Ilse Varga.\n§1\nJour 785. Au bout du couloir des ombres, un puits rond, sans marches, qui monte si haut que la lumière de la lance-gemme n'en voit pas le haut. Vous fermez les yeux et prenez le lien partagé avec Voile. Il monte, il monte. Tout en haut, une salle. Des objets accrochés aux murs, comme des têtes de cerfs.\n> Il faut y aller => 2\n§2\nVous n'avez pas de corde assez longue. Voile se pose devant vous, ailes à moitié ouvertes. Il vous regarde. Vous êtes bien trop lourd pour lui.\n> Monter sur son dos => 3\n> Grimper le long de la paroi => 4\n§3\nVoile bat des ailes, s'arrache du sol, monte. Lentement. Trop lentement. Ses ailes tremblent.\n? agilite 14 | Tenir sur son dos sans le déséquilibrer => 5 / 6\n§4\nVous grimpez, la masse d'os dans le dos. À mi-hauteur, la pierre s'effrite. Vous tombez.\n+ pv -2\n> Voile plonge => 6\n§5\nVous vous faites léger, collé à son dos. Voile monte. Et au milieu du puits, sa peau se fend, en plein vol. Des ailes neuves sortent des anciennes, translucides, deux fois plus larges. « Grand planeur. Rang C. » Voile a évolué. Il vous porte sans effort jusqu'en haut.\n+ xp 20\n> Entrer dans la salle => 7\n§6\nVoile plonge, ailes grandes ouvertes, et vous rattrape. Il crie, il force. Sa peau se fend en plein vol ; des ailes neuves, translucides, deux fois plus larges. « Grand planeur. Rang C. » Voile a évolué. Il vous porte jusqu'en haut.\n+ pv -1, xp 20\n> Entrer dans la salle => 7\n§7\nLa salle des trophées. Des armes, des boucliers, des sacs de chasseurs, accrochés aux murs. Chaque objet a une étiquette dans l'écriture du livre. « Partie Bergen. » Un sac à dos rouge : celui d'Erik. Et sur le mur du fond : une épée large, brisée en deux. Un pendentif à trois cercles. « Partie Saül. »\n> Prendre les objets de vos parents => 8\n§8\nVous décrochez le pendentif. Il est chaud. Quand vous touchez l'épée, quelque chose bouge dans les poutres du plafond. Des femmes-oiseaux aux plumes de cristal, au visage sans expression. Elles crient toutes ensemble. « Harpie de cristal. Rang B. Capacités : plume tranchante, cri strident. Point faible : ??? »\n+ pv -2\n> Frapper à la lance => 9\n> Frapper à la masse d'os => 10\n§9\nLa lance-gemme glisse sur les plumes de cristal. Une harpie vous entaille les bras.\n+ pv -3\n> Changer d'arme => 10\n§10\nLa masse d'os frappe une aile de plein fouet. Le cristal se fend. « Point faible : le choc. » Voile plonge du plafond et renverse une harpie contre le mur.\n+ xp 10\n? corps 14 | Frapper fort et juste => 11 / 12\n§11\nVous frappez comme on fend du bois. La plus grande harpie perd une aile. Elle se jette sur vous, folle de rage.\n! Harpie de cristal pv 46 => 13 / 14\n§12\nVos coups sont trop légers. La plus grande harpie tourne autour de vous en criant.\n! Harpie de cristal pv 60 => 13 / 14\n§13\nLa harpie éclate en mille éclats clairs. Au milieu, un cristal en forme de plume. Sa chair a un goût de verre et de vent. « Harpie de cristal. Capacités : plume tranchante, cri strident. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 11. » Vous attachez l'épée brisée dans votre dos.\n+ objet Cristal de harpie (rang B), objet Épée brisée du père, objet Pendentif de la mère, xp 300\n> Choisir la plume tranchante => 15\n> Choisir le cri strident => 16\n§14\nLes harpies vous chassent de la salle. Voile vous emporte dans le puits. Vous n'avez que le pendentif, serré dans votre poing. L'épée est restée là-haut. « Niveau 10. »\n+ pv -4, objet Pendentif de la mère, xp 60\n> Pendant ce temps, dehors… => 18\n§15\n« Capacité récoltée : plume tranchante (faible). » Vous lancez une plume de cristal qui coupe comme une lame.\n> Pendant ce temps, dehors… => 17\n§16\n« Capacité récoltée : cri strident (faible). » Un cri qui fait reculer et assourdit.\n> Pendant ce temps, dehors… => 17\n§17\nCayenne. Une voiture noire s'arrête près de la bâche du Cercle. L'homme en gris en descend et entre. Amanda le voit parler avec Ilse Varga, longtemps. Trop longtemps. Le soir, en passant près d'elle, Varga dit seulement : « Il voulait savoir si votre ami sortira. Je lui ai dit que je n'en savais rien. C'est vrai. » Et elle sourit.\n> Retour dans le donjon => 19\n§18\nCayenne. L'homme en gris rend visite à Ilse Varga. Elle dit ensuite à Amanda qu'il n'y a rien à craindre.\n> Retour dans le donjon => 20\n§19\nJour 802. « Thomas De Chastes. Rang : C. Niveau 11. Dompteur (maître). Ménagerie : 7 sur 12. » Le pendentif de votre mère est autour de votre cou. L'épée de votre père est posée devant vous, en deux morceaux. Voile dort, ailes repliées autour de lui comme une tente. Fin du chapitre 45.\n+ xp 20\n= victoire\n§20\nJour 802. « Thomas De Chastes. Rang : C. Niveau 10. » Le pendentif de votre mère est autour de votre cou. L'épée de votre père attend là-haut. Voile, qui a évolué, pourra vous y ramener. Fin du chapitre 45.\n+ xp 10\n= mitigee",
   "### chasseurs | Un non-éveillé — Chapitre 46 : Le cuivre et le dard | 1 h | Pour reforger l'épée de son père, Thomas a besoin du métal vivant des mantes de cuivre, rang B. Dard, l'écorcheur, se bat jusqu'à perdre son dard et en fait pousser un nouveau : il devient un écorcheur ancien. Dehors, Yerlan rappelle Amanda depuis Tbilissi : quand Thomas atteindra le rang de celui qui le regarde, la partie finira, ou il deviendra un joueur.\n§1\nJour 803. L'épée de votre père est posée sur le socle de la pierre de regard, en deux morceaux. Le pendentif de votre mère est chaud contre votre poitrine. Vous voulez la reforger. Mais avec quoi ?\n? esprit 13 | Réfléchir à ce qu'il faut => 2 / 3\n§2\nLe métal ordinaire ne tiendrait pas : la lame a porté l'énergie d'un rang A. Il faut un métal vivant, capable de tenir un cristal. Par le lien partagé, Voile vous montre une salle à l'étage des trophées : des colonnes couvertes de vert-de-gris, comme un verger de métal. Et des branches qui bougent.\n+ xp 10\n> Y aller => 4\n§3\nVous essayez de souder les morceaux au feu de Braise. Le métal fond et coule, inutile. Il faut autre chose. Voile vous montre une salle de colonnes vertes, où des branches bougent.\n> Y aller => 4\n§4\nLe verger de cuivre. Des colonnes vertes comme des arbres de métal. Dard marche devant vous, queue levée. Une branche se déplie juste au-dessus de lui. Une grande mante au corps de métal, pattes avant en faux. « Mante de cuivre. Rang B. Capacités : faux de cuivre, carapace de métal. Point faible : ??? »\n> Attaquer => 5\n> Laisser Dard attaquer => 6\n§5\nLa lance-gemme rebondit sur la carapace. La faux de cuivre vous entaille l'épaule.\n+ pv -4\n> Dard attaque => 6\n§6\nDard se jette sur la mante, plante son dard dans une jointure de la carapace. Le dard casse net. Dard recule, la queue en sang. La mante titube : le poison passe. « Point faible : le poison. »\n+ xp 10\n> Couvrir Dard => 7\n§7\nDard ne fuit pas. Il tremble. Sa carapace craque et tombe par plaques. Dessous, une carapace sombre, plus épaisse. Et au bout de sa queue, un nouveau dard pousse, noir et brillant, plus long que son corps. « Écorcheur ancien. Rang C. » Dard a évolué.\n+ xp 20\n? agilite 14 | Tenir la mante pendant que Dard frappe => 8 / 9\n§8\nVous bloquez une faux avec la masse d'os. Dard frappe à la jointure du cou. Une fois, deux fois. La mante ralentit, verte de poison.\n! Mante de cuivre pv 48 => 10 / 11\n§9\nLa mante vous échappe et frappe Dard. Il tient. Mais il faut la finir à coups de masse.\n! Mante de cuivre pv 62 => 10 / 11\n§10\nLa mante tombe avec un bruit de cloche. Son corps de métal est encore tiède, et il bat, comme un cœur. Du cuivre vivant. Sa chair a un goût de pièce de monnaie. « Mante de cuivre. Capacités : faux de cuivre, carapace de métal. Le monstre avait au moins 1 rang de plus que toi : choisis. » Et une ligne : « Niveau 13. »\n+ objet Cristal de mante (rang B), objet Cuivre vivant, xp 300\n> Choisir la faux de cuivre => 12\n> Choisir la carapace de métal => 13\n§11\nLa mante s'enfuit entre les colonnes en laissant une patte derrière elle : un seul morceau de cuivre vivant. Il faudra s'en contenter. « Niveau 12. »\n+ pv -4, objet Cuivre vivant, xp 60\n> Pendant ce temps, dehors… => 15\n§12\n« Capacité récoltée : faux de cuivre (faible). » Votre avant-bras se couvre d'une lame de métal le temps d'un coup.\n> Pendant ce temps, dehors… => 14\n§13\n« Capacité récoltée : carapace de métal (faible). » Une fois par combat, votre peau devient de métal et arrête un coup.\n> Pendant ce temps, dehors… => 14\n§14\nTbilissi. Le téléphone d'Amanda sonne en pleine nuit. Un appel vidéo. Une pièce sombre, un vieil homme fatigué. Yerlan. « Your friend found the trophy room. » (Ton ami a trouvé la salle des trophées.) Amanda ne demande pas comment il le sait. « When he reaches the rank of the one who watches him, the game ends. Or he becomes a player. » (Quand il atteindra le rang de celui qui le regarde, la partie finira. Ou il deviendra un joueur.) Il regarde la porte de sa pièce. « The collector is waiting for him. Tell him to bring his father's blade. » (Le collectionneur l'attend. Dis-lui d'apporter la lame de son père.) L'appel coupe.\n> Retour dans le donjon => 16\n§15\nTbilissi. Yerlan appelle Amanda : « When he reaches the rank of the one who watches him, the game ends. Or he becomes a player. » (Quand il atteindra le rang de celui qui le regarde, la partie finira. Ou il deviendra un joueur.) « The collector is waiting for him. » (Le collectionneur l'attend.)\n> Retour dans le donjon => 17\n§16\nJour 820. La salle de Saül est devenue une forge. Braise, couché en cercle, chauffe le cuivre vivant jusqu'au rouge. Ardoise s'est immobilisée, dos plat : une enclume de pierre. Vous frappez à la masse d'os. Le cuivre coule dans la fente de l'épée de votre père. « Thomas De Chastes. Rang : C. Niveau 13. » Dard dort, son nouveau dard enroulé autour de lui. Fin du chapitre 46.\n+ xp 20\n= victoire\n§17\nJour 820. Braise chauffe le cuivre, Ardoise sert d'enclume. Il n'y a pas assez de métal pour finir, mais la lame tient déjà. « Thomas De Chastes. Rang : C. Niveau 12. » Dard, qui a évolué, veille sur la forge. Fin du chapitre 46.\n+ xp 10\n= mitigee",
-  "### chasseurs | Un non-éveillé — Chapitre 47 : Le Collectionneur | 1 h | La Lame De Chastes est reforgée. Au niveau 15, l'épreuve de rang arrive : le Collectionneur, rang A, maître de la salle des trophées, veut ajouter Thomas à ses murs. Ardoise, la gargouille, encaisse un coup mortel et devient de rang B. Thomas passe au rang B. Dehors, Rodrigue met fin à son double jeu. Fin de l'arc B.\n§1\nJour 821. La forge. Braise souffle sur le cuivre vivant jusqu'au blanc. Ardoise sert d'enclume. Vous frappez avec la masse d'os.\n? corps 13 | Frapper juste, coup après coup => 2 / 3\n§2\nLes deux morceaux se soudent. Vous sertissez le cristal de la Reine dans la garde. La lame s'allume d'une lueur rouge, puis s'éteint. « Lame De Chastes. Rang : B. » L'épée de votre père. La vôtre, maintenant.\n+ xp 20, objet Lame De Chastes (rang B)\n> Continuer à chasser => 4\n§3\nVous frappez trop fort ; une fente reste sur le plat de la lame. Mais quand vous sertissez le cristal de la Reine, la fente se referme. « Lame De Chastes. Rang : B. »\n+ pv -1, objet Lame De Chastes (rang B)\n> Continuer à chasser => 4\n§4\nJours 822 à 832. Vous chassez les dernières mantes du verger avec la Lame De Chastes. Elle coupe le cuivre comme du bois. Niveau 14. Puis, un matin : « Niveau 15. Épreuve de rang disponible. » Le pendentif de votre mère brûle contre votre poitrine. La salle des trophées vous appelle.\n+ xp 600\n> Monter avec Voile => 5\n§5\nLa salle des trophées. Un par un, les trophées tombent des murs et rampent vers le centre de la salle. Ils s'assemblent. Des armes, des boucliers, des sacs, soudés ensemble en un grand corps maigre. Au sommet, un masque de chasseur. « Le Collectionneur. Rang A. Capacités : prise, mur de trophées. Point faible : ??? » Il tend la main vers votre épée. Il la reconnaît.\n> Préparer la ménagerie => 6\n> Attaquer tout de suite => 7\n§6\nVous placez la ménagerie. Écho en haut, Voile au plafond, Cendre dans les ombres, Braise et Dard sur les flancs, Remous… pas d'eau ici ; il reste dans la ménagerie. Ardoise devant vous. Le Collectionneur frappe le premier : une hache soudée à son bras descend sur vous.\n> Lever la Lame => 8\n§7\nVous foncez. Sa main se referme sur votre masse d'os et la soude à son corps. Prise. Puis une hache soudée à son bras descend sur vous.\n+ pv -2\n> Lever la Lame => 8\n§8\nArdoise se jette devant vous. La hache la frappe de plein fouet. Un bruit de rocher qui éclate. Ardoise se fend du crâne jusqu'à la queue. Vous criez son nom. La fente se referme. La pierre grise devient noire, veinée de rouge. Ardoise se relève, haute comme deux hommes. « Gargouille de basalte. Rang B. » Ardoise a évolué.\n+ xp 20\n? esprit 15 | Comprendre le point faible du Collectionneur => 9 / 10\n§9\nSur son corps, vous voyez le sac rouge d'Erik. Le bouclier d'un chasseur de Bergen. Tout ce qu'il a volé. Chaque fois que Cendre arrache un objet de son corps, il se tord. « Point faible : les objets volés. » Et la Lame De Chastes, qu'il a déjà possédée, lui brûle le métal à chaque coup. Écho hurle, Voile pique, Braise brûle les soudures.\n+ xp 20\n! Le Collectionneur pv 54 => 11 / 12\n§10\nIl tend la main vers la Lame De Chastes et la prend. Elle brûle dans son corps, rouge comme une forge. Il la lâche en hurlant. Mais il ne faiblit pas. Il faut frapper.\n+ pv -2\n! Le Collectionneur pv 70 => 11 / 12\n§11\nLa Lame De Chastes passe sous le masque. Le Collectionneur se défait. Les objets tombent un par un, et ne bougent plus. Au milieu, un cristal doré où l'on voit des dizaines d'objets minuscules. Vous ramassez le sac rouge d'Erik. Vous mangez ce qui reste ; ça a un goût de rouille et de poussière. « Le Collectionneur. Capacités : prise, mur de trophées. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ objet Cristal du Collectionneur (rang A), objet Sac rouge d'Erik, xp 600\n> Choisir la prise => 13\n> Choisir le mur de trophées => 14\n§12\nLe Collectionneur vous écrase contre le mur. Voile vous emporte dans le puits. Sur son corps, il a gardé votre masse d'os, soudée parmi les trophées. « Épreuve de rang : échouée. »\n+ pv -5\n> Pendant ce temps, dehors… => 17\n§13\n« Capacité récoltée : prise (faible). » Une fois par combat, vous arrachez l'arme ou l'objet que tient un ennemi.\n> L'épreuve => 15\n§14\n« Capacité récoltée : mur de trophées (faible). » Les objets autour de vous se dressent un instant en bouclier.\n> L'épreuve => 15\n§15\nL'écran tremble. « Épreuve de rang réussie. Épreuves réussies : 6. » La lettre change. « Thomas De Chastes. Rang : B. Niveau 1. » Rang B. Le rang d'Amanda. Celui de vos parents, avant le A.\n+ xp 20\n> Pendant ce temps, dehors… => 16\n§16\nCayenne. La voiture noire. L'homme en gris baisse la vitre. Rodrigue se penche. « Je ne vous dirai plus rien. Ni sur Thomas, ni sur Amanda. » L'homme en gris le regarde longtemps, sans colère. « Dommage. La partie devient intéressante. » La vitre remonte. Rodrigue rentre au camp. Amanda l'attend. Elle ne dit rien ; elle lui tend un café.\n> Retour dans le donjon => 18\n§17\nCayenne. Rodrigue dit à l'homme en gris qu'il ne lui dira plus rien. « Dommage. La partie devient intéressante. »\n> Retour dans le donjon => 19\n§18\nJour 838. « Thomas De Chastes. Rang : B. Niveau 1. Dompteur (maître). Ménagerie : 7 sur 12. » Vous montez au dôme, la Lame De Chastes dans le dos. Sur le plateau, la petite pièce a avancé d'une case. Et une main, posée sur le bord de la table, tout près. Comme quelqu'un qui se penche pour mieux voir. Fin du chapitre 47 et de l'arc B.\n+ xp 20\n= victoire\n§19\nJour 838. « Thomas De Chastes. Rang : C. Niveau 15. » Le Collectionneur s'est remis sur ses murs, votre masse d'os parmi les trophées. L'épreuve est à refaire. Ardoise, qui a évolué, vous attend devant le puits. Fin du chapitre 47.\n= defaite"
+  "### chasseurs | Un non-éveillé — Chapitre 47 : Le Collectionneur | 1 h | La Lame De Chastes est reforgée. Au niveau 15, l'épreuve de rang arrive : le Collectionneur, rang A, maître de la salle des trophées, veut ajouter Thomas à ses murs. Ardoise, la gargouille, encaisse un coup mortel et devient de rang B. Thomas passe au rang B. Dehors, Rodrigue met fin à son double jeu. Fin de l'arc B.\n§1\nJour 821. La forge. Braise souffle sur le cuivre vivant jusqu'au blanc. Ardoise sert d'enclume. Vous frappez avec la masse d'os.\n? corps 13 | Frapper juste, coup après coup => 2 / 3\n§2\nLes deux morceaux se soudent. Vous sertissez le cristal de la Reine dans la garde. La lame s'allume d'une lueur rouge, puis s'éteint. « Lame De Chastes. Rang : B. » L'épée de votre père. La vôtre, maintenant.\n+ xp 20, objet Lame De Chastes (rang B)\n> Continuer à chasser => 4\n§3\nVous frappez trop fort ; une fente reste sur le plat de la lame. Mais quand vous sertissez le cristal de la Reine, la fente se referme. « Lame De Chastes. Rang : B. »\n+ pv -1, objet Lame De Chastes (rang B)\n> Continuer à chasser => 4\n§4\nJours 822 à 832. Vous chassez les dernières mantes du verger avec la Lame De Chastes. Elle coupe le cuivre comme du bois. Niveau 14. Puis, un matin : « Niveau 15. Épreuve de rang disponible. » Le pendentif de votre mère brûle contre votre poitrine. La salle des trophées vous appelle.\n+ xp 600\n> Monter avec Voile => 5\n§5\nLa salle des trophées. Un par un, les trophées tombent des murs et rampent vers le centre de la salle. Ils s'assemblent. Des armes, des boucliers, des sacs, soudés ensemble en un grand corps maigre. Au sommet, un masque de chasseur. « Le Collectionneur. Rang A. Capacités : prise, mur de trophées. Point faible : ??? » Il tend la main vers votre épée. Il la reconnaît.\n> Préparer la ménagerie => 6\n> Attaquer tout de suite => 7\n§6\nVous placez la ménagerie. Écho en haut, Voile au plafond, Cendre dans les ombres, Braise et Dard sur les flancs, Remous… pas d'eau ici ; il reste dans la ménagerie. Ardoise devant vous. Le Collectionneur frappe le premier : une hache soudée à son bras descend sur vous.\n> Lever la Lame => 8\n§7\nVous foncez. Sa main se referme sur votre masse d'os et la soude à son corps. Prise. Puis une hache soudée à son bras descend sur vous.\n+ pv -2\n> Lever la Lame => 8\n§8\nArdoise se jette devant vous. La hache la frappe de plein fouet. Un bruit de rocher qui éclate. Ardoise se fend du crâne jusqu'à la queue. Vous criez son nom. La fente se referme. La pierre grise devient noire, veinée de rouge. Ardoise se relève, haute comme deux hommes. « Gargouille de basalte. Rang B. » Ardoise a évolué.\n+ xp 20\n? esprit 15 | Comprendre le point faible du Collectionneur => 9 / 10\n§9\nSur son corps, vous voyez le sac rouge d'Erik. Le bouclier d'un chasseur de Bergen. Tout ce qu'il a volé. Chaque fois que Cendre arrache un objet de son corps, il se tord. « Point faible : les objets volés. » Et la Lame De Chastes, qu'il a déjà possédée, lui brûle le métal à chaque coup. Écho hurle, Voile pique, Braise brûle les soudures.\n+ xp 20\n! Le Collectionneur pv 54 => 11 / 12\n§10\nIl tend la main vers la Lame De Chastes et la prend. Elle brûle dans son corps, rouge comme une forge. Il la lâche en hurlant. Mais il ne faiblit pas. Il faut frapper.\n+ pv -2\n! Le Collectionneur pv 70 => 11 / 12\n§11\nLa Lame De Chastes passe sous le masque. Le Collectionneur se défait. Les objets tombent un par un, et ne bougent plus. Au milieu, un cristal doré où l'on voit des dizaines d'objets minuscules. Vous ramassez le sac rouge d'Erik. Vous mangez ce qui reste ; ça a un goût de rouille et de poussière. « Le Collectionneur. Capacités : prise, mur de trophées. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ objet Cristal du Collectionneur (rang A), objet Sac rouge d'Erik, xp 600\n> Choisir la prise => 13\n> Choisir le mur de trophées => 14\n§12\nLe Collectionneur vous écrase contre le mur. Voile vous emporte dans le puits. Sur son corps, il a gardé votre masse d'os, soudée parmi les trophées. « Épreuve de rang : échouée. »\n+ pv -5\n> Pendant ce temps, dehors… => 17\n§13\n« Capacité récoltée : prise (faible). » Une fois par combat, vous arrachez l'arme ou l'objet que tient un ennemi.\n> L'épreuve => 15\n§14\n« Capacité récoltée : mur de trophées (faible). » Les objets autour de vous se dressent un instant en bouclier.\n> L'épreuve => 15\n§15\nL'écran tremble. « Épreuve de rang réussie. Épreuves réussies : 6. » La lettre change. « Thomas De Chastes. Rang : B. Niveau 1. » Rang B. Le rang d'Amanda. Celui de vos parents, avant le A.\n+ xp 20\n> Pendant ce temps, dehors… => 16\n§16\nCayenne. La voiture noire. L'homme en gris baisse la vitre. Rodrigue se penche. « Je ne vous dirai plus rien. Ni sur Thomas, ni sur Amanda. » L'homme en gris le regarde longtemps, sans colère. « Dommage. La partie devient intéressante. » La vitre remonte. Rodrigue rentre au camp. Amanda l'attend. Elle ne dit rien ; elle lui tend un café.\n> Retour dans le donjon => 18\n§17\nCayenne. Rodrigue dit à l'homme en gris qu'il ne lui dira plus rien. « Dommage. La partie devient intéressante. »\n> Retour dans le donjon => 19\n§18\nJour 838. « Thomas De Chastes. Rang : B. Niveau 1. Dompteur (maître). Ménagerie : 7 sur 12. » Vous montez au dôme, la Lame De Chastes dans le dos. Sur le plateau, la petite pièce a avancé d'une case. Et une main, posée sur le bord de la table, tout près. Comme quelqu'un qui se penche pour mieux voir. Fin du chapitre 47 et de l'arc B.\n+ xp 20\n= victoire\n§19\nJour 838. « Thomas De Chastes. Rang : C. Niveau 15. » Le Collectionneur s'est remis sur ses murs, votre masse d'os parmi les trophées. L'épreuve est à refaire. Ardoise, qui a évolué, vous attend devant le puits. Fin du chapitre 47.\n= defaite",
+  "### chasseurs | Un non-éveillé — Chapitre 48 : La criarde reine | 1 h | Au lendemain du rang B, le donjon se tait : des monstres de rang A, les étouffeurs, mangent tous les sons de la forêt de pierre. Sur le plateau, le joueur a posé trois grandes pièces autour de celle de Thomas. Écho crie plus fort que le silence et devient criarde reine, rang B. Dehors, le Cercle chasse Rodrigue du camp ; Ilse Varga le garde sous son nom. Début de l'arc A.\n§1\nJour 839. Vous vous réveillez dans un silence complet. Plus une goutte qui tombe, plus de vent dans les galeries. Vous appelez Écho : aucun son ne sort de votre gorge. Écho tourne au-dessus du campement, le bec grand ouvert, muette elle aussi. La veille, au dôme, la main du joueur a posé trois grandes pièces autour de la vôtre. Des pièces de rang A.\n> Suivre Écho => 2\n> Monter d'abord au dôme => 3\n§2\nÉcho vous mène à la forêt de pierre. Le silence s'y étend comme une brume. Sur les troncs, des formes pâles et sans bouche, collées à la pierre, qui gonflent doucement. Elles respirent le bruit. « Étouffeurs. Rang A. Capacités : silence, étreinte. Point faible : ??? »\n? esprit 14 | Comprendre de quoi ils se nourrissent => 4 / 5\n§3\nAu dôme. Trois pièces nouvelles entourent la vôtre : un oiseau sans bouche, un serpent, un loup enchaîné. Elles ne regardent pas votre pièce. Elles regardent les petites pièces de vos bêtes. Sur le livre, une page s'est écrite cette nuit : « Règle. Quand une pièce monte d'un rang, la table monte avec elle. » Ce que vous avez laissé derrière vous aux rangs d'avant vous rattrape.\n+ xp 10\n> Suivre Écho => 2\n§4\nUn caillou tombe : l'étouffeur le plus proche gonfle. Écho ouvre le bec, et cette fois un cri passe, minuscule : l'étouffeur tremble, comme trop plein. Ils mangent les sons, mais un son trop fort, ils ne peuvent pas l'avaler. « Point faible : le cri trop fort. »\n+ xp 20\n! Étouffeur pv 40 => 6 / 7\n§5\nVous frappez sans comprendre. La Lame De Chastes s'enfonce dans la chair pâle sans un bruit. Un bras sans os s'enroule autour de votre poitrine. Vous ne respirez plus. Vous ne criez pas.\n+ pv -3\n! Étouffeur pv 50 => 6 / 7\n§6\nL'étouffeur se dégonfle et tombe. Mais derrière lui, le plus grand de tous se détache d'un tronc et vous enlace. Tout devient silence, même votre cœur. Écho plonge. Elle crie : rien. Elle crie encore, plus fort, jusqu'à ce que son bec saigne. Puis ses plumes grises tombent par poignées et repoussent, blanches et argent, une crête de plumes droites sur la tête. Son cri éclate, si fort que la pierre vibre. L'étouffeur crève comme une bulle. « Criarde reine. Rang B. » Écho a évolué. Vous mangez ce qui reste : ça n'a aucun goût, aucun bruit. « Étouffeur. Capacités : silence, étreinte. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ xp 600, objet Cristal d'étouffeur (rang A)\n> Choisir le silence => 8\n> Choisir l'étreinte => 9\n§7\nLes étouffeurs vous traînent vers les troncs. Écho crie sans voix, encore et encore, et mue au-dessus de vous : « Criarde reine. Rang B. » Son premier cri vous libère. Vous fuyez, sourd, à moitié étouffé. La forêt reste muette derrière vous.\n+ pv -4\n> Pendant ce temps, dehors… => 11\n§8\n« Capacité récoltée : silence (faible). » Quelques instants, plus aucun son autour de vous : ni vos pas, ni votre souffle.\n> Pendant ce temps, dehors… => 10\n§9\n« Capacité récoltée : étreinte (faible). » Une fois par combat, vous immobilisez un ennemi le temps d'un coup.\n> Pendant ce temps, dehors… => 10\n§10\nCayenne. Le badge de Rodrigue ne passe plus au camp du portail. Un soldat lui dit qu'il est « retiré de l'équipe ». Ordre du Cercle. Il range ses affaires dans un carton quand Ilse Varga entre. Elle pose une carte sur la table. « À Debrecen, j'avais un récolteur comme vous. Il m'a attendue trois ans. Vous restez. Sous mon nom. » Rodrigue regarde le portail. Il reste.\n> Retour dans le donjon => 12\n§11\nCayenne. Le Cercle retire Rodrigue du camp du portail. Ilse Varga le reprend aussitôt dans son équipe. « Vous restez. Sous mon nom. »\n> Retour dans le donjon => 13\n§12\nJour 856. « Niveau 3. » Écho trône sur le dôme, blanche et argent. Quand elle appelle, les criardes sauvages de la forêt de pierre viennent se percher autour du campement et ne repartent plus : des sentinelles partout. Les sons sont revenus. Sur le plateau, la pièce de l'oiseau sans bouche est couchée. Restent le serpent, près des citernes, et le loup enchaîné. Fin du chapitre 48.\n+ xp 20\n= victoire\n§13\nJour 856. « Niveau 2. » Écho a évolué, mais la forêt de pierre est toujours muette, et le silence gagne une galerie par jour. Sur le plateau, l'oiseau sans bouche est toujours debout. Fin du chapitre 48.\n= defaite",
+  "### chasseurs | Un non-éveillé — Chapitre 49 : Nacre | 1 h | Dans la grande citerne où la Reine est morte, Thomas trouve un œuf de vouivre. L'anguille-tonnerre, monstre de rang A, veut le dévorer. Remous la tire hors de l'eau sous les éclairs et devient happeur abyssal, rang B. L'œuf éclôt : Nacre, une jeune vouivre, entre dans la ménagerie (8 sur 12). Dehors, Amanda prépare son épreuve de rang A.\n§1\nJour 857. Sur le plateau, la pièce du serpent a glissé vers les citernes. Remous tourne en rond dans sa ménagerie et refuse de manger. Vous descendez à la grande citerne, là où la Reine est morte. Au fond, dans un nid d'os noyés, quelque chose brille : un œuf large comme un bouclier, nacré, encore tiède. « Œuf de vouivre. Rang : ??? »\n> Prendre l'œuf => 2\n> Le laisser et guetter => 3\n§2\nVous soulevez l'œuf. Il est lourd et chaud contre votre poitrine. Derrière vous, l'eau noire se met à crépiter, comme de la graisse dans une poêle. Quelque chose d'énorme s'est réveillé parce que l'œuf a bougé.\n> Faire face => 4\n§3\nVous vous cachez derrière une colonne, Remous à vos pieds. À la nuit, une forme longue tourne autour du nid. Son corps lance des éclairs bleus dans l'eau. Elle ouvre une gueule ronde au-dessus de l'œuf.\n+ xp 10\n> Faire face => 4\n§4\nUne anguille longue comme un pont sort la tête de l'eau. Des étincelles courent sur sa peau. « Anguille-tonnerre. Rang A. Capacités : décharge, tourbillon. Point faible : ??? » Remous gronde, deux notes descendantes. Dans l'eau, il est chez lui. Mais l'eau, c'est là où frappe la foudre.\n? esprit 14 | Trouver son point faible => 5 / 6\n§5\nChaque fois qu'elle sort la tête de l'eau, ses étincelles faiblissent. Elle a besoin de l'eau pour tenir sa foudre. « Point faible : hors de l'eau. » Il faut la sortir de la citerne. Remous a compris aussi. Il plonge, attrape sa queue et tire vers l'escalier. Les décharges le frappent encore et encore. Il ne lâche pas. Ses nageoires s'allongent, sa peau devient bleu nuit, sa gueule s'élargit. « Happeur abyssal. Rang B. » Remous a évolué. Il traîne l'anguille sur les marches.\n+ xp 20\n! Anguille-tonnerre pv 44 => 7 / 8\n§6\nVous attaquez dans l'eau. La décharge vous traverse les jambes. L'anguille vise l'œuf ; Remous se jette entre eux et prend la foudre à votre place, une fois, deux fois. À la troisième, il grandit d'un coup, bleu nuit, la gueule large comme une porte. « Happeur abyssal. Rang B. » Remous a évolué.\n+ pv -3\n! Anguille-tonnerre pv 60 => 7 / 8\n§7\nSur les marches, hors de l'eau, l'anguille se tord et s'éteint. Au fond de sa gorge, un cristal bleu où dansent encore des étincelles. Vous mangez sa chair ; elle vous pique la langue. « Anguille-tonnerre. Capacités : décharge, tourbillon. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ xp 600, objet Cristal de l'anguille (rang A)\n> Choisir la décharge => 9\n> Choisir le tourbillon => 10\n§8\nL'anguille vous projette contre une colonne et replonge tout au fond de la citerne, blessée. Remous vous ramène sur l'escalier. L'œuf est là, dans sa gueule, intact.\n+ pv -5\n> L'éclosion => 12\n§9\n« Capacité récoltée : décharge (faible). » Une étincelle court sur votre arme et sonne l'ennemi touché.\n> L'éclosion => 11\n§10\n« Capacité récoltée : tourbillon (faible). » Vous faites tourner l'eau ou l'air autour de vous et repoussez ce qui approche.\n> L'éclosion => 11\n§11\nJour 868. L'œuf, posé près du feu, se fend. Une petite vouivre en sort, blanche et nacrée, une minuscule gemme rose sur le front. Elle vous mord le doigt, puis va se rouler en boule contre Remous, qui ne bouge plus d'un pouce. « Jeune vouivre. Rang C. Dompter ? » Le lien se fait tout seul. Vous l'appelez Nacre. « Ménagerie : 8 sur 12. » Quelques jours plus tard : « Niveau 5. +1 à une caractéristique. »\n+ xp 20\n> Pendant ce temps, dehors… => 13\n§12\nJour 868. L'œuf se fend près du feu. Une petite vouivre nacrée en sort et se colle à Remous. « Jeune vouivre. Rang C. » Vous l'appelez Nacre. « Ménagerie : 8 sur 12. »\n> Pendant ce temps, dehors… => 14\n§13\nCayenne. Amanda s'entraîne au fond du camp, tous les soirs, jusqu'à la nuit. Dans une semaine, le portail de Kourou, rang A : son épreuve. Rodrigue lui apporte des biscuits au coco ; elle n'y touche pas. Ilse Varga s'assoit à côté d'elle. « Au rang A, ils commencent à vous regarder, vous aussi. » Amanda serre son bâton. « Qu'ils regardent. »\n> Retour dans le donjon => 15\n§14\nCayenne. Amanda prépare son épreuve de rang A, au portail de Kourou. Varga la prévient : « Au rang A, ils commencent à vous regarder, vous aussi. »\n> Retour dans le donjon => 16\n§15\nJour 874. « Niveau 5. » Nacre dort dans la poche d'air de Remous, sous l'eau, comme dans un berceau. Sur le plateau, la pièce du serpent est couchée. Il reste le loup enchaîné, tourné vers la petite pièce de Cendre. Fin du chapitre 49.\n+ xp 20\n= victoire\n§16\nJour 874. « Niveau 4. » Nacre dort contre Remous. Mais la nuit, au fond de la grande citerne, l'eau crépite encore : l'anguille-tonnerre guérit. Sur le plateau, le serpent est toujours debout. Fin du chapitre 49.\n= defaite",
+  "### chasseurs | Un non-éveillé — Chapitre 50 : La chaîne | 1 h | Un bruit de chaînes résonne la nuit : le Meneur de chaînes, rang A, veut reprendre Cendre et remettre sa marque sur lui. Par le lien partagé, Thomas tient Cendre ; le loup brise la chaîne et devient loup d'éclipse, rang B. Dehors, au portail de Kourou, Amanda passe rang A ; l'homme en gris l'applaudit : « Vous voilà sur la table. »\n§1\nJour 875. Depuis trois nuits, Cendre grogne contre rien. Puis, au fond des galeries, un bruit de chaînes qu'on traîne. La vieille cicatrice de Cendre, là où le Cercle l'avait marqué, noircit et fume. Sur le plateau, le loup enchaîné s'est approché de la petite pièce de Cendre.\n> Suivre le bruit par les sens de Cendre => 2\n> Attendre au campement, en garde => 3\n§2\nVous fermez les yeux. Lien partagé. Par le nez de Cendre : de la suie, du fer, et une odeur qu'il connaît, celle de son ancienne meute. Dans une salle de piliers, des loups de suie marqués, enchaînés à un géant voûté. Des dizaines de chaînes partent de ses poings. Sur sa poitrine, une marque à trois cercles. « Meneur de chaînes. Rang A. Capacités : marque, chaîne de meute. Point faible : ??? »\n+ xp 10\n> Faire face => 4\n§3\nIls viennent à vous. Les loups de suie marqués encerclent le campement. Ardoise bloque l'entrée, Braise crache le feu. Derrière eux, un géant voûté traîne des dizaines de chaînes. « Meneur de chaînes. Rang A. Capacités : marque, chaîne de meute. Point faible : ??? »\n+ pv -2\n> Faire face => 4\n§4\nLe Meneur lance une chaîne. Elle s'enroule autour du cou de Cendre. La marque se rallume sur son épaule. Cendre se tourne vers vous, les crocs à nu, les yeux vides.\n? esprit 15 | Tenir le lien avec Cendre => 5 / 6\n§5\nVous ne lâchez pas le lien. Vous lui montrez tout : le feu du campement, Écho qui crie, Braise contre qui il dort, les 875 jours. Cendre hurle. Il plonge dans sa propre ombre et la chaîne se casse. Quand il ressort, il est plus grand, noir, le contour bordé d'argent, comme la lune quand elle se cache. La marque a disparu. « Loup d'éclipse. Rang B. » Cendre a évolué. Les loups de suie hésitent. Chaque chaîne qui casse fait reculer le Meneur. « Point faible : les chaînes. »\n+ xp 20\n! Meneur de chaînes pv 46 => 7 / 8\n§6\nLe lien se casse. Cendre vous mord le bras. Puis Braise se met entre vous, et Cendre s'arrête, le museau contre la fourrure brûlante de Braise. Il se souvient. Il plonge dans son ombre ; la chaîne casse. « Loup d'éclipse. Rang B. » Cendre a évolué. Mais le Meneur est encore entier.\n+ pv -3\n! Meneur de chaînes pv 60 => 7 / 8\n§7\nCendre passe d'une ombre à l'autre et coupe les chaînes une à une. Les loups de suie, libres, s'enfuient dans le noir. Le Meneur tombe à genoux, les poings vides. La Lame De Chastes finit le travail. Dans sa poitrine, un cristal gris enroulé de petits maillons. Vous mangez ; ça a un goût de fer froid. « Meneur de chaînes. Capacités : marque, chaîne de meute. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ xp 600, objet Cristal du Meneur (rang A)\n> Choisir la marque => 9\n> Choisir la chaîne de meute => 10\n§8\nLe Meneur vous écrase sous ses chaînes, puis recule dans l'ombre en tirant ses loups derrière lui. Cendre reste avec vous, libre, et grogne vers le noir.\n+ pv -5\n> Pendant ce temps, dehors… => 12\n§9\n« Capacité récoltée : marque (faible). » Vous marquez un ennemi touché : vous le sentez partout où il va, quelques heures.\n> Pendant ce temps, dehors… => 11\n§10\n« Capacité récoltée : chaîne de meute (faible). » Quand vous et une de vos bêtes frappez la même cible, le coup fait 1 dégât de plus.\n> Pendant ce temps, dehors… => 11\n§11\nKourou. Le portail de rang A ressemble à une plaie violette au milieu de la piste. Amanda y entre avec l'équipe de Mathis. Varga attend dehors, les bras croisés ; Rodrigue tient les biscuits au coco. Six heures. Puis Amanda ressort, l'armure fendue, un cristal noir dans la main. Sur sa lettre : « Amanda Furlong. Rang : A. » Rodrigue pleure. Derrière eux, quelqu'un applaudit doucement. L'homme en gris. « Félicitations, mademoiselle Furlong. Vous voilà sur la table. »\n> Retour dans le donjon => 13\n§12\nKourou. Amanda passe son épreuve et sort du portail de rang A. « Amanda Furlong. Rang : A. » L'homme en gris l'applaudit : « Vous voilà sur la table. »\n> Retour dans le donjon => 14\n§13\nJour 892. « Niveau 7. » Cendre dort contre Braise, et son ombre a la forme d'un très grand loup. Sur le plateau, le loup enchaîné est couché. Et au bord de la table, hors du plateau, une petite pièce que vous n'aviez jamais vue : une femme avec un bâton. Fin du chapitre 50.\n+ xp 20\n= victoire\n§14\nJour 892. « Niveau 6. » Cendre a évolué, mais la nuit, on entend encore les chaînes au fond des galeries. Sur le plateau, le loup enchaîné est toujours debout. Au bord de la table, une petite pièce nouvelle : une femme avec un bâton. Fin du chapitre 50.\n= defaite",
+  "### chasseurs | Un non-éveillé — Chapitre 51 : Ensemble | 1 h | Thomas apprend à ses huit bêtes à combattre ensemble. Sur le plateau, le joueur pose une seule grande pièce : le Dévoreur de meutes, rang A, qui casse le lien entre un dompteur et ses bêtes. Toute la ménagerie se bat d'un seul cœur, et Thomas gagne le lien de meute. Dehors, Ilse Varga emmène Amanda devant le portail fermé.\n§1\nJour 893. Les trois pièces sont couchées. Pour la première fois depuis longtemps, rien ne vous attaque. Vous en profitez : chaque matin, toute la ménagerie dehors, et chacun à sa place. Huit bêtes, huit caractères.\n? esprit 13 | Les faire travailler ensemble => 2 / 3\n§2\nAu bout de dix jours, ça marche. Écho en haut, ses criardes partout. Voile au plafond. Cendre dans les ombres. Braise et Dard sur les flancs. Ardoise devant vous. Remous dans l'eau. Nacre sur vos épaules, la tête contre votre cou. Au signal, ils bougent ensemble, comme une seule bête.\n+ xp 20\n> Monter au dôme => 4\n§3\nC'est le chaos. Nacre mord Dard, Dard pique Braise, Braise brûle une aile de Voile, Ardoise s'assoit sur tout le monde. Vous finissez au milieu, une brûlure au bras. Ça viendra.\n+ pv -1\n> Monter au dôme => 4\n§4\nAu dôme. La main du joueur a posé une seule pièce, au milieu du plateau. Une grande pièce faite de petites bêtes collées les unes aux autres. Sur le livre, une page nouvelle : « Règle. Une pièce qui a des pièces peut les perdre. » En bas, toutes les criardes d'Écho hurlent en même temps. Ça vient de la salle des portes.\n> Descendre => 5\n§5\nLa salle des portes. Une chose énorme sort d'une porte marquée « Perdue ». Son corps est fait de bêtes : des loups, des oiseaux, des serpents, soudés ensemble, les yeux encore ouverts. Les bêtes des parties perdues. « Dévoreur de meutes. Rang A. Capacités : rupture, dévorer. Point faible : ??? » Il vous regarde, puis il regarde vos bêtes. Il a faim.\n> Attaquer tous ensemble => 6\n> Envoyer les bêtes une par une => 7\n§6\nVous donnez le signal. Les huit bougent d'un seul coup. Le Dévoreur tend vers vous quelque chose d'invisible, comme des ciseaux : la rupture. Vous sentez le lien avec vos bêtes se tendre à se rompre.\n? esprit 15 | Garder toutes les bêtes dans le lien => 8 / 9\n§7\nVoile part le premier. Le Dévoreur coupe le lien d'un geste ; Voile tombe du plafond, perdu, et ne vous reconnaît plus un instant. Ensemble, il faut y aller ensemble.\n+ pv -2\n> Rappeler tout le monde => 6\n§8\nVous fermez les yeux et vous ne lâchez personne. Pour la première fois, vous voyez par huit paires d'yeux à la fois. « Dompteur (maître). Nouveau : lien de meute. » Et dans le corps du Dévoreur, vous les sentez aussi : les bêtes avalées. Elles écoutent encore. Écho crie, et de l'intérieur, elles répondent et tirent. « Point faible : les bêtes qu'il a avalées. »\n+ xp 20\n! Dévoreur de meutes pv 50 => 10 / 11\n§9\nLe lien casse avec Remous et Nacre. Le Dévoreur attrape Nacre ; elle siffle de peur. Remous le frappe de toute sa gueule et la reprend. Vous rattrapez le lien de justesse, un fil à chaque bête, et vous serrez tous les fils à la fois. « Dompteur (maître). Nouveau : lien de meute. »\n+ pv -3\n! Dévoreur de meutes pv 66 => 10 / 11\n§10\nLe Dévoreur s'ouvre de l'intérieur. Les bêtes avalées en sortent, maigres, étonnées, libres, et s'enfuient dans les galeries. Au milieu, un cristal multicolore. Vous mangez ce qui reste ; ça a le goût de tous les monstres que vous avez mangés depuis trois ans. « Dévoreur de meutes. Capacités : rupture, dévorer. Le monstre avait au moins 1 rang de plus que toi : choisis. »\n+ xp 600, objet Cristal du Dévoreur (rang A)\n> Choisir la rupture => 12\n> Choisir dévorer => 13\n§11\nLe Dévoreur vous jette contre une porte. Ardoise se met devant, Remous emporte Nacre. Le monstre recule dans la porte « Perdue » et la referme derrière lui.\n+ pv -5\n> Pendant ce temps, dehors… => 15\n§12\n« Capacité récoltée : rupture (faible). » Une fois par combat, vous cassez un instant le lien entre un ennemi et ce qui le commande : une bête et son dompteur, un monstre et sa marque.\n> Pendant ce temps, dehors… => 14\n§13\n« Capacité récoltée : dévorer (faible). » Une fois par combat, en mordant un ennemi, vous reprenez 3 pv.\n> Pendant ce temps, dehors… => 14\n§14\nCayenne, la nuit. Ilse Varga emmène Amanda devant le portail fermé. Il frémit. « Il ne s'ouvrira pas avant la fin de la partie. Et quand il s'ouvrira, ce sera de l'intérieur. Il faudra quelqu'un de rang A devant, pour tenir ce qui sortira avec lui. » Amanda pose la main sur la clôture. « Ce sera moi. »\n> Retour dans le donjon => 16\n§15\nCayenne. Varga montre le portail fermé à Amanda : quand il s'ouvrira, de l'intérieur, il faudra quelqu'un de rang A devant. « Ce sera moi. »\n> Retour dans le donjon => 17\n§16\nJour 910. « Niveau 9. » Le soir, les huit dorment autour du feu, les uns contre les autres. Par le lien de meute, vous sentez huit cœurs battre. Au dôme, plus aucune pièce ne vous entoure. Et pour la première fois, de très loin, comme derrière une porte, une voix : « Bien joué. » Fin du chapitre 51.\n+ xp 20\n= victoire\n§17\nJour 910. « Niveau 8. » La porte « Perdue » est refermée. Derrière, quelque chose gratte. Vos huit bêtes dorment collées les unes aux autres, comme si elles avaient peur de se perdre. Fin du chapitre 51.\n= defaite"
  ]
 }
